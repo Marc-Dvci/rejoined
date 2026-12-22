@@ -6,6 +6,7 @@ import { compareWithGaps } from "./core/gaps.mjs";
 import { checkLetter, objectText, plainLetter, requests } from "./core/loan.mjs";
 import { checkQuote } from "./core/quote.mjs";
 import { sentences } from "./core/proof.mjs";
+import { fullSentences } from "./core/text.mjs";
 import { $, el, size } from "./dom.js";
 import { Wall } from "./wall.js";
 
@@ -304,8 +305,8 @@ class Studio {
       this.wall.draw();
     } else {
       const complete = this.frame.work && !this.frame.waiting().length;
-      this.answer = answer;
-      $("#status").textContent = complete && !this.assistant?.custom ? "" : answer;
+      this.answer = fullSentences(answer);
+      $("#status").textContent = complete && !this.assistant?.custom ? "" : this.answer;
     }
   }
 
@@ -317,6 +318,8 @@ class Studio {
         const cited = this.frame.pieces.some((entry) => entry.words && checkQuote(entry.words, sentence).ok);
         return [i ? " " : "", cited ? el("mark", {}, sentence) : sentence];
       });
+    // The sentence that let the piece in may stand in the record of its neighbour.
+    const other = piece.from && piece.from !== ref ? this.frame.piece(piece.from)?.record : null;
     const row = (name, value) => (value ? [el("dt", {}, name), el("dd", {}, value)] : []);
     $("#record").replaceChildren(
       el(
@@ -338,7 +341,13 @@ class Studio {
             ...row("Size", `${size(record)}, ${record.medium}`),
             ...row("Picture", record.image.credit),
           ),
-          el("h3", {}, "What the record says"),
+          ...(other
+            ? [
+                el("h3", {}, `What the record in ${other.city} says`),
+                el("blockquote", {}, el("mark", {}, piece.words), el("cite", {}, `${other.title}, ${other.museum}`)),
+              ]
+            : []),
+          el("h3", {}, other ? `What the record in ${record.city} says` : "What the record says"),
           ...record.texts.map((text) =>
             el(
               "blockquote",

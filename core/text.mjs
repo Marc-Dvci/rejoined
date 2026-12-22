@@ -56,3 +56,14 @@ export function clip(text, max) {
   const space = cut.lastIndexOf(" ");
   return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:]+$/, "")}\u2026`;
 }
+
+/**
+ * The full sentences of a text that a preview may have cut short.
+ *
+ * @param {string} text
+ */
+export const fullSentences = (text) => {
+  const clean = tidy(text);
+  if (/[.!?]["\u201d\u2019)*]*$/.test(clean)) return clean;
+  return /^.*\p{L}{2}[.!?]["\u201d\u2019)*]*(?= )/u.exec(clean)?.[0] ?? clip(clean, Math.max(12, clean.length - 1));
+};

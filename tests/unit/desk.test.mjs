@@ -5,7 +5,7 @@ import { compareWithGaps } from "../../core/gaps.mjs";
 import { apart, kilometres } from "../../core/geo.mjs";
 import { checkLetter, objectLines, objectText, plainLetter, requests } from "../../core/loan.mjs";
 import { prove, sentences } from "../../core/proof.mjs";
-import { clip, fold, tidy } from "../../core/text.mjs";
+import { clip, fold, fullSentences, tidy } from "../../core/text.mjs";
 import { HUNTING, LADIES, LIBERTY, WORK } from "./pieces.mjs";
 
 const RECORDS = [HUNTING, LIBERTY, { ...LADIES, work: WORK.title }];
@@ -192,4 +192,14 @@ test("text is compared without case, accents or punctuation, and cut at a word",
   assert.equal(tidy("  a\u00ad  b "), "a b");
   assert.equal(clip("one two three four", 17), "one two three\u2026");
   assert.equal(clip("short", 12), "short");
+});
+
+test("a preview that was cut short ends with its last full sentence", () => {
+  assert.equal(
+    fullSentences("Siena holds two. St. Paul is in Pisa. Still missing: the Transfigurati"),
+    "Siena holds two. St. Paul is in Pisa.",
+  );
+  assert.equal(fullSentences("The other half is at the **J. Paul Getty Museum**."), "The other half is at the **J. Paul Getty Museum**.");
+  assert.equal(fullSentences("The upper half hangs in Los Ange"), "The upper half hangs in Los\u2026");
+  assert.equal(fullSentences(""), "");
 });

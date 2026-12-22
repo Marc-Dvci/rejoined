@@ -143,6 +143,24 @@ test("a piece opens its record: size, inventory number, and the sentence that pr
   clean();
 });
 
+test("when another museum's record let a piece in, that sentence comes first, with the museum it is from", async () => {
+  const page = await open();
+  const placed = await page.evaluate(async () => {
+    const { studio } = await import("/studio.js");
+    const { url } = studio.desks.get("los-angeles");
+    const record = await (await fetch(`${url}/pieces/hunting.json`)).json();
+    const image = { ...record.image, src: new URL(record.image.src, `${url}/`).href };
+    const words = "The upper half Hunting on the Lagoon, is at the J. Paul Getty Museum in Los Angeles, California.";
+    return studio.frame.place([{ record: { ...record, desk: "los-angeles", image }, next_to: "venice:ladies", side: "above", words }]);
+  });
+  assert.equal(placed.ok, true, JSON.stringify(placed.refused));
+  await page.click('.piece[data-ref="los-angeles:hunting"]');
+  assert.match(await page.textContent("#record h3"), /record in Venice says/);
+  assert.match(await page.textContent("#record mark"), /upper half Hunting on the Lagoon/);
+  assert.match(await page.textContent("#record cite"), /Two Venetian Ladies, Museo Correr/);
+  clean();
+});
+
 test("the loan file has a letter for each museum, with the exhibition's dates and the object's data", async () => {
   const page = await open("#bosch");
   await rejoin(page);
