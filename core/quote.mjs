@@ -11,7 +11,7 @@ export const MIN_QUOTE_WORDS = 3;
  *
  * @param {string} quote
  * @param {string} source
- * @returns {{ok: boolean, reason?: string}}
+ * @returns {{ok: boolean, reason?: string, close?: number}} `close` counts the words that do match, for a refusal
  */
 export function checkQuote(quote, source) {
   const wanted = words(quote);
@@ -22,7 +22,8 @@ export function checkQuote(quote, source) {
     return { ok: false, reason: "A quotation must be one unbroken run of words, with nothing left out in the middle." };
   }
   if (` ${fold(source)} `.includes(` ${wanted.join(" ")} `)) return { ok: true };
-  return { ok: false, reason: `These words are not in the record: "${firstDifference(wanted, words(source))}".` };
+  const { matched, strange } = firstDifference(wanted, words(source));
+  return { ok: false, close: matched, reason: `These words are not in the record: "${strange}".` };
 }
 
 /**
@@ -30,7 +31,7 @@ export function checkQuote(quote, source) {
  *
  * @param {string[]} wanted
  * @param {string[]} source
- * @returns {string}
+ * @returns {{matched: number, strange: string}}
  */
 function firstDifference(wanted, source) {
   let best = 0;
@@ -39,5 +40,5 @@ function firstDifference(wanted, source) {
     while (n < wanted.length && source[start + n] === wanted[n]) n += 1;
     if (n > best) best = n;
   }
-  return wanted.slice(best, best + 6).join(" ");
+  return { matched: best, strange: wanted.slice(best, best + 6).join(" ") };
 }

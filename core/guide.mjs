@@ -32,6 +32,16 @@ function readResult(message) {
   }
 }
 
+/** What another agent answered. The runtime may wrap the words in a small JSON envelope. */
+function said(message) {
+  const text = plain(message.content);
+  try {
+    return String(JSON.parse(text).text ?? text);
+  } catch {
+    return text;
+  }
+}
+
 /**
  * Decide the next step of the conversation.
  *
@@ -59,11 +69,16 @@ export function guide({ messages, tools = [] }, index) {
  * @returns {Reply}
  */
 function registrar(asked, results) {
-  if (!results.length) return call("website_find_pieces", { words: terms(asked).slice(0, 14).join(" ") || asked.slice(0, 80) || "painting" });
+  if (!results.length)
+    return call("website_find_pieces", { words: terms(asked).slice(0, 14).join(" ") || asked.slice(0, 80) || "painting" });
   const found = readResult(results.at(-1))?.pieces ?? [];
   if (!found.length) return say("NOTHING FOUND: no record at this desk holds these words.");
   const same = found.filter((piece) => piece.work && piece.work === found[0].work);
-  return say((same.length ? same : found.slice(0, 1)).map((piece) => `${piece.ref} | ${piece.title} | "${piece.record[0] ?? "its record names no other piece"}"`).join("\n"));
+  return say(
+    (same.length ? same : found.slice(0, 1))
+      .map((piece) => `${piece.ref} | ${piece.title} | "${piece.record[0] ?? "its record names no other piece"}"`)
+      .join("\n"),
+  );
 }
 
 /** The runtime lets one question reach four other sites. */
@@ -83,14 +98,17 @@ function restorer({ asked, results, called, names, index }) {
       "The loan file is under the frame, with a letter in English to every museum. Letters in each museum's own language take your own AI key: add one in AI model settings.",
     );
   if (SMALL_TALK.test(asked) && words(asked).length < 9 && !called.length)
-    return say("Hello. Ask me to find the rest of the painting in the frame, or name a painting that was cut up, such as Bosch's Ship of Fools.");
+    return say(
+      "Hello. Ask me to find the rest of the painting in the frame, or name a painting that was cut up, such as Bosch's Ship of Fools.",
+    );
   const finder = new Frame(index.works);
   const hit = finder.find(asked)[0];
   if (!called.length) return call("website_get_frame");
   const states = results.filter((result) => ["website_get_frame", "website_open_work"].includes(result.name)).map(readResult);
   let frame = states.findLast((state) => state?.pieces?.length || state?.frame?.pieces?.length);
   frame = frame?.frame ?? frame;
-  if (hit && frame?.work !== hit.work.title && !called.includes("website_open_work")) return call("website_open_work", { name: asked.slice(0, 200) });
+  if (hit && frame?.work !== hit.work.title && !called.includes("website_open_work"))
+    return call("website_open_work", { name: asked.slice(0, 200) });
   const work = index.works.find((entry) => entry.title === frame?.work);
   if (!work) {
     return say(
@@ -107,11 +125,16 @@ function restorer({ asked, results, called, names, index }) {
   if (toAsk.length && !called.includes("website_place_pieces")) {
     return {
       content: "",
-      calls: toAsk.map((desk) => ({ name: desk.network, args: { request: `${work.maker}, ${work.title}: which pieces of it do you hold?` } })),
+      calls: toAsk.map((desk) => ({
+        name: desk.network,
+        args: { request: `${work.maker}, ${work.title}: which pieces of it do you hold?` },
+      })),
     };
   }
   const answers = results.filter((result) => index.desks.some((desk) => desk.network === result.name));
-  const refs = [...new Set(answers.flatMap((result) => plain(result.content).match(REF) ?? []))].filter((ref) => waiting.some((slot) => slot.ref === ref));
+  const refs = [...new Set(answers.flatMap((result) => said(result).match(REF) ?? []))].filter((ref) =>
+    waiting.some((slot) => slot.ref === ref),
+  );
   if (refs.length && !called.includes("website_place_pieces")) {
     const first = frame.pieces[0].ref;
     const pieces = refs
@@ -120,6 +143,10 @@ function restorer({ asked, results, called, names, index }) {
       .map(({ ref, next_to, side, words: quoted }) => ({ ref, next_to, side, words: quoted }));
     if (pieces.length) return { content: "", calls: [{ name: "website_place_pieces", args: { pieces } }] };
   }
+  const left = results
+    .filter((result) => result.name === "website_place_pieces")
+    .map((result) => readResult(result)?.places_still_empty)
+    .at(-1);
   const silent = asked4.filter((desk) => !refs.some((ref) => ref.startsWith(`${desk.id}:`)));
   const placed = results.filter((result) => result.name === "website_place_pieces").flatMap((result) => readResult(result)?.placed ?? []);
   const undesked = work.slots.filter((slot) => !slot.ref);
@@ -129,10 +156,16 @@ function restorer({ asked, results, called, names, index }) {
       : waiting.length
         ? "Nothing new is in the frame."
         : "Every piece that a museum holds is in the frame.",
-    silent.length ? `I had no answer from ${list(silent.map((desk) => desk.city))}, so ${silent.length === 1 ? "that place stays" : "those places stay"} empty.` : "",
-    desks.length > DESKS_PER_TURN ? `Ask once more, and I will go on to ${list(desks.slice(DESKS_PER_TURN).map((desk) => desk.city))}.` : "",
-    placed.length && !silent.length && desks.length <= DESKS_PER_TURN ? (work.after ?? "") : "",
-    undesked.length ? `${list([...new Set(undesked.map((slot) => slot.city || slot.museum))].slice(0, 5))} ${undesked.length === 1 ? "holds a piece" : "hold pieces"} too, and no desk there answers yet.` : "",
+    silent.length
+      ? `I had no answer from ${list(silent.map((desk) => desk.city))}, so ${silent.length === 1 ? "that place stays" : "those places stay"} empty.`
+      : "",
+    desks.length > DESKS_PER_TURN
+      ? `Ask once more, and I will go on to ${list(desks.slice(DESKS_PER_TURN).map((desk) => desk.city))}.`
+      : "",
+    left === 0 ? (work.after ?? "") : "",
+    undesked.length
+      ? `${list([...new Set(undesked.map((slot) => slot.city || slot.museum))].slice(0, 5))} ${undesked.length === 1 ? "holds a piece" : "hold pieces"} too, and no desk there answers yet.`
+      : "",
     work.gaps.length ? `Still missing: ${list(work.gaps.map((gap) => gap.what))}.` : "",
   ];
   return say(parts.filter(Boolean).join(" "));

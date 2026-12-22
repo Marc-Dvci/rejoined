@@ -132,7 +132,12 @@ export class Wall {
       const words = complete && gap.what && !gap.under && roomy(place) ? LOST : "";
       return { ...place, gap, words, ...(words ? { hole: hole(words, true) } : {}) };
     });
-    hatch(this.canvas, size, [...gaps.map((entry) => ({ ...entry, lost: complete })), ...waiting.map((entry) => ({ ...entry, lost: false }))], pictures);
+    hatch(
+      this.canvas,
+      size,
+      [...gaps.map((entry) => ({ ...entry, lost: complete })), ...waiting.map((entry) => ({ ...entry, lost: false }))],
+      pictures,
+    );
     this.#label(waiting, gaps);
     this.#pencil(scale, size);
   }
@@ -145,7 +150,9 @@ export class Wall {
       if (!words) continue;
       const state = slot ? this.states.get(slot.desk) : "lost";
       const box = { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` };
-      this.root.append(el("p", { class: `place is-${state}`, style: box }, el("span", {}, words, doing[state] ? el("small", {}, doing[state]) : null)));
+      this.root.append(
+        el("p", { class: `place is-${state}`, style: box }, el("span", {}, words, doing[state] ? el("small", {}, doing[state]) : null)),
+      );
     }
   }
 

@@ -11,6 +11,8 @@ const partners = new Map(
 const assistant = new Assistant({
   greeting:
     "Name a painting or a museum label. I read what its record says about other pieces, ask the museums that hold them, and put them in the frame. A second agent writes the loan letters.",
+  keyless:
+    "Works without a key for the paintings on this page. Add your own AI key below to ask about any painting, and to have letters written in each museum's language.",
   partners,
   dialogs: {
     clear_frame: {

@@ -3,10 +3,14 @@
 
 import { clip, words } from "./text.mjs";
 
-const COMMON = new Set("the and for with from that this which where what have has does hold holds held piece pieces panel panels painting paintings part parts rest other others belong belongs your you any".split(" "));
+const COMMON = new Set(
+  "the and for with from that this which where what have has does hold holds held piece pieces panel panels painting paintings part parts rest other others belong belongs your you any".split(
+    " ",
+  ),
+);
 
 /** @param {string} text */
-export const terms = (text) => [...new Set(words(text).filter((word) => word.length > 2 && !COMMON.has(word)))];
+export const terms = (text) => [...new Set(words(text).filter((word) => (word.length > 2 || /\d/.test(word)) && !COMMON.has(word)))];
 
 /**
  * @param {any} record
@@ -119,7 +123,12 @@ export const FIND_PIECES = {
   inputSchema: {
     type: "object",
     properties: {
-      words: { type: "string", minLength: 2, maxLength: 200, description: "The painter, the title or subject, and the name of the whole work when you know it." },
+      words: {
+        type: "string",
+        minLength: 2,
+        maxLength: 200,
+        description: "The painter, the title or subject, and the name of the whole work when you know it.",
+      },
     },
     required: ["words"],
     additionalProperties: false,

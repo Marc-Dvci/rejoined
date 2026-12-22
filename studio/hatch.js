@@ -77,7 +77,8 @@ export function hatch(canvas, size, regions, pictures) {
     const step = coloured ? 3 : 4;
     for (let x = region.x + 1.5; x < region.x + region.w - 0.5; x += step) {
       let y = region.y + random() * 6;
-      const hole = region.hole && Math.abs(x - region.x - region.w / 2) < region.hole.w / 2 ? region.y + (region.h - region.hole.h) / 2 : Infinity;
+      const hole =
+        region.hole && Math.abs(x - region.x - region.w / 2) < region.hole.w / 2 ? region.y + (region.h - region.hole.h) / 2 : Infinity;
       while (y < region.y + region.h) {
         if (y >= hole && y < hole + region.hole.h) y = hole + region.hole.h + random() * 5;
         let end = Math.min(region.y + region.h, y + 16 + random() * 54);

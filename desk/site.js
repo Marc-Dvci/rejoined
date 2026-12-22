@@ -19,16 +19,23 @@ $("#pieces").replaceChildren(
     el(
       "li",
       { "data-ref": record.ref },
-      el("img", { src: record.image.src, alt: `${record.title}, ${record.maker}`, loading: "lazy" }),
+      el("img", { class: record.shape ? "shaped" : "", src: record.image.src, alt: `${record.title}, ${record.maker}`, loading: "lazy" }),
       el(
         "div",
         {},
         el("h3", {}, record.title),
-        el("p", {}, `${record.maker}, ${record.year}. ${record.medium}, ${size(record)}.${record.inventory ? ` Inventory ${record.inventory}.` : ""}`),
+        el(
+          "p",
+          {},
+          `${record.maker}, ${record.year}. ${record.medium.replace(/^./, (first) => first.toUpperCase())}, ${size(record)}.${record.inventory ? ` Inventory ${record.inventory}.` : ""}`,
+        ),
         ...record.texts.map((text) => el("blockquote", {}, text.words, " ", el("cite", {}, el("a", { href: text.url }, text.publisher)))),
       ),
     ),
   ),
 );
-await new Assistant({ greeting: `Ask which pieces are here, or where the rest of one of them is. I search the records of ${museum}.` }).start();
+await new Assistant({
+  keyless: "Works without a key by matching words. Add your own AI key below to ask in your own words.",
+  greeting: `Ask which pieces are here, or where the rest of one of them is. I search the records of ${museum}.`,
+}).start();
 document.documentElement.dataset.ready = "true";

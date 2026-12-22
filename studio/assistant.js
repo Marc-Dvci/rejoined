@@ -23,10 +23,21 @@ export class Assistant {
    *   onPartner?: (host: string, state: PartnerState) => void,
    *   onTurn?: (running: boolean, asked: string, answer: string) => void,
    *   before?: (asked: string) => string[] | null,
+   *   keyless?: string,
    * }} options
    */
-  constructor({ greeting, partners = new Map(), dialogs = {}, onPartner = () => {}, onTurn = () => {}, before = () => null }) {
+  constructor({
+    greeting,
+    partners = new Map(),
+    dialogs = {},
+    onPartner = () => {},
+    onTurn = () => {},
+    before = () => null,
+    keyless = "",
+  }) {
     this.greeting = greeting;
+    /** What the site says when it runs without the visitor's key. */
+    this.words = keyless;
     this.partners = partners;
     this.dialogs = dialogs;
     this.onPartner = onPartner;
@@ -75,9 +86,8 @@ export class Assistant {
       if (first) first.textContent = this.greeting;
       const settings = document.querySelector("#agent-app .ns-settings");
       if (settings) settings.open = false;
-      status.textContent = engine.publisherFundedLLM
-        ? "Works without a key for the paintings on this page. Add your own AI key below to ask anything, and to have letters written."
-        : "Running on your own AI key, in this browser.";
+      this.keyless = !!engine.publisherFundedLLM;
+      status.textContent = engine.publisherFundedLLM ? this.words : "Running on your own AI key, in this browser.";
       return this;
     } catch (error) {
       status.textContent = "The agents could not start. Reload the page to try again.";
@@ -133,7 +143,10 @@ export class Assistant {
     const request = document.createElement("p");
     const said = document.createElement("q");
     said.textContent = info.requestText ?? "";
-    request.append(`${partner ? `It answers for ${partner.museum} from its own website, ` : "It is another website, "}${host}. It will receive only this: `, said);
+    request.append(
+      `${partner ? `It answers for ${partner.museum} from its own website, ` : "It is another website, "}${host}. It will receive only this: `,
+      said,
+    );
     const actions = document.createElement("div");
     actions.className = "slip-actions";
     slip.append(title, request, actions);

@@ -53,7 +53,9 @@ export class Frame {
         const best = slots.sort((a, b) => b.score - a.score)[0] ?? { ref: "", score: 0 };
         const whole = Math.max(...[work.title, ...work.names].map((title) => (holds(title) ? 3 : 1.5 * share(title))));
         const maker = holds(work.maker) || listed.has(words(work.maker).at(-1)) ? 0.8 : 0;
-        return { work, ref: best.score >= 1 ? best.ref : work.start, score: Math.max(whole, best.score >= 1 ? best.score : 0) + maker };
+        // The name of the whole work names every piece at once, unless a museum or a city singles one out.
+        const single = best.score >= 1 && !(holds(work.title) && best.score <= 2);
+        return { work, ref: single ? best.ref : work.start, score: Math.max(whole, best.score >= 1 ? best.score : 0) + maker };
       })
       .filter(({ score }) => score >= 1.2)
       .sort((a, b) => b.score - a.score);
@@ -94,7 +96,11 @@ export class Frame {
         const verdict = checkFit({ piece: record, neighbour, side, words: quoted, wholes: this.wholes() });
         if (!verdict.ok) refused.push({ ref: record.ref, reason: verdict.reason });
         else {
-          this.#add(record, this.#spot(record, this.piece(next_to), side), { ...verdict, words: tidy(quoted), beside: verdict.edge.edge ? next_to : "" });
+          this.#add(record, this.#spot(record, this.piece(next_to), side), {
+            ...verdict,
+            words: tidy(quoted),
+            beside: verdict.edge.edge ? next_to : "",
+          });
           this.#join(record.ref);
           placed.push(record.ref);
         }

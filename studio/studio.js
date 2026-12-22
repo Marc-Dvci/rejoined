@@ -118,7 +118,8 @@ class Studio {
   async #record(ref) {
     const [id, slug] = String(ref).split(":");
     const desk = this.desks.get(id);
-    if (!desk || !/^[a-z0-9-]+$/.test(slug ?? "")) throw new Error(`There is no piece with the ref ${ref}. Copy the ref from a desk's answer.`);
+    if (!desk || !/^[a-z0-9-]+$/.test(slug ?? ""))
+      throw new Error(`There is no piece with the ref ${ref}. Copy the ref from a desk's answer.`);
     const own = this.starts.get(ref);
     if (!this.assistant?.allowed.has(new URL(desk.url).host)) {
       if (own) return own;
@@ -127,7 +128,14 @@ class Studio {
     const reply = await fetch(`${desk.url}/pieces/${slug}.json`, { credentials: "omit" });
     if (!reply.ok) throw new Error(`The desk in ${desk.city} has no record ${ref}.`);
     const record = await reply.json();
-    return { ...record, desk: id, museum: desk.museum, city: desk.city, country: desk.country, image: { ...record.image, src: new URL(record.image.src, `${desk.url}/`).href } };
+    return {
+      ...record,
+      desk: id,
+      museum: desk.museum,
+      city: desk.city,
+      country: desk.country,
+      image: { ...record.image, src: new URL(record.image.src, `${desk.url}/`).href },
+    };
   }
 
   /** @param {{ref: string}} args */
@@ -156,7 +164,8 @@ class Studio {
     );
     const result = this.frame.place(proposals.filter(Boolean));
     for (const piece of this.frame.pieces)
-      if (piece.beside && result.placed?.some(({ ref }) => ref === piece.record.ref)) setTimeout(() => this.wall.measure(piece, this.frame.piece(piece.beside)), 900);
+      if (piece.beside && result.placed?.some(({ ref }) => ref === piece.record.ref))
+        setTimeout(() => this.wall.measure(piece, this.frame.piece(piece.beside)), 900);
     return { ...result, refused: [...(result.refused ?? []), ...lost] };
   }
 
@@ -207,7 +216,9 @@ class Studio {
   changed() {
     const { work, pieces } = this.frame;
     this.letters.clear();
+    const box = this.frame.bounds();
     $("#wall").style.setProperty("--wall", work?.wall ?? "#2f3b42");
+    $("#wall").classList.toggle("long", box.w > box.h * 4);
     this.wall.show(this.frame);
     this.#text(work, pieces);
     this.#loanFile();
@@ -217,7 +228,11 @@ class Studio {
     const complete = work && !this.frame.waiting().length;
     const first = pieces[0]?.record;
     $("#title").textContent = !first ? "The frame is empty" : complete ? (work.found ?? work.title) : (work?.ask ?? first.title);
-    $("#work-title").textContent = !first ? "" : complete ? `${work.maker}, ${work.title}, ${work.year}` : `${first.maker}, ${first.title}, ${first.year}`;
+    $("#work-title").textContent = !first
+      ? ""
+      : complete
+        ? `${work.maker}, ${work.title}, ${work.year}`
+        : `${first.maker}, ${first.title}, ${first.year}`;
     $("#story").textContent = !first
       ? "Name a painting below, or pick one from the next room."
       : complete
@@ -228,24 +243,33 @@ class Studio {
     $("#next").hidden = this.busy;
     $("#next").className = complete ? "solid" : "plain";
     $("#next").textContent = complete ? "Next painting" : "Show me another one";
-    const rows = pieces.map((piece) =>
-      el(
+    const rows = requests(pieces).map(({ desk, museum, city, records }) => {
+      const point = (on) => records.forEach(({ ref }) => this.wall.shown.get(ref)?.classList.toggle("pointed", on));
+      const { state } = pieces.find(({ record }) => record.desk === desk);
+      const says = [records.length > 1 ? `${records.length} pieces` : "", state === "first" ? "" : STATES[state]]
+        .filter(Boolean)
+        .join(", ");
+      return el(
         "li",
         {},
         el(
           "button",
-          { type: "button", onclick: () => this.openRecord(piece.record.ref), onmouseenter: () => this.#point(piece.record.ref, true), onmouseleave: () => this.#point(piece.record.ref, false) },
-          pieces.length > 5 ? `${piece.record.title}, ${piece.record.city}` : `${piece.record.museum}, ${piece.record.city}`,
+          {
+            type: "button",
+            onclick: () => this.openRecord(records[0].ref),
+            onmouseenter: () => point(true),
+            onmouseleave: () => point(false),
+            onfocus: () => point(true),
+            onblur: () => point(false),
+          },
+          museum.includes(city) ? museum : `${museum}, ${city}`,
         ),
-        piece.state === "first" || pieces.length > 5 ? null : el("span", { class: "says" }, STATES[piece.state]),
-      ),
-    );
-    if (complete && work.apart) rows.push(el("li", { class: "apart" }, `They hang ${work.museums > 2 ? "up to " : ""}${thousands(work.apart)} km apart.`));
+        says ? el("span", { class: "says" }, says) : null,
+      );
+    });
+    if (complete && work.apart)
+      rows.push(el("li", { class: "apart" }, `They hang ${work.museums > 2 ? "up to " : ""}${thousands(work.apart)} km apart.`));
     $("#holders").replaceChildren(...(pieces.length > 1 ? rows : []));
-  }
-
-  #point(ref, on) {
-    this.wall.shown.get(ref)?.classList.toggle("pointed", on);
   }
 
   /** @param {string} desk @param {string} state */
@@ -253,7 +277,13 @@ class Studio {
     this.wall.mark(desk, state);
     const cities = (wanted) => list([...this.wall.states].filter(([, value]) => value === wanted).map(([id]) => this.desks.get(id).city));
     const [asking, silent, declined] = ["asking", "silent", "declined"].map(cities);
-    $("#status").textContent = [asking && `Asking ${asking}.`, silent && `Nothing found in ${silent}.`, declined && `Not asked: ${declined}.`].filter(Boolean).join(" ");
+    $("#status").textContent = [
+      asking && `Asking ${asking}.`,
+      silent && `Nothing found in ${silent}.`,
+      declined && `Not asked: ${declined}.`,
+    ]
+      .filter(Boolean)
+      .join(" ");
   }
 
   /** @param {boolean} running @param {string} answer */
@@ -301,7 +331,12 @@ class Studio {
           ),
           el("h3", {}, "What the record says"),
           ...record.texts.map((text) =>
-            el("blockquote", {}, ...mark(text.words), el("cite", {}, el("a", { href: text.url, target: "_blank", rel: "noopener" }, text.publisher))),
+            el(
+              "blockquote",
+              {},
+              ...mark(text.words),
+              el("cite", {}, el("a", { href: text.url, target: "_blank", rel: "noopener" }, text.publisher)),
+            ),
           ),
           piece.state === "first"
             ? null
@@ -318,12 +353,18 @@ class Studio {
 
   #listWorks() {
     const missing = this.works.reduce((sum, work) => sum + work.gaps.filter((gap) => gap.what).length, 0);
-    $("#works-lead").textContent = `${this.works.length} pictures that were cut up, each drawn at the same scale. Pick one, and only its first piece hangs in the frame. ${missing ? "The hatched places are in other museums, or lost." : ""}`;
+    $("#works-lead").textContent =
+      `${COUNT[this.works.length] ?? this.works.length} pictures that were cut up, each drawn at the same scale. Pick one, and only its first piece hangs in the frame. ${missing ? "The hatched places are in other museums, or lost." : ""}`;
     const widest = Math.max(...this.works.map((work) => Math.sqrt(work.width * work.height)));
     $("#works").replaceChildren(
       ...this.works.map((work) => {
         const scale = (210 / widest) * (widest / Math.sqrt(work.width * work.height)) ** 0.55;
-        const box = ({ x, y, w, h }) => ({ left: `${x * scale}px`, top: `${y * scale}px`, width: `${w * scale}px`, height: `${h * scale}px` });
+        const box = ({ x, y, w, h }) => ({
+          left: `${x * scale}px`,
+          top: `${y * scale}px`,
+          width: `${w * scale}px`,
+          height: `${h * scale}px`,
+        });
         const record = this.starts.get(work.start);
         return el(
           "li",
@@ -335,10 +376,18 @@ class Studio {
               "span",
               { class: "mini", "aria-hidden": "true", style: { width: `${work.width * scale}px`, height: `${work.height * scale}px` } },
               ...work.gaps.filter((gap) => !gap.under).map((gap) => el("i", { style: box(gap) })),
-              ...work.slots.map((slot) => (slot.ref === work.start ? el("img", { src: record.image.src, alt: "", loading: "lazy", style: box(slot) }) : el("i", { style: box(slot) }))),
+              ...work.slots.map((slot) =>
+                slot.ref === work.start
+                  ? el("img", { src: record.image.src, alt: "", loading: "lazy", style: box(slot) })
+                  : el("i", { style: box(slot) }),
+              ),
             ),
             el("b", {}, work.maker),
-            el("small", {}, `${work.short ?? work.title}. ${work.slots.length} pieces in ${work.museums} museums, up to ${thousands(work.apart)} km apart.`),
+            el(
+              "small",
+              {},
+              `${work.short ?? work.title}. ${work.slots.length} pieces in ${work.museums} museums, up to ${thousands(work.apart)} km apart.`,
+            ),
           ),
         );
       }),
@@ -390,11 +439,7 @@ class Studio {
       "div",
       { class: "sheet-tools" },
       el("button", { type: "button", class: "solid", onclick: () => window.print() }, "Print the file"),
-      el(
-        "button",
-        { type: "button", class: "plain", onclick: () => this.askLetters() },
-        "Write each letter in the museum’s own language",
-      ),
+      el("button", { type: "button", class: "plain", onclick: () => this.askLetters() }, "Write each letter in the museum’s own language"),
       el("span", { id: "letters-status", role: "status" }),
     );
     $("#file").replaceChildren(tools, sheet);
@@ -447,7 +492,7 @@ class Studio {
     const off = (cm, more, less) => (Math.abs(cm) < 0.05 ? "" : `${Math.abs(cm)} cm too ${cm > 0 ? more : less}`);
     verdict.textContent = fits.length
       ? `That is the size of a missing piece by ${fits[0].maker}. Before you hang it over the stove, show it to a museum.`
-      : `Not one of these. The closest is the missing ${best.maker}, and yours is ${list([off(best.taller, "tall", "short"), off(best.wider, "wide", "narrow")].filter(Boolean))}.`;
+      : `Not one of these. The closest is the missing panel by ${best.maker}, and yours is ${list([off(best.taller, "tall", "short"), off(best.wider, "wide", "narrow")].filter(Boolean))}.`;
   }
 
   #credits() {
@@ -471,6 +516,7 @@ class Studio {
   }
 }
 
+const COUNT = { 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine" };
 const LANGS = { English: "en", French: "fr", Italian: "it", German: "de", Spanish: "es", Portuguese: "pt", Dutch: "nl", Danish: "da" };
 
 export const studio = new Studio();

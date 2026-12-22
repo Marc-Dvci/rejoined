@@ -59,7 +59,10 @@ export function checkHand(piece, neighbour) {
     return { ok: false, reason: `Two painters: ${piece.maker} for "${piece.title}", ${neighbour.maker} for "${neighbour.title}".` };
   const gap = Math.max(piece.from, neighbour.from) - Math.min(piece.to, neighbour.to);
   if (gap > YEARS_APART)
-    return { ok: false, reason: `The dates are ${gap} years apart: ${piece.from} to ${piece.to}, and ${neighbour.from} to ${neighbour.to}.` };
+    return {
+      ok: false,
+      reason: `The dates are ${gap} years apart: ${piece.from} to ${piece.to}, and ${neighbour.from} to ${neighbour.to}.`,
+    };
   return { ok: true };
 }
 
@@ -71,7 +74,9 @@ export function checkHand(piece, neighbour) {
  * @returns {string[]}
  */
 export function namesOf(piece, wholes = []) {
-  return [piece.title, ...(piece.titles ?? []), piece.museum, ...(piece.museums ?? []), piece.city, ...wholes].map(fold).filter((name) => name.length > 3);
+  return [piece.title, ...(piece.titles ?? []), piece.museum, ...(piece.museums ?? []), piece.city, ...wholes]
+    .map(fold)
+    .filter((name) => name.length > 3);
 }
 
 /**
@@ -113,7 +118,8 @@ export function checkFit({ piece, neighbour, side, words, wholes = [] }) {
   if (!SIDES.includes(side)) return refuse(`The side must be one of ${SIDES.join(", ")}.`);
   if (piece.ref === neighbour.ref) return refuse("A piece cannot be its own neighbour.");
   let from = "";
-  let reason = `Neither record holds these words. The record of ${piece.ref} says nothing about other pieces.`;
+  let reason = "Neither record holds these words.";
+  let closest = -1;
   for (const [record, other] of [
     [piece, neighbour],
     [neighbour, piece],
@@ -121,8 +127,13 @@ export function checkFit({ piece, neighbour, side, words, wholes = [] }) {
     for (const text of record.texts) {
       const verdict = checkQuote(words, text.words);
       if (verdict.ok && mentions(words, other, wholes)) from ||= record.ref;
-      else if (verdict.ok) reason = `These words do not name "${other.title}", its museum or the whole work. Quote the sentence that does.`;
-      else if (!from && reason.startsWith("Neither")) reason = verdict.reason;
+      else if (verdict.ok) {
+        closest = Infinity;
+        reason = `These words do not name "${other.title}", its museum or the whole work. Quote the sentence that does.`;
+      } else if ((verdict.close ?? 0) > closest) {
+        closest = verdict.close ?? 0;
+        reason = verdict.reason;
+      }
     }
   }
   if (!from) return refuse(reason);

@@ -39,18 +39,19 @@ export async function loadCollection() {
   const works = await Promise.all(files.map((file) => readJson(`collection/works/${file}`)));
   works.sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || a.id.localeCompare(b.id));
   const records = new Map();
+  const add = (piece, work) => {
+    const desk = deskOf.get(piece.ref.split(":")[0]);
+    if (!desk) return problems.push(`${piece.ref}: no such desk`);
+    if (records.has(piece.ref)) problems.push(`${piece.ref} appears twice`);
+    if (!existsSync(new URL(`collection/img/${piece.ref.replace(":", "/")}.webp`, ROOT))) problems.push(`${piece.ref}: no image`);
+    if (!piece.texts.length) problems.push(`${piece.ref}: no words from a record`);
+    const { id, museum, museums, city, country } = desk;
+    return records.set(piece.ref, { ...piece, desk: id, museum, museums, city, country, ...(work ? { work } : {}) });
+  };
+  // Paintings by the same painters that were never cut, so that a desk can also say "this one is whole".
+  for (const piece of await readJson("collection/whole.json")) add(piece, "");
   for (const work of works) {
-    for (const piece of work.pieces) {
-      const desk = deskOf.get(piece.ref.split(":")[0]);
-      if (!desk) {
-        problems.push(`${piece.ref}: no such desk`);
-        continue;
-      }
-      if (records.has(piece.ref)) problems.push(`${piece.ref} appears twice`);
-      if (!existsSync(new URL(`collection/img/${piece.ref.replace(":", "/")}.webp`, ROOT))) problems.push(`${piece.ref}: no image`);
-      if (!piece.texts.length) problems.push(`${piece.ref}: no words from a record`);
-      records.set(piece.ref, { ...piece, desk: desk.id, museum: desk.museum, museums: desk.museums, city: desk.city, country: desk.country, work: work.title });
-    }
+    for (const piece of work.pieces) add(piece, work.title);
     for (const slot of work.slots) {
       const record = records.get(slot.ref);
       if (!record) problems.push(`${work.id}: no piece ${slot.ref}`);
@@ -66,7 +67,12 @@ export async function loadCollection() {
     }
     for (const piece of work.pieces)
       for (const other of work.pieces)
-        if (piece !== other && records.has(piece.ref) && records.has(other.ref) && !proofOf(work, records.get(piece.ref), records.get(other.ref)))
+        if (
+          piece !== other &&
+          records.has(piece.ref) &&
+          records.has(other.ref) &&
+          !proofOf(work, records.get(piece.ref), records.get(other.ref))
+        )
           problems.push(`${work.id}: no record joins ${piece.ref} to ${other.ref}`);
   }
   return { desks, works, records, problems };

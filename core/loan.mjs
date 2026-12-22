@@ -10,7 +10,7 @@ export const objectLines = (record) =>
   [
     `${record.maker}, ${record.title}`,
     [record.year, record.medium].filter(Boolean).join(", "),
-    `${record.height} × ${record.width} cm`,
+    record.unsized ? "" : `${record.height} × ${record.width} cm`,
     record.inventory ? `Inventory number ${record.inventory}` : "",
     record.credit ?? "",
   ].filter(Boolean);
@@ -23,7 +23,13 @@ export const objectLines = (record) =>
 export function requests(pieces) {
   const byDesk = new Map();
   for (const { record } of pieces) {
-    const entry = byDesk.get(record.desk) ?? { desk: record.desk, museum: record.museum, city: record.city, country: record.country, records: [] };
+    const entry = byDesk.get(record.desk) ?? {
+      desk: record.desk,
+      museum: record.museum,
+      city: record.city,
+      country: record.country,
+      records: [],
+    };
     entry.records.push(record);
     byDesk.set(record.desk, entry);
   }
@@ -69,6 +75,8 @@ export function checkLetter({ subject, body }, { records }, show) {
   const known = new Set(numbers([...records.flatMap(objectLines), show.from, show.to, String(records.length)].join(" ")));
   const strange = [...new Set(numbers(`${subject} ${body}`))].filter((number) => !known.has(number));
   if (strange.length)
-    return refuse(`These numbers are not in the record or the exhibition's dates: ${strange.join(", ")}. Take them out. The page adds the object's data under the letter.`);
+    return refuse(
+      `These numbers are not in the record or the exhibition's dates: ${strange.join(", ")}. Take them out. The page adds the object's data under the letter.`,
+    );
   return { ok: true };
 }

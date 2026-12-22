@@ -33,7 +33,8 @@ export function studioNetwork(desks) {
       {
         name: "restorer",
         function: {
-          description: "Finds the other pieces of a painting that was cut up, asks the museums that hold them, and puts them together in one frame.",
+          description:
+            "Finds the other pieces of a painting that was cut up, asks the museums that hold them, and puts them together in one frame.",
           parameters: REQUEST("A painting, a museum label or a question about where the rest of a picture is."),
         },
         instructions: `You are the restorer of Rejoined. Paintings were cut into pieces and sold to different museums. You find out which museums hold the other pieces, ask each museum's desk, and place the pieces together in the frame on the page.

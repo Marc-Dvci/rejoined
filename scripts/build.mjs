@@ -32,7 +32,16 @@ export async function build({ mode = "local", out = "dist" } = {}) {
   const works = collection.works.map((work) => publishWork(work, collection));
   const index = {
     desks: desks.map(({ id, network: name, museum, city }) => ({ id, network: name, museum, city })),
-    works: works.map(({ id, title, names, maker, slots, gaps, start, after }) => ({ id, title, names, maker, slots, gaps: gaps.filter((gap) => gap.what).map(({ what }) => ({ what })), start, after })),
+    works: works.map(({ id, title, names, maker, slots, gaps, start, after }) => ({
+      id,
+      title,
+      names,
+      maker,
+      slots,
+      gaps: gaps.filter((gap) => gap.what).map(({ what }) => ({ what })),
+      start,
+      after,
+    })),
     proofs: Object.fromEntries(
       collection.works.flatMap((work) =>
         work.slots.flatMap(({ ref: piece }) =>
@@ -49,26 +58,44 @@ export async function build({ mode = "local", out = "dist" } = {}) {
   await Promise.all([
     buildStudio({ works, desks, collection, index, sites, dist, mode }),
     ...desks.map((desk) =>
-      buildDesk({ desk, records: held(desk), images: imageOf, index: { desks: [], works: [], proofs: {} }, dist, mode, studio: sites.studio }),
+      buildDesk({
+        desk,
+        records: held(desk),
+        images: imageOf,
+        index: { desks: [], works: [], proofs: {} },
+        dist,
+        mode,
+        studio: sites.studio,
+      }),
     ),
   ]);
   await json(
     new URL("sites.json", dist),
-    [{ name: "studio", url: sites.studio, network: "restoration_studio" }, ...desks.map(({ id, url, network: name }) => ({ name: id, url, network: name }))],
+    [
+      { name: "studio", url: sites.studio, network: "restoration_studio" },
+      ...desks.map(({ id, url, network: name }) => ({ name: id, url, network: name })),
+    ],
     true,
   );
   return { mode, studio: sites.studio, desks, works };
 }
 
 /** A work as the frame site knows it: places and sizes, and nothing of what the other desks hold. */
-function publishWork(work, { records, desks }) {
+export function publishWork(work, { records, desks }) {
   const { pieces, ...rest } = work;
   const slots = work.slots.map(({ ref, x, y }) => {
     const { title, titles, width, height, desk, museum, city, shape } = records.get(ref);
     return { ref, x, y, w: width, h: height, title, titles, desk, museum, city, ...(shape ? { shape } : {}) };
   });
   const places = [...new Set(slots.map((slot) => slot.desk))].map((id) => desks.find((desk) => desk.id === id).at);
-  return { ...rest, before: printed(work.before ?? ""), after: printed(work.after ?? ""), slots, apart: apart(places), museums: places.length };
+  return {
+    ...rest,
+    before: printed(work.before ?? ""),
+    after: printed(work.after ?? ""),
+    slots,
+    apart: apart(places),
+    museums: places.length,
+  };
 }
 
 async function buildStudio({ works, desks, collection, index, sites, dist, mode }) {
@@ -77,12 +104,24 @@ async function buildStudio({ works, desks, collection, index, sites, dist, mode 
   await mkdir(new URL("img/", publicDir), { recursive: true });
   const own = (await readdir(new URL("studio/", ROOT))).filter((file) => file !== "fonts");
   const first = (ref) => `img/${ref.replace(":", "-")}.webp`;
-  const starts = works.map(({ start }) => ({ ...collection.records.get(start), image: { ...collection.records.get(start).image, src: first(start) } }));
+  const starts = works.map(({ start }) => ({
+    ...collection.records.get(start),
+    image: { ...collection.records.get(start).image, src: first(start) },
+  }));
   await Promise.all([
     ...own.map((file) => cp(new URL(`studio/${file}`, ROOT), new URL(file, publicDir), { recursive: true })),
     ...works.map(({ start }) => cp(imageOf(start), new URL(first(start), publicDir))),
     json(new URL("data/studio.json", publicDir), {
-      desks: desks.map(({ id, network: name, museum, city, country, language, at, url }) => ({ id, network: name, museum, city, country, language, at, url })),
+      desks: desks.map(({ id, network: name, museum, city, country, language, at, url }) => ({
+        id,
+        network: name,
+        museum,
+        city,
+        country,
+        language,
+        at,
+        url,
+      })),
       works,
       starts,
     }),
@@ -106,5 +145,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   };
   const started = Date.now();
   const { mode, studio, desks, works } = await build({ mode: option("mode", "local"), out: option("out", "dist") });
-  console.log(`Built the frame and ${desks.length} desks for ${mode}, ${works.length} works, in ${((Date.now() - started) / 1000).toFixed(1)} s. Open ${studio}`);
+  console.log(
+    `Built the frame and ${desks.length} desks for ${mode}, ${works.length} works, in ${((Date.now() - started) / 1000).toFixed(1)} s. Open ${studio}`,
+  );
 }

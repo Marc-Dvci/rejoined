@@ -1,0 +1,311 @@
+{
+  "id": "ghissi",
+  "rank": 5,
+  "title": "Saint John Altarpiece",
+  "names": [
+    "St. John Altarpiece"
+  ],
+  "maker": "Francescuccio Ghissi",
+  "year": "about 1370",
+  "wall": "#4b2f45",
+  "start": "portland:drusiana",
+  "ask": "Where is the rest of the saint?",
+  "before": "Look at the top corners of this panel. The left one holds a whole red angel. The right one holds half a saint, because the saw went down between him and the next picture.",
+  "found": "Half in Portland, half in Raleigh",
+  "after": "The saint’s other half is on the edge of the next panel, in Raleigh. The altarpiece was sawn up because nine small pictures sold better than one large one. The second whole angel, in New York, closes the row. One panel has never been found.",
+  "order": "In the upper row the red angels are whole only at the two ends, and halves of saints meet in between. The lower row follows the catalogue.",
+  "short": "Saint John Altarpiece",
+  "width": 221.8,
+  "height": 73.6,
+  "slots": [
+    {
+      "ref": "portland:drusiana",
+      "x": 2.2,
+      "y": 1.5
+    },
+    {
+      "ref": "raleigh:crato",
+      "x": 42.3,
+      "y": 0.6
+    },
+    {
+      "ref": "new-york-met:acteus",
+      "x": 138.2,
+      "y": 0
+    },
+    {
+      "ref": "new-york-met:temple",
+      "x": 181.8,
+      "y": 0.4
+    },
+    {
+      "ref": "raleigh:wealth",
+      "x": 1.6,
+      "y": 37.8
+    },
+    {
+      "ref": "raleigh:poisoned-cup",
+      "x": 43.6,
+      "y": 37.6
+    },
+    {
+      "ref": "new-york-met:satheus",
+      "x": 138.3,
+      "y": 37.4
+    },
+    {
+      "ref": "chicago:crucifixion",
+      "x": 85.7,
+      "y": 0.5
+    }
+  ],
+  "gaps": [
+    {
+      "id": "ninth",
+      "what": "the ninth panel",
+      "x": 181.2,
+      "y": 37.4,
+      "w": 39.8,
+      "h": 35.9,
+      "sized": true,
+      "wanted": "Gold ground, a scene from the life of Saint John, who wears a dark blue robe and a pink cloak",
+      "source": "https://portlandartmuseum.org/event/reunited-francescuccio-ghissis-st-john-altarpiece/"
+    }
+  ],
+  "joins": [
+    {
+      "piece": "raleigh:crato",
+      "next_to": "portland:drusiana",
+      "side": "right_of"
+    }
+  ],
+  "pieces": [
+    {
+      "ref": "portland:drusiana",
+      "title": "The Resurrection of Drusiana",
+      "titles": [],
+      "maker": "Francescuccio Ghissi",
+      "year": "about 1370",
+      "from": 1365,
+      "to": 1380,
+      "medium": "tempera and gold on wood",
+      "height": 34.3,
+      "width": 36.8,
+      "inventory": "61.32",
+      "credit": "Portland Art Museum, gift of the Samuel H. Kress Foundation",
+      "url": "https://www.kressfoundation.org/kress-collection/artwork/b5fa24233f0d0b213564eda657bb990c29b785a622439206f41eba8f48f7735",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Figures of saints and cherubim in the spandrels of the arched panels were divided into halves by the dismemberment of the altarpiece and so when fitted together again serve to indicate the sequence of the panels.",
+          "publisher": "Samuel H. Kress Foundation",
+          "url": "https://www.kressfoundation.org/kress-collection/artwork/b5fa24233f0d0b213564eda657bb990c29b785a622439206f41eba8f48f7735"
+        },
+        {
+          "words": "Portland’s painting and three panels in the North Carolina Museum of Art (NCMA) were the gifts of the Samuel H. Kress Foundation. Three additional panels are in the Metropolitan Museum of Art, and the central Crucifixion is in the Art Institute of Chicago.",
+          "publisher": "Portland Art Museum",
+          "url": "https://portlandartmuseum.org/event/reunited-francescuccio-ghissis-st-john-altarpiece/"
+        }
+      ]
+    },
+    {
+      "ref": "raleigh:crato",
+      "title": "Saint John the Evangelist Reproving the Philosopher Crato",
+      "titles": [
+        "Crato"
+      ],
+      "maker": "Francescuccio Ghissi",
+      "year": "about 1370 to 1380",
+      "from": 1365,
+      "to": 1380,
+      "medium": "tempera and gold on wood",
+      "height": 35.6,
+      "width": 41.3,
+      "inventory": "GL.60.17.18",
+      "credit": "North Carolina Museum of Art, Raleigh, gift of the Samuel H. Kress Foundation",
+      "url": "https://ncartmuseum.org/",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Portland’s painting and three panels in the North Carolina Museum of Art (NCMA) were the gifts of the Samuel H. Kress Foundation. Three additional panels are in the Metropolitan Museum of Art, and the central Crucifixion is in the Art Institute of Chicago.",
+          "publisher": "Portland Art Museum",
+          "url": "https://portlandartmuseum.org/event/reunited-francescuccio-ghissis-st-john-altarpiece/"
+        },
+        {
+          "words": "During the 19th or early 20th century, the altarpiece was dismantled and sawed apart because individual panels could be sold more lucratively to art dealers and collectors.",
+          "publisher": "Portland Art Museum",
+          "url": "https://portlandartmuseum.org/event/reunited-francescuccio-ghissis-st-john-altarpiece/"
+        }
+      ]
+    },
+    {
+      "ref": "raleigh:wealth",
+      "title": "Acteus and Eugenius Imploring Saint John the Evangelist to Restore Their Wealth",
+      "titles": [
+        "Acteus and Eugenius"
+      ],
+      "maker": "Francescuccio Ghissi",
+      "year": "about 1370 to 1380",
+      "from": 1365,
+      "to": 1380,
+      "medium": "tempera and gold on wood",
+      "height": 34.9,
+      "width": 38.1,
+      "inventory": "GL.60.17.19",
+      "credit": "North Carolina Museum of Art, Raleigh, gift of the Samuel H. Kress Foundation",
+      "url": "https://ncartmuseum.org/",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Portland’s painting and three panels in the North Carolina Museum of Art (NCMA) were the gifts of the Samuel H. Kress Foundation. Three additional panels are in the Metropolitan Museum of Art, and the central Crucifixion is in the Art Institute of Chicago.",
+          "publisher": "Portland Art Museum",
+          "url": "https://portlandartmuseum.org/event/reunited-francescuccio-ghissis-st-john-altarpiece/"
+        }
+      ]
+    },
+    {
+      "ref": "raleigh:poisoned-cup",
+      "title": "Saint John the Evangelist and the Poisoned Cup",
+      "titles": [
+        "Poisoned Cup"
+      ],
+      "maker": "Francescuccio Ghissi",
+      "year": "about 1370 to 1380",
+      "from": 1365,
+      "to": 1380,
+      "medium": "tempera and gold on wood",
+      "height": 35.2,
+      "width": 38.6,
+      "inventory": "GL.60.17.20",
+      "credit": "North Carolina Museum of Art, Raleigh, gift of the Samuel H. Kress Foundation",
+      "url": "https://ncartmuseum.org/",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Portland’s painting and three panels in the North Carolina Museum of Art (NCMA) were the gifts of the Samuel H. Kress Foundation. Three additional panels are in the Metropolitan Museum of Art, and the central Crucifixion is in the Art Institute of Chicago.",
+          "publisher": "Portland Art Museum",
+          "url": "https://portlandartmuseum.org/event/reunited-francescuccio-ghissis-st-john-altarpiece/"
+        }
+      ]
+    },
+    {
+      "ref": "new-york-met:satheus",
+      "title": "Saint John the Evangelist Raises Satheus to Life",
+      "titles": [
+        "Satheus"
+      ],
+      "maker": "Francescuccio Ghissi",
+      "year": "about 1370",
+      "from": 1365,
+      "to": 1380,
+      "medium": "tempera and gold on wood",
+      "height": 35.9,
+      "width": 41,
+      "inventory": "69.280.1",
+      "credit": "The Metropolitan Museum of Art, New York, gift of Mrs. W. Murray Crane, 1969",
+      "url": "https://www.metmuseum.org/art/collection/search/436495",
+      "image": {
+        "credit": "The Metropolitan Museum of Art, Open Access"
+      },
+      "texts": [
+        {
+          "words": "Portland’s painting and three panels in the North Carolina Museum of Art (NCMA) were the gifts of the Samuel H. Kress Foundation. Three additional panels are in the Metropolitan Museum of Art, and the central Crucifixion is in the Art Institute of Chicago.",
+          "publisher": "Portland Art Museum",
+          "url": "https://portlandartmuseum.org/event/reunited-francescuccio-ghissis-st-john-altarpiece/"
+        }
+      ]
+    },
+    {
+      "ref": "new-york-met:acteus",
+      "title": "Saint John the Evangelist with Acteus and Eugenius",
+      "titles": [
+        "Acteus and Eugenius"
+      ],
+      "maker": "Francescuccio Ghissi",
+      "year": "about 1370",
+      "from": 1365,
+      "to": 1380,
+      "medium": "tempera and gold on wood",
+      "height": 36.5,
+      "width": 41.3,
+      "inventory": "69.280.2",
+      "credit": "The Metropolitan Museum of Art, New York, gift of Mrs. W. Murray Crane, 1969",
+      "url": "https://www.metmuseum.org/art/collection/search/436496",
+      "image": {
+        "credit": "The Metropolitan Museum of Art, Open Access"
+      },
+      "texts": [
+        {
+          "words": "Portland’s painting and three panels in the North Carolina Museum of Art (NCMA) were the gifts of the Samuel H. Kress Foundation. Three additional panels are in the Metropolitan Museum of Art, and the central Crucifixion is in the Art Institute of Chicago.",
+          "publisher": "Portland Art Museum",
+          "url": "https://portlandartmuseum.org/event/reunited-francescuccio-ghissis-st-john-altarpiece/"
+        }
+      ]
+    },
+    {
+      "ref": "new-york-met:temple",
+      "title": "Saint John the Evangelist Causes a Pagan Temple to Collapse",
+      "titles": [
+        "Pagan Temple"
+      ],
+      "maker": "Francescuccio Ghissi",
+      "year": "about 1370",
+      "from": 1365,
+      "to": 1380,
+      "medium": "tempera and gold on wood",
+      "height": 35.9,
+      "width": 38.7,
+      "inventory": "69.280.3",
+      "credit": "The Metropolitan Museum of Art, New York, gift of Mrs. W. Murray Crane, 1969",
+      "url": "https://www.metmuseum.org/art/collection/search/436497",
+      "image": {
+        "credit": "The Metropolitan Museum of Art, Open Access"
+      },
+      "texts": [
+        {
+          "words": "Portland’s painting and three panels in the North Carolina Museum of Art (NCMA) were the gifts of the Samuel H. Kress Foundation. Three additional panels are in the Metropolitan Museum of Art, and the central Crucifixion is in the Art Institute of Chicago.",
+          "publisher": "Portland Art Museum",
+          "url": "https://portlandartmuseum.org/event/reunited-francescuccio-ghissis-st-john-altarpiece/"
+        }
+      ]
+    },
+    {
+      "ref": "chicago:crucifixion",
+      "title": "The Crucifixion",
+      "titles": [],
+      "maker": "Francescuccio Ghissi",
+      "year": "about 1370",
+      "from": 1365,
+      "to": 1380,
+      "medium": "tempera and gold on wood",
+      "height": 72.7,
+      "width": 50.3,
+      "inventory": "1937.1006",
+      "credit": "Art Institute of Chicago, Mr. and Mrs. Martin A. Ryerson Collection",
+      "url": "https://www.artic.edu/artworks/25770/the-crucifixion",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Raleight, North Carolina Museum of Art, Reunited: Francescuccio Ghissi’s St. John Altarpiece, September 10, 2016-March 5, 2017; Portland Art Museum, March 26-Septmber 10, 2017.",
+          "publisher": "Art Institute of Chicago, exhibition history",
+          "url": "https://www.artic.edu/artworks/25770/the-crucifixion"
+        },
+        {
+          "words": "Portland’s painting and three panels in the North Carolina Museum of Art (NCMA) were the gifts of the Samuel H. Kress Foundation. Three additional panels are in the Metropolitan Museum of Art, and the central Crucifixion is in the Art Institute of Chicago.",
+          "publisher": "Portland Art Museum",
+          "url": "https://portlandartmuseum.org/event/reunited-francescuccio-ghissis-st-john-altarpiece/"
+        }
+      ]
+    }
+  ]
+}

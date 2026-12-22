@@ -23,4 +23,4 @@ export function el(tag, props = {}, ...children) {
 export const $ = (selector) => /** @type {any} */ (document.querySelector(selector));
 
 /** A size as people read it. */
-export const size = (record) => `${record.height} × ${record.width} cm`;
+export const size = (record) => (record.unsized ? "size not published" : `${record.height} × ${record.width} cm`);

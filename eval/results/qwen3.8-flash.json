@@ -1,0 +1,273 @@
+{
+ "model": "qwen3.8-flash",
+ "runs": {
+  "los-angeles:hunting": {
+   "frame": [
+    "venice:ladies",
+    "los-angeles:hunting"
+   ],
+   "placed": 1,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 13.7,
+   "answer": "Both pieces are now in the frame.\n\n**Where the rest is:** The panel was sawn apart, probably before the 19th century. Your *Hunting on the Lagoon* (Getty, Los Angeles) is the upper half; the lower half, *Two Venetian Ladies*, is at the Museo Correr in Venice. The records agree: matching lily blossom and empty stem, and identical wood grain prove one panel.\n\n**Still missing:** a third panel of the same size as these two combined, on the left — likely a hinged diptych or shutter leaf. No museum's record claims it, so its whereabouts are unaccounted for.\n\n**Now visible together:** the full vertic"
+  },
+  "venice:ladies": {
+   "frame": [
+    "venice:ladies",
+    "los-angeles:hunting"
+   ],
+   "placed": 1,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 13.1,
+   "answer": "**Venice (Museo Correr)** holds *Two Venetian Ladies*, the lower half; **Los Angeles (J. Paul Getty Museum)** holds *Hunting on the Lagoon*, the upper half — I've placed it above in the frame.\n\nRejoined, the picture shows what neither half could alone: the women sit on a balustrade before a lagoon backdrop with hunters and fishermen, and the lily blossom at the Getty's lower left matches the empty stem in Venice's vase. The identical wood grain proves one panel, sawn apart before the 19th century.\n\nStill missing: a companion leaf of equal size, probably hinged at the left as a diptych or shutt"
+  },
+  "paris:ship": {
+   "frame": [
+    "washington:miser",
+    "paris:ship",
+    "new-haven:intemperance",
+    "rotterdam:pedlar"
+   ],
+   "placed": 3,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 18.6,
+   "answer": "Your *Ship of Fools* is one fragment of a cut Bosch triptych, the \"Wayfarer.\" Four pieces are now in the frame:\n\n- **Paris (Louvre)** – Ship of Fools, upper part of the left wing\n- **New Haven (Yale)** – Allegory of Intemperance / Gluttony and Lust, its bottom third\n- **Washington (NGA)** – Death and the Miser, the right wing\n- **Rotterdam (Boijmans)** – The Pedlar / Wayfarer, the central tondo, painted on the rear of that right wing\n\nRecords say all four panels came from one tree. Still lost: the original central panel — the frame lists it as missing, so the interior of the wings is now reada"
+  },
+  "new-haven:intemperance": {
+   "frame": [
+    "washington:miser",
+    "new-haven:intemperance",
+    "paris:ship",
+    "rotterdam:pedlar"
+   ],
+   "placed": 3,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 18,
+   "answer": "Your panel is a piece of Hieronymus Bosch's **Wayfarer Triptych**, cut up. The parts now in the frame:\n\n- **Yale University Art Gallery, New Haven** – An Allegory of Intemperance (bottom third of the left wing)\n- **Musée du Louvre, Paris** – Ship of Fools (upper part of that same wing)\n- **National Gallery of Art, Washington** – Death and the Miser (right wing)\n- **Museum Boijmans Van Beuningen, Rotterdam** – The Pedlar / Wayfarer tondo; records say it was painted on the rear of the right wing, and its wood came from the same tree as the Paris and Washington panels.\n\nRejoined, the picture show"
+  },
+  "washington:miser": {
+   "frame": [
+    "washington:miser",
+    "rotterdam:pedlar",
+    "paris:ship",
+    "new-haven:intemperance"
+   ],
+   "placed": 3,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 14.6,
+   "answer": "Four pieces are now in the frame, from four museums:\n\n- **Washington** (NGA) — *Death and the Miser*, the right wing\n- **Paris** (Louvre) — *Ship of Fools*, upper left panel\n- **New Haven** (Yale) — *Allegory of Intemperance/Gluttony*, the bottom third cut from that same left panel, placed below it\n- **Rotterdam** (Boijmans) — *The Pedlar / The Wayfarer* tondo, painted on the reverse of the right wing\n\nStill lost: the central panel. Together they show a triptych cut into parts — the wayfarer's story read on both faces — with gluttony beneath the ship of fools, and the miser's death as its coun"
+  },
+  "rotterdam:pedlar": {
+   "frame": [
+    "washington:miser",
+    "rotterdam:pedlar",
+    "paris:ship",
+    "new-haven:intemperance"
+   ],
+   "placed": 3,
+   "madeUp": 0,
+   "refused": 1,
+   "seconds": 18,
+   "answer": "Your Pedlar is one piece of Hieronymus Bosch's Wayfarer Triptych. The others:\n\n- **Museum Boijmans Van Beuningen, Rotterdam** — The Pedlar (the tondo; records say it was painted on the rear of the right panel)\n- **Musée du Louvre, Paris** — Ship of Fools, upper left wing\n- **Yale University Art Gallery, New Haven** — An Allegory of Intemperance (Gluttony and Lust), the bottom third cut from that same left wing\n- **National Gallery of Art, Washington** — Death and the Miser, the right wing\n\nAll four places are now filled. The triptych's centre is listed as lost, though the records name no survi"
+  },
+  "london:virgin": {
+   "frame": [
+    "paris:mocking",
+    "london:virgin",
+    "new-york-frick:flagellation"
+   ],
+   "placed": 2,
+   "madeUp": 0,
+   "refused": 3,
+   "seconds": 15,
+   "answer": "Your panel is one of three known pieces of Cimabue's Diptych of Devotion (c. 1280), a Passion work with four scenes on each wing:\n\n- **National Gallery, London** – The Virgin and Child with Two Angels (yours)\n- **Musée du Louvre, Paris** – The Mocking of Christ, found in a French private collection in 2019\n- **The Frick Collection, New York** – The Flagellation of Christ, there since 1950\n\nStill lost: a scene perhaps showing the Kiss of Judas, and the four scenes of the right leaf. Together the three panels show the Virgin and Child enthroned with the events leading to Christ's death — the Moc"
+  },
+  "paris:mocking": {
+   "frame": [
+    "paris:mocking",
+    "london:virgin",
+    "new-york-frick:flagellation"
+   ],
+   "placed": 2,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 10.7,
+   "answer": "Three panels of Cimabue's lost diptych are now joined in the frame:\n\n- **Paris, Musée du Louvre** – *The Mocking of Christ* (the panel you're standing before)\n- **London, National Gallery** – *The Virgin and Child with Two Angels*\n- **New York, The Frick Collection** – *The Flagellation of Christ*\n\nStill missing: most of the right leaf — probably four more Passion scenes — and a scene perhaps showing the Kiss of Judas. Together the three show they came from one larger complex of about eight small scenes, likely mounted as a diptych of Christ's road to the Crucifixion; no record describes edges"
+  },
+  "new-york-frick:flagellation": {
+   "frame": [
+    "paris:mocking",
+    "new-york-frick:flagellation",
+    "london:virgin"
+   ],
+   "placed": 2,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 13.4,
+   "answer": "Three panels of Cimabue's *Diptych of Devotion* (c. 1280) are now joined in the frame:\n\n- **The Frick Collection, New York** — your *Flagellation of Christ*\n- **Musée du Louvre, Paris** — *The Mocking of Christ* (found in a French kitchen, 2019)\n- **National Gallery, London** — *The Virgin and Child with Two Angels* (found in Suffolk, 2000)\n\nStill lost: perhaps a *Kiss of Judas*, and the four scenes of the other leaf — the whole is thought to have had eight small Passion scenes. Together the three show one devotional wing of Christ's Passion, not three unrelated icons."
+  },
+  "copenhagen:sand": {
+   "frame": [
+    "copenhagen:sand",
+    "paris:chopin"
+   ],
+   "placed": 1,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 9.7,
+   "answer": "The two pieces are now side by side in the frame.\n\n**Where the rest is:** Eugène Delacroix's *Portrait of Frédéric Chopin and George Sand* (1838) was cut in two — Chopin is at the Musée du Louvre, Paris; George Sand is here at Museum Ordrupgaard, Copenhagen. The records say the split was likely made because the owner thought two paintings would sell for more than one.\n\n**Still missing:** the surrounding canvas — Chopin survives as only a head, Sand is narrowly cut, so large areas were lost, including the piano she was meant to sit beside while he played."
+  },
+  "paris:chopin": {
+   "frame": [
+    "copenhagen:sand",
+    "paris:chopin"
+   ],
+   "placed": 1,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 8.2,
+   "answer": "Both pieces are now in the frame.\n\nThe portrait was cut in two: Chopin's head is here at the Louvre, and George Sand (her upper body, narrowly cut) hangs at Museum Ordrupgaard in Copenhagen. The split is thought to have been made because the owner believed two paintings would sell for more than one. Large areas of the original canvas were lost — the piano Chopin played and the surroundings where Sand sat listening were never painted into these fragments, so the double portrait as Delacroix conceived it cannot be fully recovered."
+  },
+  "portland:drusiana": {
+   "frame": [
+    "portland:drusiana",
+    "raleigh:crato",
+    "raleigh:wealth",
+    "raleigh:poisoned-cup",
+    "new-york-met:satheus",
+    "new-york-met:acteus",
+    "new-york-met:temple",
+    "chicago:crucifixion"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 13.4,
+   "answer": "Your panel is one of eight known surviving panels of Francescuccio Ghissi's **Saint John Altarpiece** (about 1370), sawn apart in the 19th or early 20th century so single panels could be sold more lucratively.\n\nWhere the pieces are:\n- **Portland Art Museum** — The Resurrection of Drusiana\n- **North Carolina Museum of Art, Raleigh** — three panels (Crato; Acteus and Eugenius imploring John; the Poisoned Cup)\n- **Metropolitan Museum of Art, New York** — three panels (Satheus raised to life; John with Acteus and Eugenius; the pagan temple collapsing)\n- **Art Institute of Chicago** — the central C"
+  },
+  "raleigh:crato": {
+   "frame": [
+    "portland:drusiana",
+    "raleigh:crato",
+    "raleigh:wealth",
+    "raleigh:poisoned-cup",
+    "new-york-met:satheus",
+    "new-york-met:acteus",
+    "new-york-met:temple",
+    "chicago:crucifixion"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 18.1,
+   "answer": "Your panel belongs to Francescuccio Ghissi's **Saint John Altarpiece** (about 1370), sawn apart in the 19th or early 20th century so single panels could be sold.\n\nEight pieces are now in the frame:\n- **Raleigh, NCMA** — your Crato panel, plus Acteus and Eugenius Imploring Saint John, and the Poisoned Cup\n- **Portland Art Museum** — The Resurrection of Drusiana\n- **New York, Metropolitan Museum** — Raising Satheus; Saint John with Acteus and Eugenius; the Pagan Temple's collapse\n- **Art Institute of Chicago** — the central Crucifixion\n\nStill lost: **the ninth panel**. Together they show the alt"
+  },
+  "new-york-met:acteus": {
+   "frame": [
+    "portland:drusiana",
+    "raleigh:crato",
+    "raleigh:wealth",
+    "raleigh:poisoned-cup",
+    "new-york-met:satheus",
+    "new-york-met:acteus",
+    "new-york-met:temple",
+    "chicago:crucifixion"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 13.3,
+   "answer": "Your panel is one of eight known pieces of Francescuccio Ghissi's **Saint John Altarpiece** (about 1370), sawn apart in the 19th or early 20th century to sell panels separately.\n\nHeld at: Metropolitan Museum of Art, New York (3 panels, yours among them); North Carolina Museum of Art, Raleigh (3); Portland Art Museum (The Resurrection of Drusiana); Art Institute of Chicago (the central Crucifixion). The ninth panel is lost.\n\nRejoined, the arched panels' spandrel saints and cherubim — cut in half — fit again and give the altarpiece its original sequence."
+  },
+  "new-york-met:temple": {
+   "frame": [
+    "portland:drusiana",
+    "new-york-met:temple",
+    "new-york-met:satheus",
+    "new-york-met:acteus",
+    "raleigh:crato",
+    "raleigh:wealth",
+    "raleigh:poisoned-cup",
+    "chicago:crucifixion"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 12.9,
+   "answer": "The panel you are standing before is one of the Met's three; the altarpiece's other pieces are held by four museums:\n\n- **New York, Metropolitan Museum of Art** — 3 panels, including yours (*Pagan Temple*), plus *Satheus* and *Acteus and Eugenius*\n- **Raleigh, North Carolina Museum of Art** — 3 panels (*Crato*, *Acteus and Eugenius Imploring*, *Poisoned Cup*)\n- **Portland Art Museum** — *Resurrection of Drusiana*\n- **Art Institute of Chicago** — the central *Crucifixion*\n\nAll eight known places in the frame are filled. One ninth panel remains lost. Records say the altarpiece was sawn apart in "
+  },
+  "raleigh:wealth": {
+   "frame": [
+    "portland:drusiana",
+    "raleigh:wealth",
+    "raleigh:crato",
+    "raleigh:poisoned-cup",
+    "new-york-met:satheus",
+    "new-york-met:acteus",
+    "new-york-met:temple",
+    "chicago:crucifixion"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 21.8,
+   "answer": "**Where the rest is:** your panel is one of a series from Francescuccio Ghissi’s *Saint John Altarpiece* (about 1370), sawn apart in the 19th or early 20th century so single panels could be sold more lucratively.\n\nThe known pieces are now all in the frame — eight of them:\n- **North Carolina Museum of Art, Raleigh** — three panels, yours among them\n- **Portland Art Museum** — *The Resurrection of Drusiana*\n- **Metropolitan Museum of Art, New York** — three panels\n- **Art Institute of Chicago** — the central *Crucifixion*\n\n**Still missing:** the ninth panel, which no record places.\n\n**What it sh"
+  },
+  "raleigh:poisoned-cup": {
+   "frame": [
+    "portland:drusiana",
+    "raleigh:poisoned-cup",
+    "raleigh:crato",
+    "raleigh:wealth",
+    "new-york-met:satheus",
+    "new-york-met:acteus",
+    "new-york-met:temple",
+    "chicago:crucifixion"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 18.8,
+   "answer": "**Where the rest is:** your *Poisoned Cup* is one of three panels at the North Carolina Museum of Art, Raleigh — with *Saint John Reproving the Philosopher Crato* and *Acteus and Eugenius Imploring Saint John*. The other pieces: *The Resurrection of Drusiana* (Portland Art Museum), three panels at the Metropolitan Museum of Art, New York (*Raises Satheus*, *with Acteus and Eugenius*, *Causes a Pagan Temple to Collapse*), and the central *Crucifixion* at the Art Institute of Chicago.\n\n**Still missing:** the ninth panel; no museum record says where it is.\n\n**What it shows now:** Francescuccio Gh"
+  },
+  "new-york-met:satheus": {
+   "frame": [
+    "portland:drusiana",
+    "new-york-met:satheus",
+    "new-york-met:acteus",
+    "new-york-met:temple",
+    "raleigh:crato",
+    "raleigh:wealth",
+    "raleigh:poisoned-cup",
+    "chicago:crucifixion"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 15.5,
+   "answer": "Eight of the nine panels are now in the frame.\n\n**Where the pieces are:**\n- **New York, Metropolitan Museum of Art** — 3 panels, including the one you're standing before (*Saint John the Evangelist Raises Satheus to Life*), plus *Acteus and Eugenius* and the *Pagan Temple*\n- **Raleigh, North Carolina Museum of Art** — 3 panels (*Crato*, *Acteus and Eugenius Imploring Saint John*, *the Poisoned Cup*)\n- **Portland, Portland Art Museum** — *The Resurrection of Drusiana*\n- **Chicago, Art Institute of Chicago** — the central *Crucifixion*\n\nAll were Kress Foundation gifts, sawed apart in the 19th–ea"
+  },
+  "chicago:crucifixion": {
+   "frame": [
+    "portland:drusiana",
+    "chicago:crucifixion",
+    "raleigh:crato",
+    "raleigh:wealth",
+    "raleigh:poisoned-cup",
+    "new-york-met:satheus",
+    "new-york-met:acteus",
+    "new-york-met:temple"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 16.1,
+   "answer": "All seven panels are placed. One record names no museum I haven't already asked, so nothing further to request.\n\n**Where the rest is:** your *Crucifixion* is the central panel of Francescuccio Ghissi's Saint John Altarpiece (about 1370). The other pieces are held by three museums: the Portland Art Museum (*The Resurrection of Drusiana*), the North Carolina Museum of Art in Raleigh (three panels), and the Metropolitan Museum of Art in New York (three panels). All were given by the Samuel H. Kress Foundation.\n\n**Still missing:** one ninth panel, lost.\n\n**What it shows now:** the altarpiece was s"
+  }
+ }
+}

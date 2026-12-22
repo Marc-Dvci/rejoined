@@ -77,7 +77,9 @@ export async function network(publicDir, name, definition, site) {
     const { stdout } = await run(process.execPath, args);
     if (process.env.VERBOSE) console.log(stdout);
   } catch (error) {
-    throw new Error(`The network ${name} does not pass the official builder:\n${error.stdout ?? ""}${error.stderr ?? ""}`, { cause: error });
+    throw new Error(`The network ${name} does not pass the official builder:\n${error.stdout ?? ""}${error.stderr ?? ""}`, {
+      cause: error,
+    });
   }
 }
 
@@ -102,7 +104,19 @@ export async function buildDesk({ desk, records, images, index, dist, mode, stud
   await Promise.all([
     ...published.map((record) => json(new URL(`pieces/${slug(record.ref)}.json`, publicDir), record)),
     ...records.map((record) => cp(images(record.ref), new URL(`img/${slug(record.ref)}.webp`, publicDir))),
-    json(new URL("desk.json", publicDir), { id, museum, museums, city, country, at, home, url, network: desk.network, studio, records: published }),
+    json(new URL("desk.json", publicDir), {
+      id,
+      museum,
+      museums,
+      city,
+      country,
+      at,
+      home,
+      url,
+      network: desk.network,
+      studio,
+      records: published,
+    }),
   ]);
   await network(publicDir, desk.network, deskNetwork({ ...desk, samples: samplesFor(records) }), {
     frontMan: "registrar",
