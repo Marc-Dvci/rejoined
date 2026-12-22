@@ -106,6 +106,13 @@
 .sheet { background: #fff; max-width: 900px; padding: 50px 60px 56px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 26px 60px rgb(20 32 31 / 0.22); }
 .sheet h3 { font-size: 27px; line-height: 1.2; }
 .sheet .sum { margin-top: 8px; }
+.sheet .plan { position: relative; width: calc(100% * var(--shape)); margin: 28px auto 30px; }
+.sheet .plan img { position: absolute; object-fit: cover; }
+.sheet .plan i { position: absolute; background: repeating-linear-gradient(90deg, #9fb0ad 0 1px, transparent 1px 4px); }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.sheet th { text-align: left; font-weight: 650; }
+.sheet th, .sheet td { padding: 6px 16px 6px 0; vertical-align: top; border-bottom: 1px solid #d4dcda; }
+.sheet td:last-child, .sheet th:last-child { white-space: nowrap; padding-right: 0; }
 .sheet .letters { margin-top: 30px; }
 .sheet .letter { padding-top: 26px; margin-top: 26px; border-top: 1px solid #b9c4c2; }
 .sheet .letter h4 { margin: 0 0 10px; font: 650 18px/1.4 var(--text); }
@@ -180,11 +187,20 @@
 }
 
 .print-copy { display: none; }
+@media screen and (max-width: 640px) {
+  .sheet table, .sheet tbody, .sheet tr, .sheet td { display: block; }
+  .sheet thead { display: none; }
+  .sheet td { border: 0; padding: 0; }
+  .sheet tr { border-bottom: 1px solid #d4dcda; padding: 8px 0; }
+}
+
 @media print {
   @page { margin: 18mm; }
   body { background: #fff; color: #000; font-size: 11.5pt; }
   body > *:not(.print-copy) { display: none !important; }
   .print-copy { display: block; }
   .print-copy .sheet { box-shadow: none; padding: 0; max-width: none; }
+  .print-copy .sheet * { print-color-adjust: exact; }
+  .print-copy .objects, .print-copy table { font-size: 11pt; }
   .print-copy .letter { break-before: page; border: 0; }
 }

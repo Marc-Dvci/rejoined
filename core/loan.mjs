@@ -15,6 +15,13 @@ export const objectLines = (record) =>
     record.credit ?? "",
   ].filter(Boolean);
 
+/** The same facts as one sentence or two, for the page and the printed letter. */
+export const objectText = (record) => {
+  const [name, making, ...rest] = objectLines(record);
+  const size = record.unsized ? [] : [rest.shift()];
+  return `${[name, making, ...size].join(", ")}. ${rest.map((line) => `${line.replace(/\.$/, "")}.`).join(" ")}`.trim();
+};
+
 /**
  * One request per museum, in the order the pieces were found.
  *
@@ -43,16 +50,16 @@ export function requests(pieces) {
  * @param {{work: string, maker: string, others: string[], show: {host: string, from: string, to: string}}} context
  */
 export function plainLetter({ museum, records }, { work, maker, others, show }) {
-  const what = records.length === 1 ? `"${records[0].title}"` : `the ${records.length} pieces listed below`;
+  const what = records.length === 1 ? `\u201c${records[0].title}\u201d` : `the ${records.length} pieces listed below`;
   const host = show.host || "our museum";
   const when = show.from && show.to ? ` from ${show.from} to ${show.to}` : "";
   return {
     subject: `Loan request: ${records.map((record) => record.title).join(", ")}`,
     body: [
       `To the registrar, ${museum}`,
-      `We are preparing an exhibition at ${host}${when} that brings together the surviving pieces of ${work} by ${maker}. We would be grateful to borrow ${what}.`,
+      `We are preparing an exhibition at ${host}${when} that brings together the surviving pieces of \u201c${work}\u201d by ${maker}. We would be grateful to borrow ${what}.`,
       others.length
-        ? `We are writing to the other museums that hold a piece of the same work: ${others.join(", ")}.`
+        ? `We are writing to the other museums that hold a piece of the same work: ${others.join("; ")}.`
         : "Every surviving piece of this work is in your collection.",
       "We would be glad to send our facility report and to discuss dates, transport and insurance.",
     ].join("\n\n"),

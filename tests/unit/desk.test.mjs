@@ -3,7 +3,7 @@ import test from "node:test";
 import { allowSearch, findPieces, PAUSE_MS, search, terms } from "../../core/registrar.mjs";
 import { compareWithGaps } from "../../core/gaps.mjs";
 import { apart, kilometres } from "../../core/geo.mjs";
-import { checkLetter, objectLines, plainLetter, requests } from "../../core/loan.mjs";
+import { checkLetter, objectLines, objectText, plainLetter, requests } from "../../core/loan.mjs";
 import { prove, sentences } from "../../core/proof.mjs";
 import { clip, fold, tidy } from "../../core/text.mjs";
 import { HUNTING, LADIES, LIBERTY, WORK } from "./pieces.mjs";
@@ -136,6 +136,17 @@ test("the data under a letter comes from the record, and a size nobody published
     !objectLines({ ...HUNTING, unsized: true })
       .join(" ")
       .includes("cm"),
+  );
+});
+
+test("under a letter, the object reads as one sentence and its references", () => {
+  assert.equal(
+    objectText(HUNTING),
+    "Vittore Carpaccio, Hunting on the Lagoon, about 1490 to 1495, oil on panel, 75.6 × 63.8 cm. Inventory number 79.PB.72. The J. Paul Getty Museum, Los Angeles.",
+  );
+  assert.equal(
+    objectText({ ...LADIES, unsized: true }),
+    "Vittore Carpaccio, Two Venetian Ladies, about 1490 to 1495, oil on panel. Museo Correr, Venice.",
   );
 });
 

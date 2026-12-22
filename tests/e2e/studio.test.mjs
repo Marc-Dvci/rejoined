@@ -151,6 +151,8 @@ test("the loan file has a letter for each museum, with the exhibition's dates an
   await page.fill('#show [name="to"]', "30 June 2029");
   const file = await page.textContent("#file .sheet");
   assert.equal(await page.locator("#file .letter").count(), 4);
+  assert.equal(await page.locator("#file .plan img").count(), 4);
+  assert.equal(await page.locator("#file tbody tr").count(), 4);
   assert.match(file, /at Musée de l'Œuvre Notre-Dame from 1 March 2029 to 30 June 2029/);
   assert.match(file, /Inventory number 1952\.5\.33/);
   clean();

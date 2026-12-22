@@ -3,7 +3,7 @@
 import { findRest, NO_SUCH_REF } from "./core/actions.mjs";
 import { Frame, named, NOT_NAMED, STATES } from "./core/frame.mjs";
 import { compareWithGaps } from "./core/gaps.mjs";
-import { checkLetter, objectLines, plainLetter, requests } from "./core/loan.mjs";
+import { checkLetter, objectText, plainLetter, requests } from "./core/loan.mjs";
 import { checkQuote } from "./core/quote.mjs";
 import { sentences } from "./core/proof.mjs";
 import { $, el, size } from "./dom.js";
@@ -433,6 +433,26 @@ class Studio {
         { class: "sum" },
         `${pieces.length === 1 ? "One piece" : `${pieces.length} pieces`} from ${groups.length === 1 ? "one museum" : `${groups.length} museums`}. Together they need ${(box.w / 100).toFixed(2)} m of wall, ${(box.h / 100).toFixed(2)} m high.${waiting ? ` ${waiting === 1 ? "One more piece is" : `${waiting} more pieces are`} not in the frame yet.` : ""}`,
       ),
+      this.#hangingPlan(box),
+      el(
+        "table",
+        {},
+        el("thead", {}, el("tr", {}, ...["Piece", "Museum", "Inventory", "Size"].map((name) => el("th", { scope: "col" }, name)))),
+        el(
+          "tbody",
+          {},
+          ...pieces.map(({ record }) =>
+            el(
+              "tr",
+              {},
+              el("td", {}, record.title),
+              el("td", {}, `${record.museum}, ${record.city}`),
+              el("td", {}, record.inventory || "on request"),
+              el("td", {}, size(record)),
+            ),
+          ),
+        ),
+      ),
       el(
         "div",
         { class: "letters" },
@@ -444,7 +464,7 @@ class Studio {
             el("h4", {}, `${group.museum}, ${group.city}`),
             el("p", {}, letter.subject),
             el("p", {}, letter.body),
-            el("ul", { class: "objects", lang: "en" }, ...group.records.map((record) => el("li", {}, objectLines(record).join(". ")))),
+            el("ul", { class: "objects", lang: "en" }, ...group.records.map((record) => el("li", {}, objectText(record)))),
           );
         }),
       ),
@@ -459,6 +479,31 @@ class Studio {
     $("#file").replaceChildren(tools, sheet);
     document.querySelector(".print-copy")?.remove();
     document.body.append(el("div", { class: "print-copy", "aria-hidden": "true" }, sheet.cloneNode(true)));
+  }
+
+  /** How the pieces would hang, in proportion. */
+  #hangingPlan(box) {
+    const part = (value, whole) => `${(100 * value) / whole}%`;
+    const place = ({ x, y, w, h }) => ({
+      left: part(x - box.x, box.w),
+      top: part(y - box.y, box.h),
+      width: part(w, box.w),
+      height: part(h, box.h),
+    });
+    const empty = [...(this.frame.work?.gaps ?? []).filter((gap) => !gap.under), ...this.frame.waiting()];
+    return el(
+      "div",
+      {
+        class: "plan",
+        role: "img",
+        "aria-label": "How the pieces would hang",
+        style: { "aspect-ratio": `${box.w} / ${box.h}`, "--shape": Math.min(1, box.w / box.h / 2.2) },
+      },
+      ...empty.map((gap) => el("i", { style: place(gap) })),
+      ...this.frame.pieces.map(({ record, x, y }) =>
+        el("img", { src: record.image.src, alt: "", crossorigin: "anonymous", style: place({ x, y, w: record.width, h: record.height }) }),
+      ),
+    );
   }
 
   askLetters() {
