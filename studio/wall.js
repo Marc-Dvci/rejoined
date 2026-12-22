@@ -158,8 +158,10 @@ export class Wall {
     const near = this.close && this.frame.pieces.length === 1;
     const zoom = near ? Math.max(1, Math.min(room.w / (first.w * 1.5), (room.h * 0.94) / first.h, 3.6)) : 1;
     $("#hang").classList.toggle("near", near);
-    // The enlarged piece takes no room in the layout, so the pencil makes way for it.
-    $("#pencil").style.marginTop = near ? `${Math.max(18, Math.round((first.h * zoom - size.h) / 2 + 18))}px` : "";
+    // The enlarged piece takes no room in the layout, so the words above and the pencil below make way for it.
+    const beyond = near ? Math.max(0, Math.round((first.h * zoom - size.h) / 2)) : 0;
+    this.root.style.marginTop = beyond ? `${beyond}px` : "";
+    $("#pencil").style.marginTop = near ? `${beyond + 18}px` : "";
     $("#hang").style.minHeight = near ? `${Math.round(room.h * 0.94 + 74)}px` : "";
     const shift = (start, length, whole) => (near ? whole / 2 - (start + length / 2) : 0) * zoom;
     this.root.style.transform = near

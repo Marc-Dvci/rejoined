@@ -288,8 +288,16 @@ test("at five window sizes, every painting opens with its question and its butto
         const found = await page.evaluate(async (work) => {
           const { studio } = await import("/studio.js");
           studio.show(work);
-          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
           const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+          // The first piece of this painting is painted in, and has come to rest.
+          const { ref } = studio.frame.pieces[0].record;
+          const place = () => (document.querySelector(`.piece.ready[data-ref="${ref}"]`) ? JSON.stringify(box(".piece")) : "");
+          for (let last = "", still = 0; still < 3;) {
+            await new Promise((done) => setTimeout(() => requestAnimationFrame(done), 40));
+            const now = place();
+            still = now && now === last ? still + 1 : 0;
+            last = now;
+          }
           const [title, button, story, piece] = ["#title", "#find", "#story", ".piece"].map(box);
           const over = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
           return [
