@@ -9,8 +9,8 @@
    "placed": 1,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 13.6,
-   "answer": "The J. Paul Getty Museum, Los Angeles, holds *Hunting on the Lagoon*, the upper half; Museo Correr, Venice, holds *Two Venetian Ladies*, the lower half. Rejoined, they show the hunting scene behind two women on a balcony, with the Getty lily matching the Correr vase’s empty stem; matching wood grain confirms one panel. The other leaf of the door or diptych is still missing."
+   "seconds": 13.4,
+   "answer": "The Getty's *Hunting on the Lagoon* is the upper half; its other part, *Two Venetian Ladies*, is at the Museo Correr, Venice. Joined, the Venice women sit on the balcony against the Getty's hunting scene, and the Getty's out-of-scale lily blossom meets the empty stem in the Venice vase; identical wood grain proves one panel. Still missing: the other leaf of the door, as large as both together — no museum names it."
   },
   "venice:ladies": {
    "frame": [
@@ -20,8 +20,8 @@
    "placed": 1,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 16.2,
-   "answer": "The lower half, *Two Venetian Ladies*, is at Museo Correr, Venice; the upper half, *Hunting on the Lagoon*, is at the J. Paul Getty Museum, Los Angeles. Together they reveal the hunting scene behind the women and a lily blossom matching the Correr’s empty stem. Still missing: the other leaf of the door, as large as both combined."
+   "seconds": 15.2,
+   "answer": "The two surviving pieces are at the **Museo Correr, Venice** (*Two Venetian Ladies*) and the **J. Paul Getty Museum, Los Angeles** (*Hunting on the Lagoon*). Their wood grain and matching lily blossom and empty stem show they were once one panel. Still missing: the other leaf of the door, as large as these two together."
   },
   "paris:ship": {
    "frame": [

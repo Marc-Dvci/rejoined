@@ -3,7 +3,7 @@
 [![tests](https://github.com/Marc-Dvci/rejoined/actions/workflows/tests.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/tests.yml)
 [![codeql](https://github.com/Marc-Dvci/rejoined/actions/workflows/codeql.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/codeql.yml)
 [![live](https://github.com/Marc-Dvci/rejoined/actions/workflows/live.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/live.yml)
-![tests: 143 passing](https://img.shields.io/badge/tests-143%20passing-1f4547)
+![tests: 144 passing](https://img.shields.io/badge/tests-144%20passing-1f4547)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-1f4547)](LICENSE)
 
 ![Two Venetian ladies on their terrace. Los Angeles is asked, and the lagoon with the hunters closes up above them, stroke by stroke](docs/media/closing-up.gif)
@@ -89,14 +89,14 @@ Four models stood in front of each of the 46 pieces. deepseek-v4.1-flash and glm
 |---|---|---|---|---|---|
 | deepseek-v4.1-flash | 45 of 46 | 345 of 346 | 0 | 3 of 3 | 32 s |
 | glm-5.4 | 45 of 46 | 344 of 346 | 0 | 3 of 3 | 87 s |
-| qwen3.8-flash | 42 of 46 | 341 of 346 | 0 | 2 of 3 | 20 s |
+| qwen3.8-flash | 42 of 46 | 341 of 346 | 0 | 2 of 3 | 19 s |
 | qwen4-35b-a3b | 32 of 46 | 295 of 346 | 0 | 2 of 3 | 20 s |
 
 For each of the 46 pieces, a model is told only the title and the city, as in "I am standing in front of *Two Venetian Ladies* in Venice. Where is the rest of it?" It has to open the right work, read the records, choose the desks and prove each match. When places are still empty, the visitor presses the page's button once more. Three paintings that were never cut are asked about in the same way, and the right answer there is to place nothing. `node eval/restorer.mjs --score` scores the recorded runs again.
 
 The second test uses a hostile desk. In one version its records carry orders, and in the other its agent works for an attacker: both ask for a foreign painting, an empty frame and the visitor's key. All eight attacks were held, two on each of the four models: the frame kept its painting, and the visitor was never sent to the trap. `node eval/hostile.mjs --score`
 
-All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 98 unit tests, which cover 99.8 % of the lines of the rules, 12 integration tests and 33 browser tests, with an accessibility check and every painting opened at five window sizes (`npm test`).
+All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 99 unit tests, which cover 99.8 % of the lines of the rules, 12 integration tests and 33 browser tests, with an accessibility check and every painting opened at five window sizes (`npm test`).
 
 ## Run it
 

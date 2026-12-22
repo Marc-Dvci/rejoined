@@ -128,3 +128,24 @@ test("a quotation with a gap in the middle, or of two words, is refused", () => 
   assert.match(checkQuote("The upper half ... in Los Angeles", LADIES.texts[0].words).reason, /unbroken/);
   assert.match(checkQuote("upper half", LADIES.texts[0].words).reason, /at least 3 words/);
 });
+
+test("a record that only names its own piece proves nothing about another, even when the whole work carries that name", () => {
+  const wholes = ["Two Venetian Ladies and Hunting on the Lagoon", "Two Venetian Ladies"];
+  const words = "The painting known as Two Venetian Ladies, located at the Museo Correr in Venice, is the lower half of a larger panel.";
+  const neighbour = { ...LADIES, texts: [{ words }] };
+  const verdict = place({ neighbour, words, wholes });
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.reason, /do not name "Hunting on the Lagoon"/);
+  assert.equal(agreement({ ...HUNTING, texts: [{ words: "A lagoon." }] }, neighbour, wholes), "none");
+  // The title of the whole still counts, since it speaks of both.
+  const whole = "It was once part of Two Venetian Ladies and Hunting on the Lagoon, a single tall panel.";
+  assert.equal(place({ neighbour: { ...LADIES, texts: [{ words: whole }] }, words: whole, wholes }).ok, true);
+});
+
+test("two painters who share one name are two painters, and a short form of a name is the same one", () => {
+  const by = (maker) => ({ ...HUNTING, maker });
+  assert.equal(checkHand(by("Giovanni Bellini"), by("Gentile Bellini")).ok, false);
+  assert.equal(checkHand(by("Duccio di Buoninsegna"), by("Duccio")).ok, true);
+  assert.equal(checkHand(by("Bosch"), by("Hieronymus Bosch")).ok, true);
+  assert.equal(checkHand(by(""), by("")).ok, false);
+});

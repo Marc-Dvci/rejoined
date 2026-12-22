@@ -144,7 +144,7 @@ export class Assistant {
     const said = document.createElement("q");
     said.textContent = info.requestText ?? "";
     request.append(
-      `${partner ? `It answers for ${partner.museum} from its own website, ` : "It is another website, "}${host}. It will receive only this: `,
+      `${partner ? `It is an independent website built from the public records of ${partner.museum}, ` : "It is another website, "}${host}. It will receive only this: `,
       said,
     );
     const actions = document.createElement("div");

@@ -233,7 +233,7 @@ export async function visit(service, here, { ref, expect }) {
     placed,
     ...counts,
     seconds: Math.round((Date.now() - started) / 100) / 10,
-    answer: answer.slice(0, 600),
+    answer: answer.slice(0, 4000),
   };
 }
 

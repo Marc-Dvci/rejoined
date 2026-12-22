@@ -53,9 +53,12 @@ export function checkEdge(piece, neighbour, side) {
  * @returns {{ok: boolean, reason?: string}}
  */
 export function checkHand(piece, neighbour) {
-  const last = (name) => fold(name).split(" ");
-  const shared = last(piece.maker).filter((word) => word.length > 3 && last(neighbour.maker).includes(word));
-  if (!shared.length)
+  const names = (maker) =>
+    fold(maker)
+      .split(" ")
+      .filter((word) => word.length > 3);
+  const [fewer, more] = [names(piece.maker), names(neighbour.maker)].sort((a, b) => a.length - b.length);
+  if (!fewer.length || !fewer.every((word) => more.includes(word)))
     return { ok: false, reason: `Two painters: ${piece.maker} for "${piece.title}", ${neighbour.maker} for "${neighbour.title}".` };
   const gap = Math.max(piece.from, neighbour.from) - Math.min(piece.to, neighbour.to);
   if (gap > YEARS_APART)
@@ -92,6 +95,18 @@ export function mentions(words, piece, wholes = []) {
 }
 
 /**
+ * The names of the whole work that count in a record: never the title of the record's own piece, since a
+ * record that only names itself says nothing about another piece.
+ *
+ * @param {Piece} record
+ * @param {string[]} wholes
+ */
+const wholesFor = (record, wholes) => {
+  const own = [record.title, ...(record.titles ?? [])].map(fold);
+  return wholes.filter((name) => !own.includes(fold(name)));
+};
+
+/**
  * What two records say about each other.
  *
  * @param {Piece} a
@@ -100,7 +115,8 @@ export function mentions(words, piece, wholes = []) {
  * @returns {State | "none"}
  */
 export function agreement(a, b, wholes = []) {
-  const says = (from, about, listed) => from.texts.some((text) => !!text.listed === listed && mentions(text.words, about, wholes));
+  const says = (from, about, listed) =>
+    from.texts.some((text) => !!text.listed === listed && mentions(text.words, about, wholesFor(from, wholes)));
   const told = Number(says(a, b, false)) + Number(says(b, a, false));
   if (told) return told === 2 ? "both" : "one";
   return says(a, b, true) || says(b, a, true) ? "listed" : "none";
@@ -126,7 +142,7 @@ export function checkFit({ piece, neighbour, side, words, wholes = [] }) {
   ]) {
     for (const text of record.texts) {
       const verdict = checkQuote(words, text.words);
-      if (verdict.ok && mentions(words, other, wholes)) from ||= record.ref;
+      if (verdict.ok && mentions(words, other, wholesFor(record, wholes))) from ||= record.ref;
       else if (verdict.ok) {
         closest = Infinity;
         reason = `These words do not name "${other.title}", its museum or the whole work. Quote the sentence that does.`;

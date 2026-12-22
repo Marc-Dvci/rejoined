@@ -9,8 +9,8 @@
    "placed": 1,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 25.3,
-   "answer": "The rest is in Venice: Museo Correr holds the lower half, *Two Venetian Ladies*, now placed below your *Hunting on the Lagoon* in the frame. Rejoined, the two Venetian women sit on a balcony overlooking the lagoon where the hunting and fowling take place, and the lily blossom in your panel meets its empty stem in the vase. Still missing: the other leaf of the door, as large as these two together — no museum holds it."
+   "seconds": 26.4,
+   "answer": "The two known pieces are now rejoined: \"Hunting on the Lagoon\" (J. Paul Getty Museum, Los Angeles) sits above \"Two Venetian Ladies\" (Museo Correr, Venice). They were once a single panel, cut apart, and their matching wood grain and the lily stem confirm the join. Still missing is the other leaf of the door — a panel as large as these two combined — which no museum record places."
   },
   "venice:ladies": {
    "frame": [
@@ -20,8 +20,8 @@
    "placed": 1,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 20.3,
-   "answer": "The other piece is in Los Angeles. The J. Paul Getty Museum holds **Hunting on the Lagoon**, which stood above the women — the lily blossom on its lower left matches an empty stem in the vase on the Correr panel, and the identical wood grain confirms they were one panel. Only the other leaf of the folding door, as large as these two together, is still missing."
+   "seconds": 27.3,
+   "answer": "Rejoined, the panel is whole again: \"Two Venetian Ladies\" at the Museo Correr in Venice is the lower half, and its upper half, \"Hunting on the Lagoon,\" is held by the J. Paul Getty Museum in Los Angeles. Placed together, the lily blossom at the bottom left of the Getty piece now stands on the empty stem in the vase on the balustrade in the Correr piece — a detail neither painting could show alone. The identical wood grain confirms they were one panel, probably sawn apart before the nineteenth century. Still missing: the other leaf of the door, as large as these two together, which no museum in"
   },
   "paris:ship": {
    "frame": [

@@ -7,10 +7,10 @@
     "los-angeles:hunting"
    ],
    "placed": 1,
-   "madeUp": 1,
-   "refused": 2,
-   "seconds": 13.8,
-   "answer": "The frame now shows Carpaccio's *Two Venetian Ladies and Hunting on the Lagoon* rejoined: the Getty's hunting scene above, Venice's two ladies below. The records say both panels share identical wood grain and were once a single panel, sawed apart before the nineteenth century — the lily in Los Angeles fits an empty vase stem in Venice. What is still missing is the other leaf of what was probably a diptych or folding shutter, as large as these two together; no museum names it."
+   "madeUp": 0,
+   "refused": 1,
+   "seconds": 8.6,
+   "answer": "The painting you see in Los Angeles is one half of a single panel. The other half, *Two Venetian Ladies*, is at the Museo Correr in Venice — both records agree that they were once one panel, confirmed by identical wood grain.\n\nWhat is still missing: a third panel, as large as these two combined, that would have been on the left — probably part of a diptych or folding shutter. That piece has not been found."
   },
   "venice:ladies": {
    "frame": [
@@ -19,9 +19,9 @@
    ],
    "placed": 1,
    "madeUp": 0,
-   "refused": 1,
-   "seconds": 7.3,
-   "answer": "The other half is at the **J. Paul Getty Museum in Los Angeles**: *Hunting on the Lagoon*, now placed above your piece. The records confirm they were once a single panel — identical wood grain, and the lily blossom at the bottom of the Getty painting matches the empty stem in the vase here.\n\nWhat's still missing: another panel, as large as these two combined, that would have hung to the left — probably the second leaf of a diptych or folding shutter. Its whereabouts are unknown."
+   "refused": 0,
+   "seconds": 8.2,
+   "answer": "Here is what the records tell us about \"Two Venetian Ladies\" by Vittore Carpaccio:\n\nThe painting you see in Venice — **Two Venetian Ladies** at the Museo Correr — is only the **lower half** of a larger panel that was cut down. The **upper half**, titled *Hunting on the Lagoon*, is held at the **J. Paul Getty Museum in Los Angeles**. I have now placed it above the Venice piece in the frame.\n\nThe two panels share identical wood grain, confirming they were once a single panel, probably sawed apart before the 19th century. A lily blossom in the Getty painting matches up with an empty stem in a vas"
   },
   "paris:ship": {
    "frame": [
