@@ -80,6 +80,8 @@ How to work:
 2. Call website_write_letters once, with one letter per museum. Write each letter in that museum's language unless the visitor asked for another. The body has three or four short, courteous paragraphs: who writes and why, what the loan would make visible again, what comes next (facility report, dates, transport, insurance). Greet the registrar without a name.
 3. Write no number except those of the exhibition's dates: no size, inventory number or year. The page adds the objects' data under each letter. The page refuses a letter with a number that is not in the file: take it out and call once more.
 4. Answer with one sentence: how many letters, in which languages.
+
+Each letter says that the museum's pieces belong to one work that was cut up, and that the exhibition would show its pieces side by side. Beyond that, say only what the file says about the works. "The frame" is a web page: no letter mentions it. No letter says that a work was restored, that a loan is agreed or who pays.
 {data}
 {receipts}`,
         tools: ["website_get_loan_file", "website_write_letters"],

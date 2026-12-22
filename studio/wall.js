@@ -137,9 +137,10 @@ export class Wall {
       return { ...place, slot, words, ...(words ? { hole: hole(words) } : {}) };
     });
     const complete = !waiting.length;
+    const lost = (this.frame.work?.gaps ?? []).some((gap) => gap.what);
     const gaps = (this.frame.work?.gaps ?? []).map((gap) => {
       const place = put(gap);
-      const words = complete && gap.what && !gap.under && roomy(place) ? LOST : "";
+      const words = complete && lost && !gap.under && roomy(place) ? LOST : "";
       return { ...place, gap, words, ...(words ? { hole: hole(words, true) } : {}) };
     });
     hatch(
