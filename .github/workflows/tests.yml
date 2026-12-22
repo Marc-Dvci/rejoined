@@ -1,0 +1,67 @@
+# On every push: lint, format, types, the collection, unit tests with coverage of the rules, the production build and the
+# kit, the recorded evaluation scored again, then every site in a browser with an accessibility check. Read-only.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: python3 scripts/check_links.py
+      - name: Every place, picture, quotation and join of the collection
+        run: npm run --silent check:collection | tee collection.log
+      - name: Unit tests with coverage of the rules
+        run: npm run coverage | tee unit.log
+        shell: bash
+      - name: Integration tests of the build, the guide and the kit
+        run: npm run test:integration | tee integration.log
+        shell: bash
+      - name: Recorded evaluation, scored again
+        run: |
+          npm run --silent eval:score | tee answers.log
+          node eval/hostile.mjs --score | tee hostile.log
+        shell: bash
+      - name: Summary on the run page
+        if: always()
+        run: |
+          count() { grep -E "^(ℹ|#) $2 " "$1" | grep -Eo '[0-9]+' | head -n 1; }
+          {
+            echo "### Tests"; echo
+            echo "| Kind | Tests | Passed |"; echo "|---|---|---|"
+            echo "| Unit | $(count unit.log tests) | $(count unit.log pass) |"
+            echo "| Integration | $(count integration.log tests) | $(count integration.log pass) |"
+            echo; echo "### Collection"; echo; tail -n 1 collection.log
+            echo; echo "### Evaluation"; echo; sed 's/^/- /' answers.log
+            echo; echo "### Hostile desk"; echo; sed 's/^/- /' hostile.log
+            echo; echo "### Coverage of the rules"; echo; echo '```'; sed -n '/start of coverage/,/end of coverage/p' unit.log; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Every site, end to end, with axe-core
+        run: npm run test:e2e | tee e2e.log
+        shell: bash
+      - name: Summary on the run page
+        if: always()
+        run: |
+          { echo "### Browser tests"; echo; grep -E "^\s*(✔|✖)" e2e.log | sed 's/^ */- /'; } >> "$GITHUB_STEP_SUMMARY"

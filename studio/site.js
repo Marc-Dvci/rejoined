@@ -1,6 +1,7 @@
 // Connects the frame to its agents.
 
 import { Assistant } from "./assistant.js";
+import { STANDS_ALONE } from "./core/actions.mjs";
 import { studio } from "./studio.js";
 
 await studio.ready;
@@ -23,9 +24,8 @@ const assistant = new Assistant({
     },
   },
   onPartner: (host, state) => studio.markDesk(partners.get(host).id, state),
-  onTurn: (running, asked, answer) => studio.turn(running, answer),
-  // Letters need the frame and the exhibition, and nothing of what was said before.
-  before: (asked) => (/\b(letters?|loan file)\b/i.test(asked) ? [] : null),
+  onTurn: (running, asked, answer) => studio.turn(running, asked, answer),
+  before: (asked) => (STANDS_ALONE.test(asked) ? [] : null),
 });
 studio.assistant = assistant;
 await assistant.start();

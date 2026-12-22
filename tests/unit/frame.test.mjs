@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Frame } from "../../core/frame.mjs";
+import { Frame, named } from "../../core/frame.mjs";
 import { HUNTING, LADIES, LIBERTY, PROOF, WORK } from "./pieces.mjs";
 
 const started = (works = [WORK], record = LADIES) => {
@@ -118,6 +118,18 @@ test("the frame of a known work keeps room for what is lost", () => {
   assert.equal(frame.bounds().w, 131.6);
   assert.ok(frame.bounds().h >= 168);
 });
+
+for (const [message, record, ok] of [
+  ["I am standing in front of Two Venetian Ladies in Venice. Where is the rest of it?", LADIES, true],
+  ["Where is the rest of the Carpaccio in Venice?", LADIES, true],
+  ["Liberty leading the people, Paris", LIBERTY, true],
+  ["I am standing in front of Two Venetian Ladies in Venice. Where is the rest of it?", LIBERTY, false],
+  ["Find the rest of the painting in the frame", LIBERTY, false],
+  ["", LADIES, false],
+])
+  test(`"${message}" ${ok ? "lets" : "does not let"} an agent put ${record.title} in the frame`, () => {
+    assert.equal(named(message, record), ok);
+  });
 
 test("emptying the frame leaves nothing, and an empty frame cannot be emptied or added to", () => {
   const { frame } = started();

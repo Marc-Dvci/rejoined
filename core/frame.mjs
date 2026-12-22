@@ -4,6 +4,25 @@
 import { checkEdge, checkFit } from "./fit.mjs";
 import { clip, fold, tidy, words } from "./text.mjs";
 
+/**
+ * Whether a visitor's own message names a painting or its painter. An agent may change the painting in
+ * the frame only then, so that no website it talks to can do it.
+ *
+ * @param {string} message
+ * @param {{title: string, titles?: string[], maker: string}} record
+ */
+export function named(message, record) {
+  const said = new Set(words(message));
+  const share = (text) => {
+    const own = [...new Set(words(text).filter((word) => word.length > 3))];
+    return own.length ? own.filter((word) => said.has(word)).length / own.length : 0;
+  };
+  return said.has(words(record.maker).at(-1)) || [record.title, ...(record.titles ?? [])].some((title) => share(title) > 0.6);
+}
+
+export const NOT_NAMED =
+  "The visitor did not name this painting or its painter, so the frame stays as it is. Go on with the painting in the frame.";
+
 /** Space between pieces that belong together but do not touch, in centimetres. */
 const APART = 4;
 

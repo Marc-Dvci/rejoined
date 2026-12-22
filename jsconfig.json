@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "maxNodeModuleJsDepth": 0
   },
-  "include": ["core/*.mjs", "kit/*.mjs", "scripts/*.mjs"]
+  "include": ["core/*.mjs", "kit/*.mjs", "scripts/*.mjs", "eval/*.mjs"]
 }

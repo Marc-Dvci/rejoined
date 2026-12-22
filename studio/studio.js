@@ -1,6 +1,7 @@
 // The page: the frame on the wall, the list of paintings, the loan file and the missing panels.
 
-import { Frame, STATES } from "./core/frame.mjs";
+import { findRest, NO_SUCH_REF } from "./core/actions.mjs";
+import { Frame, named, NOT_NAMED, STATES } from "./core/frame.mjs";
 import { compareWithGaps } from "./core/gaps.mjs";
 import { checkLetter, objectLines, plainLetter, requests } from "./core/loan.mjs";
 import { checkQuote } from "./core/quote.mjs";
@@ -17,6 +18,8 @@ class Studio {
     this.ready = this.#load();
     this.assistant = null;
     this.busy = false;
+    /** What the visitor said last, in their own words. */
+    this.asked = "";
     this.letters = new Map();
     this.settingsWanted = false;
   }
@@ -82,7 +85,7 @@ class Studio {
   }
 
   findRest() {
-    this.send(`Find the rest of the painting in the frame: ${this.frame.pieces[0].record.title}, ${this.frame.pieces[0].record.city}.`);
+    this.send(findRest(this.frame.pieces[0].record));
   }
 
   /** @param {string} text */
@@ -118,8 +121,7 @@ class Studio {
   async #record(ref) {
     const [id, slug] = String(ref).split(":");
     const desk = this.desks.get(id);
-    if (!desk || !/^[a-z0-9-]+$/.test(slug ?? ""))
-      throw new Error(`There is no piece with the ref ${ref}. Copy the ref from a desk's answer.`);
+    if (!desk || !/^[a-z0-9-]+$/.test(slug ?? "")) throw new Error(NO_SUCH_REF(ref));
     const own = this.starts.get(ref);
     if (!this.assistant?.allowed.has(new URL(desk.url).host)) {
       if (own) return own;
@@ -142,6 +144,7 @@ class Studio {
   async startFrame({ ref }) {
     try {
       const record = await this.#record(ref);
+      if (!named(this.asked, record)) return refuse(NOT_NAMED);
       this.wall.stand(false);
       return this.frame.start(record);
     } catch (error) {
@@ -287,9 +290,10 @@ class Studio {
       .join(" ");
   }
 
-  /** @param {boolean} running @param {string} answer */
-  turn(running, answer) {
+  /** @param {boolean} running @param {string} asked the visitor's own words @param {string} answer */
+  turn(running, asked, answer) {
     this.busy = running;
+    this.asked = asked;
     document.body.classList.toggle("busy", running);
     $("#find").disabled = running;
     $("#next").hidden = running;
@@ -359,7 +363,7 @@ class Studio {
   #listWorks() {
     const missing = this.works.reduce((sum, work) => sum + work.gaps.filter((gap) => gap.what).length, 0);
     $("#works-lead").textContent =
-      `${COUNT[this.works.length] ?? this.works.length} pictures that were cut up, each drawn at the same scale. Pick one, and only its first piece hangs in the frame. ${missing ? "The hatched places are in other museums, or lost." : ""}`;
+      `${COUNT[this.works.length] ?? this.works.length} pictures that were cut up, each in its true proportions. Pick one, and only its first piece hangs in the frame. ${missing ? "The hatched places are in other museums, or lost." : ""}`;
     const widest = Math.max(...this.works.map((work) => Math.sqrt(work.width * work.height)));
     $("#works").replaceChildren(
       ...this.works.map((work) => {

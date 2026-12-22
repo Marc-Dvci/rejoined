@@ -1,6 +1,6 @@
 node_modules/
 dist/
-shelves/
+desks/
 coverage/
 .env
 *.log

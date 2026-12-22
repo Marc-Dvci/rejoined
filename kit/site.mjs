@@ -7,7 +7,22 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { deskNetwork, manifest } from "../scripts/networks.mjs";
 
-const run = promisify(execFile);
+const exec = promisify(execFile);
+/** The official builder starts one process per network. A few at a time keep a shared computer usable. */
+const AT_ONCE = 4;
+let running = 0;
+const queue = [];
+/** @param {string} command @param {string[]} args */
+async function run(command, args) {
+  if (running >= AT_ONCE) await new Promise((resolve) => queue.push(resolve));
+  running += 1;
+  try {
+    return await exec(command, args);
+  } finally {
+    running -= 1;
+    queue.shift()?.();
+  }
+}
 const ROOT = new URL("../", import.meta.url);
 // Only a server-side runner uses these two, so the published sites leave them out.
 const UNUSED = ["agent-runner.bundle.js", "langchain-runner.mjs"];

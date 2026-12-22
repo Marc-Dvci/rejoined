@@ -1,13 +1,13 @@
 dist/
-shelves/
+desks/
 vendor/
 coverage/
 .test-build-*/
-books/
-events/
+collection/
 eval/results/
 eval/*.json
 *.css
 *.html
 *.md
+*.svg
 package-lock.json

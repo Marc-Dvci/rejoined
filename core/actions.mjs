@@ -7,6 +7,14 @@ const text = (description, maxLength, minLength = 1) => ({ type: "string", minLe
 const REF = text("The ref of a piece, copied exactly from a desk's answer, such as los-angeles:hunting.", 60, 4);
 const nothing = { type: "object", properties: {}, additionalProperties: false };
 
+/** What the page's button asks for the painting in the frame. */
+export const findRest = ({ title, city }) => `Find the rest of the painting in the frame: ${title}, ${city}.`;
+
+/** Requests that need the frame and nothing of what was said before. A long conversation leads small models astray. */
+export const STANDS_ALONE = /\b(letters?|loan file)\b|^Find the rest of the painting in the frame/i;
+
+export const NO_SUCH_REF = (ref) => `There is no piece with the ref ${ref}. Copy the ref from a desk's answer.`;
+
 /**
  * @param {string[]} deskIds
  */

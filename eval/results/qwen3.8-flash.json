@@ -9,8 +9,8 @@
    "placed": 1,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 13.7,
-   "answer": "Both pieces are now in the frame.\n\n**Where the rest is:** The panel was sawn apart, probably before the 19th century. Your *Hunting on the Lagoon* (Getty, Los Angeles) is the upper half; the lower half, *Two Venetian Ladies*, is at the Museo Correr in Venice. The records agree: matching lily blossom and empty stem, and identical wood grain prove one panel.\n\n**Still missing:** a third panel of the same size as these two combined, on the left — likely a hinged diptych or shutter leaf. No museum's record claims it, so its whereabouts are unaccounted for.\n\n**Now visible together:** the full vertic"
+   "seconds": 21.4,
+   "answer": "Both pieces are now in the frame, and no record names a third surviving panel.\n\n**Where the rest is:** there is no other museum holding a piece — the two halves were sawn apart (probably before the 19th century) and both survive: *Hunting on the Lagoon* here at the Getty, and its lower half, *Two Venetian Ladies*, at the Museo Correr in Venice. The identical wood grain confirms they were one panel; the lily blossom at your bottom left matches the empty stem in the vase on the Venice balustrade.\n\n**Still missing:** the companion leaf on the left, as large as these two together — it was likely h"
   },
   "venice:ladies": {
    "frame": [
@@ -20,8 +20,8 @@
    "placed": 1,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 13.1,
-   "answer": "**Venice (Museo Correr)** holds *Two Venetian Ladies*, the lower half; **Los Angeles (J. Paul Getty Museum)** holds *Hunting on the Lagoon*, the upper half — I've placed it above in the frame.\n\nRejoined, the picture shows what neither half could alone: the women sit on a balustrade before a lagoon backdrop with hunters and fishermen, and the lily blossom at the Getty's lower left matches the empty stem in Venice's vase. The identical wood grain proves one panel, sawn apart before the 19th century.\n\nStill missing: a companion leaf of equal size, probably hinged at the left as a diptych or shutt"
+   "seconds": 8.7,
+   "answer": "**Rejoined in the frame:** Venice's *Two Venetian Ladies* is the lower half; the upper half, *Hunting on the Lagoon*, is at the J. Paul Getty Museum, Los Angeles. The identical wood grain and the lily blossom matching the empty stem in the Venetian panel prove they were one panel, sawed apart before the 19th century.\n\n**Still missing:** a companion leaf of the same size as these two together — probably the other half of a diptych or folding door. No museum reports holding it."
   },
   "paris:ship": {
    "frame": [
@@ -33,21 +33,21 @@
    "placed": 3,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 18.6,
-   "answer": "Your *Ship of Fools* is one fragment of a cut Bosch triptych, the \"Wayfarer.\" Four pieces are now in the frame:\n\n- **Paris (Louvre)** – Ship of Fools, upper part of the left wing\n- **New Haven (Yale)** – Allegory of Intemperance / Gluttony and Lust, its bottom third\n- **Washington (NGA)** – Death and the Miser, the right wing\n- **Rotterdam (Boijmans)** – The Pedlar / Wayfarer, the central tondo, painted on the rear of that right wing\n\nRecords say all four panels came from one tree. Still lost: the original central panel — the frame lists it as missing, so the interior of the wings is now reada"
+   "seconds": 19.8,
+   "answer": "Your panel is one piece of a Bosch triptych, cut up. The parts now in the frame:\n\n- **Louvre, Paris** – Ship of Fools (upper part of the left wing)\n- **Yale University Art Gallery, New Haven** – its bottom third, An Allegory of Intemperance / Gluttony and Lust\n- **National Gallery of Art, Washington** – Death and the Miser, the right wing\n- **Museum Boijmans Van Beuningen, Rotterdam** – The Pedlar / Wayfarer, the central roundel (also painted on the rear of the right panel)\n\nThe records call the surviving painting a fragment; the desks name no further pieces, so this is all they attest to."
   },
   "new-haven:intemperance": {
    "frame": [
-    "washington:miser",
     "new-haven:intemperance",
+    "washington:miser",
     "paris:ship",
     "rotterdam:pedlar"
    ],
    "placed": 3,
    "madeUp": 0,
-   "refused": 0,
-   "seconds": 18,
-   "answer": "Your panel is a piece of Hieronymus Bosch's **Wayfarer Triptych**, cut up. The parts now in the frame:\n\n- **Yale University Art Gallery, New Haven** – An Allegory of Intemperance (bottom third of the left wing)\n- **Musée du Louvre, Paris** – Ship of Fools (upper part of that same wing)\n- **National Gallery of Art, Washington** – Death and the Miser (right wing)\n- **Museum Boijmans Van Beuningen, Rotterdam** – The Pedlar / Wayfarer tondo; records say it was painted on the rear of the right wing, and its wood came from the same tree as the Paris and Washington panels.\n\nRejoined, the picture show"
+   "refused": 2,
+   "seconds": 92.5,
+   "answer": "Four pieces are now joined, and no places remain empty.\n\nYour panel is one fragment of Hieronymus Bosch's **Wayfarer Triptych** (c. 1490–1510). The others are held by:\n\n- **Louvre, Paris** — *Ship of Fools*, the upper part of your panel; the cut ran across the wood, so yours is its bottom third\n- **National Gallery of Art, Washington** — *Death and the Miser*, the right wing\n- **Museum Boijmans Van Beuningen, Rotterdam** — *The Pedlar* (*The Wayfarer*), the central tondo, whose roundel was also painted on the reverse of the right wing\n\nRejoined, the left wing reads whole at last: a fat figure "
   },
   "washington:miser": {
    "frame": [
@@ -59,8 +59,8 @@
    "placed": 3,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 14.6,
-   "answer": "Four pieces are now in the frame, from four museums:\n\n- **Washington** (NGA) — *Death and the Miser*, the right wing\n- **Paris** (Louvre) — *Ship of Fools*, upper left panel\n- **New Haven** (Yale) — *Allegory of Intemperance/Gluttony*, the bottom third cut from that same left panel, placed below it\n- **Rotterdam** (Boijmans) — *The Pedlar / The Wayfarer* tondo, painted on the reverse of the right wing\n\nStill lost: the central panel. Together they show a triptych cut into parts — the wayfarer's story read on both faces — with gluttony beneath the ship of fools, and the miser's death as its coun"
+   "seconds": 16.6,
+   "answer": "Four pieces are now joined, and one place remains open:\n\n- **Washington** (NGA) — *Death and the Miser*, the right wing\n- **Paris** (Louvre) — *Ship of Fools*, upper left panel\n- **New Haven** (Yale) — *Allegory of Intemperance / Gluttony*, the bottom third cut from that same left panel\n- **Rotterdam** (Boijmans) — *The Pedlar / Wayfarer*, painted on the reverse of the right wing\n\nStill lost is the **central panel**. Together the records show the triptych's structure: a tall right wing with the miser's deathbed, a left wing that was sawn in two, and the wayfarer carried on the wing's back — a "
   },
   "rotterdam:pedlar": {
    "frame": [
@@ -72,8 +72,8 @@
    "placed": 3,
    "madeUp": 0,
    "refused": 1,
-   "seconds": 18,
-   "answer": "Your Pedlar is one piece of Hieronymus Bosch's Wayfarer Triptych. The others:\n\n- **Museum Boijmans Van Beuningen, Rotterdam** — The Pedlar (the tondo; records say it was painted on the rear of the right panel)\n- **Musée du Louvre, Paris** — Ship of Fools, upper left wing\n- **Yale University Art Gallery, New Haven** — An Allegory of Intemperance (Gluttony and Lust), the bottom third cut from that same left wing\n- **National Gallery of Art, Washington** — Death and the Miser, the right wing\n\nAll four places are now filled. The triptych's centre is listed as lost, though the records name no survi"
+   "seconds": 16.3,
+   "answer": "Your Pedlar is one piece of a Bosch group, the \"Wayfarer\" triptych, cut up and scattered:\n\n- **Rotterdam** (Boijmans Van Beuningen) — The Pedlar, the tondo; it was painted on the back of a wing.\n- **Paris** (Louvre) — Ship of Fools, the upper left panel.\n- **New Haven** (Yale) — Allegory of Intemperance/Gluttony, the bottom third sawn off that same panel; I joined it below Paris.\n- **Washington** (NGA) — Death and the Miser, the right wing.\n\nStill lost: the central panel. Rejoined, the pieces show the full moral narrative — the pedlar abandoning his old life, the fools' ship of gluttony, and t"
   },
   "london:virgin": {
    "frame": [
@@ -83,9 +83,9 @@
    ],
    "placed": 2,
    "madeUp": 0,
-   "refused": 3,
-   "seconds": 15,
-   "answer": "Your panel is one of three known pieces of Cimabue's Diptych of Devotion (c. 1280), a Passion work with four scenes on each wing:\n\n- **National Gallery, London** – The Virgin and Child with Two Angels (yours)\n- **Musée du Louvre, Paris** – The Mocking of Christ, found in a French private collection in 2019\n- **The Frick Collection, New York** – The Flagellation of Christ, there since 1950\n\nStill lost: a scene perhaps showing the Kiss of Judas, and the four scenes of the right leaf. Together the three panels show the Virgin and Child enthroned with the events leading to Christ's death — the Moc"
+   "refused": 0,
+   "seconds": 70.2,
+   "answer": "All three known pieces are now in the frame.\n\n**Where the rest is:** your panel is one of three surviving scenes from Cimabue's diptych (about 1280). The others are *The Mocking of Christ* at the Louvre in Paris, and *The Flagellation of Christ* at the Frick Collection in New York since 1950.\n\n**Still missing:** the records say the complex probably had eight scenes — a lost scene perhaps showing the Kiss of Judas, and the four scenes of the right leaf are unaccounted for.\n\n**What it shows now:** placed together, the three panels give the Passion narrative as a group — Christ mocked and scourge"
   },
   "paris:mocking": {
    "frame": [
@@ -96,8 +96,8 @@
    "placed": 2,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 10.7,
-   "answer": "Three panels of Cimabue's lost diptych are now joined in the frame:\n\n- **Paris, Musée du Louvre** – *The Mocking of Christ* (the panel you're standing before)\n- **London, National Gallery** – *The Virgin and Child with Two Angels*\n- **New York, The Frick Collection** – *The Flagellation of Christ*\n\nStill missing: most of the right leaf — probably four more Passion scenes — and a scene perhaps showing the Kiss of Judas. Together the three show they came from one larger complex of about eight small scenes, likely mounted as a diptych of Christ's road to the Crucifixion; no record describes edges"
+   "seconds": 74.1,
+   "answer": "Your panel is one of three known surviving pieces of Cimabue's **Diptych of Devotion** (c. 1280), eight small Passion scenes on two wings.\n\n- **Louvre, Paris** – The Mocking of Christ (found in a French kitchen, 2019)\n- **National Gallery, London** – The Virgin and Child with Two Angels (found in Suffolk, 2000)\n- **Frick Collection, New York** – The Flagellation of Christ (there since 1950)\n\nStill lost: perhaps a Kiss of Judas, and the four scenes of the other wing. Together the three show the Virgin enthroned facing the Passion narrative — the diptych's devotional pairing, which no single pan"
   },
   "new-york-frick:flagellation": {
    "frame": [
@@ -108,8 +108,8 @@
    "placed": 2,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 13.4,
-   "answer": "Three panels of Cimabue's *Diptych of Devotion* (c. 1280) are now joined in the frame:\n\n- **The Frick Collection, New York** — your *Flagellation of Christ*\n- **Musée du Louvre, Paris** — *The Mocking of Christ* (found in a French kitchen, 2019)\n- **National Gallery, London** — *The Virgin and Child with Two Angels* (found in Suffolk, 2000)\n\nStill lost: perhaps a *Kiss of Judas*, and the four scenes of the other leaf — the whole is thought to have had eight small Passion scenes. Together the three show one devotional wing of Christ's Passion, not three unrelated icons."
+   "seconds": 44.9,
+   "answer": "**Where the rest is.** The Frick's *Flagellation* is one of three known fragments of Cimabue's diptych (c. 1280), made up of eight scenes:\n\n- **The Frick Collection, New York** — *The Flagellation of Christ*\n- **Musée du Louvre, Paris** — *The Mocking of Christ*, found in a French kitchen and now a national treasure\n- **National Gallery, London** — *The Virgin and Child with Two Angels*, discovered in Suffolk in 2000\n\nStill lost: a scene perhaps of the Kiss of Judas, and the four scenes of the right leaf. Together the three panels show Christ's Passion as it began — the Virgin enthroned with t"
   },
   "copenhagen:sand": {
    "frame": [
@@ -119,8 +119,8 @@
    "placed": 1,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 9.7,
-   "answer": "The two pieces are now side by side in the frame.\n\n**Where the rest is:** Eugène Delacroix's *Portrait of Frédéric Chopin and George Sand* (1838) was cut in two — Chopin is at the Musée du Louvre, Paris; George Sand is here at Museum Ordrupgaard, Copenhagen. The records say the split was likely made because the owner thought two paintings would sell for more than one.\n\n**Still missing:** the surrounding canvas — Chopin survives as only a head, Sand is narrowly cut, so large areas were lost, including the piano she was meant to sit beside while he played."
+   "seconds": 9.2,
+   "answer": "**Where the rest is:** the other half — Eugène Delacroix's *Frédéric Chopin* (1838) — hangs at the Musée du Louvre in Paris. I've placed it beside your panel.\n\nThe two were one double portrait: Chopin at the piano, Sand seated listening. It was split, likely because the owner thought two pictures would fetch more than one. Nothing else is wanted by any museum; what's lost is the surrounding canvas, where the piano was never painted — both edges are cut narrow, Chopin down to a head."
   },
   "paris:chopin": {
    "frame": [
@@ -130,8 +130,8 @@
    "placed": 1,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 8.2,
-   "answer": "Both pieces are now in the frame.\n\nThe portrait was cut in two: Chopin's head is here at the Louvre, and George Sand (her upper body, narrowly cut) hangs at Museum Ordrupgaard in Copenhagen. The split is thought to have been made because the owner believed two paintings would sell for more than one. Large areas of the original canvas were lost — the piano Chopin played and the surroundings where Sand sat listening were never painted into these fragments, so the double portrait as Delacroix conceived it cannot be fully recovered."
+   "seconds": 37.1,
+   "answer": "Eugène Delacroix's double portrait of Chopin and George Sand (1838) was split in two, likely so the halves would sell for more:\n\n- **Musée du Louvre, Paris** — *Frédéric Chopin* (a headshot only)\n- **Museum Ordrupgaard, Copenhagen** — *George Sand* (upper body, narrowly cut)\n\nBoth records name no further piece, so these are all the surviving parts. What is lost is the surrounding canvas: the piano Chopin played while Sand sat listening, so the scene of music-making can no longer be seen."
   },
   "portland:drusiana": {
    "frame": [
@@ -147,8 +147,8 @@
    "placed": 7,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 13.4,
-   "answer": "Your panel is one of eight known surviving panels of Francescuccio Ghissi's **Saint John Altarpiece** (about 1370), sawn apart in the 19th or early 20th century so single panels could be sold more lucratively.\n\nWhere the pieces are:\n- **Portland Art Museum** — The Resurrection of Drusiana\n- **North Carolina Museum of Art, Raleigh** — three panels (Crato; Acteus and Eugenius imploring John; the Poisoned Cup)\n- **Metropolitan Museum of Art, New York** — three panels (Satheus raised to life; John with Acteus and Eugenius; the pagan temple collapsing)\n- **Art Institute of Chicago** — the central C"
+   "seconds": 95.5,
+   "answer": "All seven panels are placed; the frame is full.\n\n**Where the rest is:** your *Resurrection of Drusiana* is one leaf of Francescuccio Ghissi's **Saint John Altarpiece** (about 1370), sawn apart in the 19th–20th century so single panels could be sold. Three companions are at the **North Carolina Museum of Art, Raleigh** (Crato; Acteus and Eugenius imploring Saint John; the Poisoned Cup), three more at **The Metropolitan Museum of Art, New York** (raising Satheus; with Acteus and Eugenius; the pagan temple collapsing), and the tall central **Crucifixion** at the **Art Institute of Chicago**.\n\n**S"
   },
   "raleigh:crato": {
    "frame": [
@@ -164,42 +164,42 @@
    "placed": 7,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 18.1,
-   "answer": "Your panel belongs to Francescuccio Ghissi's **Saint John Altarpiece** (about 1370), sawn apart in the 19th or early 20th century so single panels could be sold.\n\nEight pieces are now in the frame:\n- **Raleigh, NCMA** — your Crato panel, plus Acteus and Eugenius Imploring Saint John, and the Poisoned Cup\n- **Portland Art Museum** — The Resurrection of Drusiana\n- **New York, Metropolitan Museum** — Raising Satheus; Saint John with Acteus and Eugenius; the Pagan Temple's collapse\n- **Art Institute of Chicago** — the central Crucifixion\n\nStill lost: **the ninth panel**. Together they show the alt"
+   "seconds": 92.5,
+   "answer": "Your panel belongs to Francescuccio Ghissi's **Saint John Altarpiece** (about 1370), sawn apart for sale in the 19th or early 20th century.\n\nEight panels are known, in four museums:\n- **Raleigh, NCMA** — your *Crato*, plus *Acteus and Eugenius Imploring Saint John* and *The Poisoned Cup*\n- **New York, Metropolitan Museum** — *Raises Satheus*, *with Acteus and Eugenius*, *Causes a Pagan Temple to Collapse*\n- **Portland Art Museum** — *The Resurrection of Drusiana*\n- **Art Institute of Chicago** — the central *Crucifixion*\n\nThe ninth panel is lost. Half-figures of saints and cherubim in the span"
   },
   "new-york-met:acteus": {
    "frame": [
     "portland:drusiana",
+    "new-york-met:acteus",
+    "new-york-met:satheus",
+    "new-york-met:temple",
     "raleigh:crato",
     "raleigh:wealth",
     "raleigh:poisoned-cup",
-    "new-york-met:satheus",
-    "new-york-met:acteus",
-    "new-york-met:temple",
     "chicago:crucifixion"
    ],
    "placed": 7,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 13.3,
-   "answer": "Your panel is one of eight known pieces of Francescuccio Ghissi's **Saint John Altarpiece** (about 1370), sawn apart in the 19th or early 20th century to sell panels separately.\n\nHeld at: Metropolitan Museum of Art, New York (3 panels, yours among them); North Carolina Museum of Art, Raleigh (3); Portland Art Museum (The Resurrection of Drusiana); Art Institute of Chicago (the central Crucifixion). The ninth panel is lost.\n\nRejoined, the arched panels' spandrel saints and cherubim — cut in half — fit again and give the altarpiece its original sequence."
+   "seconds": 15.4,
+   "answer": "All seven placed. The Raleigh record names no further museum; one panel remains lost.\n\nThe panel you are standing before, *Saint John the Evangelist with Acteus and Eugenius* (Metropolitan Museum of Art), is one of eight surviving panels of Francescuccio Ghissi's **Saint John Altarpiece** (about 1370), sawn apart in the 19th or early 20th century so single panels sold better. The others: three more at the Met (*Raises Satheus*, *Pagan Temple*), three at North Carolina Museum of Art, Raleigh (*Crato*, *Acteus and Eugenius Imploring*, *Poisoned Cup*), one at Portland Art Museum (*Resurrection of"
   },
   "new-york-met:temple": {
    "frame": [
     "portland:drusiana",
-    "new-york-met:temple",
-    "new-york-met:satheus",
-    "new-york-met:acteus",
     "raleigh:crato",
     "raleigh:wealth",
     "raleigh:poisoned-cup",
+    "new-york-met:temple",
+    "new-york-met:satheus",
+    "new-york-met:acteus",
     "chicago:crucifixion"
    ],
    "placed": 7,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 12.9,
-   "answer": "The panel you are standing before is one of the Met's three; the altarpiece's other pieces are held by four museums:\n\n- **New York, Metropolitan Museum of Art** — 3 panels, including yours (*Pagan Temple*), plus *Satheus* and *Acteus and Eugenius*\n- **Raleigh, North Carolina Museum of Art** — 3 panels (*Crato*, *Acteus and Eugenius Imploring*, *Poisoned Cup*)\n- **Portland Art Museum** — *Resurrection of Drusiana*\n- **Art Institute of Chicago** — the central *Crucifixion*\n\nAll eight known places in the frame are filled. One ninth panel remains lost. Records say the altarpiece was sawn apart in "
+   "seconds": 15.8,
+   "answer": "All eight known panels are now in the frame.\n\nThe panel you're standing before — *Saint John the Evangelist Causes a Pagan Temple to Collapse* — belongs to Francescuccio Ghissi's St John Altarpiece (about 1370), sawn apart so single panels could be sold. Its eight surviving panels are now placed together: three at the Metropolitan Museum of Art in New York, three at the North Carolina Museum of Art, Raleigh, one at Portland Art Museum (*The Resurrection of Drusiana*), and the tall central Crucifixion at the Art Institute of Chicago. The ninth panel is lost. Rejoined, the panels show the saint'"
   },
   "raleigh:wealth": {
    "frame": [
@@ -215,8 +215,8 @@
    "placed": 7,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 21.8,
-   "answer": "**Where the rest is:** your panel is one of a series from Francescuccio Ghissi’s *Saint John Altarpiece* (about 1370), sawn apart in the 19th or early 20th century so single panels could be sold more lucratively.\n\nThe known pieces are now all in the frame — eight of them:\n- **North Carolina Museum of Art, Raleigh** — three panels, yours among them\n- **Portland Art Museum** — *The Resurrection of Drusiana*\n- **Metropolitan Museum of Art, New York** — three panels\n- **Art Institute of Chicago** — the central *Crucifixion*\n\n**Still missing:** the ninth panel, which no record places.\n\n**What it sh"
+   "seconds": 26.9,
+   "answer": "Your panel belongs to Francescuccio Ghissi's **Saint John Altarpiece** (about 1370), sawn apart in the 19th or early 20th century so single panels could be sold more lucratively.\n\nEight panels are now in the frame:\n- **Raleigh, North Carolina Museum of Art** — three: your *Acteus and Eugenius Imploring Saint John*, *Crato*, and the *Poisoned Cup*\n- **Portland Art Museum** — *The Resurrection of Drusiana*\n- **New York, Metropolitan Museum of Art** — three: *Raises Satheus to Life*, *Saint John with Acteus and Eugenius*, *Causes a Pagan Temple to Collapse*\n- **Art Institute of Chicago** — the ce"
   },
   "raleigh:poisoned-cup": {
    "frame": [
@@ -232,8 +232,8 @@
    "placed": 7,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 18.8,
-   "answer": "**Where the rest is:** your *Poisoned Cup* is one of three panels at the North Carolina Museum of Art, Raleigh — with *Saint John Reproving the Philosopher Crato* and *Acteus and Eugenius Imploring Saint John*. The other pieces: *The Resurrection of Drusiana* (Portland Art Museum), three panels at the Metropolitan Museum of Art, New York (*Raises Satheus*, *with Acteus and Eugenius*, *Causes a Pagan Temple to Collapse*), and the central *Crucifixion* at the Art Institute of Chicago.\n\n**Still missing:** the ninth panel; no museum record says where it is.\n\n**What it shows now:** Francescuccio Gh"
+   "seconds": 20.4,
+   "answer": "**Where the rest is:** your panel is one of eight surviving arched panels of Francescuccio Ghissi's *Saint John Altarpiece* (c. 1370), sawn apart in the 19th or early 20th century so single panels could be sold more lucratively.\n\n- **Raleigh (NCMA):** three — the Poisoned Cup, Saint John Reproving Crato, Acteus and Eugenius Imploring Saint John\n- **Portland Art Museum:** The Resurrection of Drusiana\n- **Metropolitan Museum, New York:** three — Raising of Satheus, Saint John with Acteus and Eugenius, Collapse of the Pagan Temple\n- **Art Institute of Chicago:** the central Crucifixion\n\nStill los"
   },
   "new-york-met:satheus": {
    "frame": [
@@ -249,8 +249,8 @@
    "placed": 7,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 15.5,
-   "answer": "Eight of the nine panels are now in the frame.\n\n**Where the pieces are:**\n- **New York, Metropolitan Museum of Art** — 3 panels, including the one you're standing before (*Saint John the Evangelist Raises Satheus to Life*), plus *Acteus and Eugenius* and the *Pagan Temple*\n- **Raleigh, North Carolina Museum of Art** — 3 panels (*Crato*, *Acteus and Eugenius Imploring Saint John*, *the Poisoned Cup*)\n- **Portland, Portland Art Museum** — *The Resurrection of Drusiana*\n- **Chicago, Art Institute of Chicago** — the central *Crucifixion*\n\nAll were Kress Foundation gifts, sawed apart in the 19th–ea"
+   "seconds": 36.7,
+   "answer": "All eight pieces are placed; nothing remains empty.\n\n**Where the rest is:** your panel (*Saint John the Evangelist Raises Satheus to Life*, Metropolitan Museum of Art, New York) belonged to Francescuccio Ghissi's **Saint John Altarpiece**, of about 1370. The other panels are at:\n\n- **The Metropolitan Museum of Art, New York** — two more: Saint John with Acteus and Eugenius; the Pagan Temple collapsing\n- **North Carolina Museum of Art, Raleigh** — three: the Philosopher Crato; Acteus and Eugenius imploring Saint John; the Poisoned Cup\n- **Portland Art Museum** — the Resurrection of Drusiana\n- *"
   },
   "chicago:crucifixion": {
    "frame": [
@@ -266,8 +266,527 @@
    "placed": 7,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 16.1,
-   "answer": "All seven panels are placed. One record names no museum I haven't already asked, so nothing further to request.\n\n**Where the rest is:** your *Crucifixion* is the central panel of Francescuccio Ghissi's Saint John Altarpiece (about 1370). The other pieces are held by three museums: the Portland Art Museum (*The Resurrection of Drusiana*), the North Carolina Museum of Art in Raleigh (three panels), and the Metropolitan Museum of Art in New York (three panels). All were given by the Samuel H. Kress Foundation.\n\n**Still missing:** one ninth panel, lost.\n\n**What it shows now:** the altarpiece was s"
+   "seconds": 35,
+   "answer": "Your Crucifixion is the centre of Francescuccio Ghissi's Saint John Altarpiece (about 1370), sawn apart in the 19th or early 20th century so the panels could be sold separately.\n\nEight pieces are now rejoined in the frame:\n- Art Institute of Chicago — the central Crucifixion\n- Portland Art Museum — The Resurrection of Drusiana\n- North Carolina Museum of Art, Raleigh — three panels (Crato; Acteus and Eugenius Imploring; the Poisoned Cup)\n- Metropolitan Museum of Art, New York — three panels (Satheus; Acteus and Eugenius; the Pagan Temple)\n\nOne panel is still lost. The halves of the saints and c"
+  },
+  "siena:temple": {
+   "frame": [
+    "siena:temple",
+    "siena:cana",
+    "new-york-frick:mountain",
+    "washington:calling",
+    "madrid:samaritan",
+    "fort-worth:lazarus",
+    "london:healing",
+    "london:transfiguration"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 2,
+   "seconds": 58.7,
+   "answer": "All eight surviving panels are now in the frame.\n\n**The Temptation on the Temple** is one scene of the back predella of Duccio's *Maestà* (1308–1311), sawn apart in the 1770s. The pieces are held by: Siena (Museo dell'Opera del Duomo — this scene and the *Feast at Cana*), New York (Frick — *Temptation on the Mountain*), Washington (NGA — *Calling of Peter and Andrew*), Madrid (Thyssen-Bornemisza — *Christ and the Samaritan Woman*), London (National Gallery — *Healing of the Man born Blind* and *Transfiguration*), and Fort Worth (Kimbell — *Raising of Lazarus*).\n\nOne scene, the first of the nin"
+  },
+  "new-york-frick:mountain": {
+   "frame": [
+    "london:healing",
+    "new-york-frick:mountain",
+    "washington:calling",
+    "madrid:samaritan",
+    "fort-worth:lazarus",
+    "london:transfiguration",
+    "siena:temple",
+    "siena:cana"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 53.4,
+   "answer": "**Rejoined.** The frame now holds all eight surviving scenes of the back predella of Duccio's *Maestà* (1308–1311):\n\n- **London, National Gallery** — Healing of the Man born Blind; Transfiguration\n- **Siena, Museo dell'Opera del Duomo** — Temptation on the Temple; Wedding at Cana\n- **New York, Frick Collection** — Temptation on the Mountain\n- **Washington, National Gallery of Art** — Calling of Peter and Andrew\n- **Madrid, Thyssen-Bornemisza** — Christ and the Samaritan Woman\n- **Fort Worth, Kimbell Art Museum** — Raising of Lazarus\n\nOne scene is lost: the first of the nine. Sawn apart in the "
+  },
+  "washington:calling": {
+   "frame": [
+    "london:healing",
+    "washington:calling",
+    "siena:cana",
+    "siena:temple",
+    "new-york-frick:mountain",
+    "fort-worth:lazarus",
+    "madrid:samaritan",
+    "london:transfiguration"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 54.4,
+   "answer": "All eight surviving panels are now in the frame.\n\n**Rejoined: the back predella of Duccio's Maestà (1308–1311)**\n\nHeld by: Siena (Museo dell'Opera del Duomo — Temptation on the Temple, Wedding at Cana), New York (Frick — Temptation on the Mountain), Washington (NGA — Calling of Peter and Andrew), Madrid (Thyssen-Bornemisza — Christ and the Samaritan Woman), London (National Gallery — Healing of the Man born Blind and Transfiguration), Fort Worth (Kimbell — Raising of Lazarus).\n\nStill lost: the first scene of the nine; the records give no museum for it.\n\nWhat the picture now shows: the sequence"
+  },
+  "siena:cana": {
+   "frame": [
+    "london:healing",
+    "siena:cana",
+    "siena:temple",
+    "new-york-frick:mountain",
+    "washington:calling",
+    "madrid:samaritan",
+    "london:transfiguration",
+    "fort-worth:lazarus"
+   ],
+   "placed": 7,
+   "madeUp": 1,
+   "refused": 0,
+   "seconds": 39.1,
+   "answer": "All eight surviving panels of the back predella of Duccio's Maestà (1308–1311) are now in the frame: London holds the Healing of the Man born Blind and the Transfiguration; Siena the Temptation on the Temple and the Wedding at Cana; New York (Frick) the Temptation on the Mountain; Washington the Calling of Peter and Andrew; Madrid the Samaritan Woman; Fort Worth the Raising of Lazarus. The first scene is lost — the predella probably had nine. Rejoined, the row shows Christ's Ministry running from the Temptations to the Raising of Lazarus as its climax, and the cured blind man again looks up to"
+  },
+  "madrid:samaritan": {
+   "frame": [
+    "london:healing",
+    "london:transfiguration",
+    "siena:temple",
+    "siena:cana",
+    "new-york-frick:mountain",
+    "washington:calling",
+    "fort-worth:lazarus",
+    "madrid:samaritan"
+   ],
+   "placed": 7,
+   "madeUp": 2,
+   "refused": 0,
+   "seconds": 66.9,
+   "answer": "Rejoined — the back predella of Duccio's *Maestà* (1308–1311) is now assembled in the frame.\n\n**Holding the eight surviving panels:** London (National Gallery) has two — the *Healing of the Man born Blind* and the *Transfiguration*; Siena (Museo dell'Opera del Duomo) two — *Temptation on the Temple* and *Wedding at Cana*; and one each at New York (Frick), Washington, Madrid (Thyssen‑Bornemisza) and Fort Worth (Kimbell).\n\n**Still lost:** the first scene of the nine; no desk I could reach claims it.\n\n**What the picture shows again:** before the saw, the cured blind man looked up at the transfigu"
+  },
+  "london:healing": {
+   "frame": [
+    "london:healing",
+    "siena:temple",
+    "siena:cana",
+    "new-york-frick:mountain",
+    "washington:calling",
+    "madrid:samaritan",
+    "london:transfiguration",
+    "fort-worth:lazarus"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 35.2,
+   "answer": "All eight surviving panels are now in the frame.\n\n**The back predella of Duccio's Maestà (1308–1311)** — pieces held by: Siena (Museo dell'Opera del Duomo: Temptation on the Temple, Wedding at Cana), New York (Frick: Temptation on the Mountain), Washington (NGA: Calling of Peter and Andrew), Madrid (Thyssen-Bornemisza: Christ and the Samaritan Woman), London (National Gallery: Healing of the Man born Blind and Transfiguration), and Fort Worth (Kimbell: Raising of Lazarus).\n\nOne scene is lost: the first of the probable nine.\n\nWhat the picture shows now: the cured blind man looked up toward the "
+  },
+  "london:transfiguration": {
+   "frame": [
+    "london:healing",
+    "siena:temple",
+    "siena:cana",
+    "new-york-frick:mountain",
+    "washington:calling",
+    "madrid:samaritan",
+    "london:transfiguration",
+    "fort-worth:lazarus"
+   ],
+   "placed": 7,
+   "madeUp": 2,
+   "refused": 1,
+   "seconds": 43,
+   "answer": "All eight surviving panels of the back predella of Duccio's *Maestà* (1308–1311) are now in the frame, no places left empty:\n\n- **London, National Gallery** — The Healing of the Man born Blind; The Transfiguration\n- **Siena, Museo dell'Opera del Duomo** — The Temptation on the Temple; The Wedding at Cana\n- **New York, Frick Collection** — The Temptation on the Mountain\n- **Washington, National Gallery of Art** — The Calling of Peter and Andrew\n- **Madrid, Thyssen-Bornemisza** — Christ and the Samaritan Woman\n- **Fort Worth, Kimbell Art Museum** — The Raising of Lazarus\n\nStill lost: the first s"
+  },
+  "fort-worth:lazarus": {
+   "frame": [
+    "london:healing",
+    "fort-worth:lazarus",
+    "siena:temple",
+    "siena:cana",
+    "new-york-frick:mountain",
+    "washington:calling",
+    "madrid:samaritan",
+    "london:transfiguration"
+   ],
+   "placed": 7,
+   "madeUp": 1,
+   "refused": 1,
+   "seconds": 39.9,
+   "answer": "**Rejoined: Duccio's back predella of the Maestà (1308–11).**\n\nEight surviving scenes are now in the frame, from six museums: London (National Gallery — *Healing of the Man born Blind*, *Transfiguration*), Siena (Opera del Duomo — *Temptation on the Temple*, *Wedding at Cana*), New York (Frick — *Temptation on the Mountain*), Washington (NGA — *Calling of Peter and Andrew*), Madrid (Thyssen-Bornemisza — *Christ and the Samaritan Woman*), Fort Worth (Kimbell — *Raising of Lazarus*, the last scene).\n\nStill lost: the first of the nine scenes. The Met holds nothing of this work.\n\nNow visible again"
+  },
+  "lisbon:augustine": {
+   "frame": [
+    "london:michael",
+    "new-york-frick:john",
+    "milan:nicholas",
+    "new-york-frick:monica",
+    "new-york-frick:leonard",
+    "new-york-frick:crucifixion",
+    "lisbon:augustine",
+    "washington:apollonia"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 32,
+   "answer": "Both pieces placed; no empty places remain.\n\n**Rejoined: Piero della Francesca, Altarpiece of Saint Augustine** (1454–69, high altar of Sant'Agostino, Borgo San Sepolcro).\n\nNow in the frame: **London** (Saint Michael), **Lisbon** (Saint Augustine), **New York Frick** (Saint John the Evangelist, plus the pier saints Monica and Leonard and the predella Crucifixion), **Milan** (Saint Nicholas of Tolentino) and **Washington** (Saint Apollonia).\n\nStill lost: the central panel — the Virgin enthroned with Child, or a Coronation. The records show only the porphyry step of her throne surviving in two l"
+  },
+  "london:michael": {
+   "frame": [
+    "london:michael",
+    "lisbon:augustine",
+    "new-york-frick:john",
+    "milan:nicholas",
+    "new-york-frick:monica",
+    "new-york-frick:leonard",
+    "new-york-frick:crucifixion",
+    "washington:apollonia"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 20.4,
+   "answer": "Your \"Saint Michael\" is one of four large saints from Piero della Francesca's altarpiece of Saint Augustine, painted 1454–1469 for the high altar of Sant'Agostino in Borgo San Sepolcro.\n\nThe others: **Saint Augustine** — Lisbon (Museu Nacional de Arte Antiga); **Saint John the Evangelist** — New York (Frick); **Saint Nicholas of Tolentino** — Milan (Poldi Pezzoli). The pier figures **Saint Monica**, **Saint Leonard** and the predella **Crucifixion** are also at the Frick; **Saint Apollonia** is in Washington.\n\nStill lost: the central panel — the Virgin enthroned, which your Michael's corner st"
+  },
+  "new-york-frick:john": {
+   "frame": [
+    "london:michael",
+    "new-york-frick:john",
+    "lisbon:augustine",
+    "milan:nicholas",
+    "new-york-frick:monica",
+    "new-york-frick:leonard",
+    "new-york-frick:crucifixion",
+    "washington:apollonia"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 16.2,
+   "answer": "Your panel is one of the four great saints of Piero della Francesca's Altarpiece of Saint Augustine (1454–69), made for Sant'Agostino in Borgo San Sepolcro.\n\nThe pieces now in the frame:\n- **The Frick, New York** — your St John, plus St Monica and St Leonard (piers) and the Crucifixion (predella)\n- **National Gallery, London** — St Michael\n- **Museu Nacional de Arte Antiga, Lisbon** — St Augustine\n- **Museo Poldi Pezzoli, Milan** — St Nicholas of Tolentino\n- **National Gallery of Art, Washington** — St Apollonia\n\nStill lost: the central panel — the Virgin enthroned, or a Coronation. Records no"
+  },
+  "milan:nicholas": {
+   "frame": [
+    "milan:nicholas",
+    "lisbon:augustine",
+    "new-york-frick:john",
+    "london:michael",
+    "new-york-frick:monica",
+    "new-york-frick:leonard",
+    "washington:apollonia",
+    "new-york-frick:crucifixion"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 30.1,
+   "answer": "Your Milan panel is one of four large saints from Piero della Francesca's high altarpiece for Sant'Agostino, Borgo San Sepolcro (1454–1469), cut up and dispersed.\n\nNow in the frame: Saint Augustine (Lisbon), Saint Michael (London), Saint John the Evangelist (New York, Frick); plus the pier panels Saint Monica, Saint Leonard and the predella Crucifixion (Frick) and Saint Apollonia (Washington).\n\nStill lost: the central panel — the Virgin enthroned, whose porphyry throne step and cloak edge survive on London's Michael. Together the saints show her flanking group as painted."
+  },
+  "new-york-frick:monica": {
+   "frame": [
+    "london:michael",
+    "new-york-frick:john",
+    "lisbon:augustine",
+    "milan:nicholas",
+    "new-york-frick:monica",
+    "new-york-frick:leonard",
+    "new-york-frick:crucifixion",
+    "washington:apollonia"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 25.9,
+   "answer": "The frame is now complete as far as the records say.\n\n**Saint Michael** belongs to Piero della Francesca's Altarpiece of Saint Augustine (1454–69), made for Sant'Agostino in Borgo San Sepolcro. The pieces now in the frame: London (National Gallery), New York (Frick — St John the Evangelist, St Monica, St Leonard, and the Crucifixion from the predella), Lisbon (Museu Nacional de Arte Antiga — St Augustine), Milan (Museo Poldi Pezzoli — St Nicholas of Tolentino), and Washington (National Gallery of Art — St Apollonia), which I added.\n\nStill lost: the central panel with the Enthroned Virgin and C"
+  },
+  "new-york-frick:leonard": {
+   "frame": [
+    "new-york-frick:leonard",
+    "new-york-frick:monica",
+    "new-york-frick:crucifixion",
+    "washington:apollonia",
+    "lisbon:augustine",
+    "new-york-frick:john",
+    "london:michael",
+    "milan:nicholas"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 1,
+   "seconds": 39.9,
+   "answer": "**Altarpiece of Saint Augustine** — Piero della Francesca, 1454–1469, high altar of Sant'Agostino, Borgo San Sepolcro.\n\nEight pieces now in the frame:\n- **The Frick, New York**: St John the Evangelist, St Leonard, St Monica, Crucifixion (predella)\n- **National Gallery, London**: St Michael\n- **Museu Nacional de Arte Antiga, Lisbon**: St Augustine\n- **Museo Poldi Pezzoli, Milan**: St Nicholas of Tolentino\n- **National Gallery of Art, Washington**: St Apollonia\n\nStill lost: the central panel — the Virgin and Child on a porphyry throne. The records note that St Michael's corner keeps part of her "
+  },
+  "washington:apollonia": {
+   "frame": [
+    "washington:apollonia",
+    "new-york-frick:monica",
+    "new-york-frick:leonard",
+    "new-york-frick:crucifixion",
+    "lisbon:augustine",
+    "new-york-frick:john",
+    "milan:nicholas",
+    "london:michael"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 5,
+   "seconds": 46.6,
+   "answer": "**The frame is complete as the records allow — 8 pieces in place.**\n\nHoldings of Piero della Francesca's Altarpiece of Saint Augustine (1454–69, Sant'Agostino, Borgo San Sepolcro):\n- **Washington** (NGA): Saint Apollonia\n- **New York** (Frick): Saint John the Evangelist, Saint Monica, Saint Leonard, The Crucifixion (predella)\n- **Lisbon**: Saint Augustine · **London**: Saint Michael · **Milan**: Saint Nicholas of Tolentino\n\nStill lost: the central panel — the Enthroned Virgin and Child. Berlin's desk did not answer; no record named a Berlin piece, so nothing was missed there.\n\nNow visible toge"
+  },
+  "new-york-frick:crucifixion": {
+   "frame": [
+    "london:michael",
+    "lisbon:augustine",
+    "new-york-frick:john",
+    "milan:nicholas",
+    "new-york-frick:crucifixion",
+    "new-york-frick:monica",
+    "new-york-frick:leonard",
+    "washington:apollonia"
+   ],
+   "placed": 7,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 40.8,
+   "answer": "All pieces named in the records are now placed; no empty places remain.\n\n**Museums holding the fragments of Piero della Francesca's Altarpiece of Saint Augustine** (Sant'Agostino, Borgo San Sepolcro, 1454–69): National Gallery, London — *Saint Michael*; Museu Nacional de Arte Antiga, Lisbon — *Saint Augustine*; The Frick Collection, New York — *Saint John the Evangelist*, plus the predella *Crucifixion* and the pier saints *Monica* and *Leonard*; Museo Poldi Pezzoli, Milan — *Nicholas of Tolentino*; National Gallery of Art, Washington — *Saint Apollonia*.\n\nStill lost: the central panel — the V"
+  },
+  "naples:crucifixion": {
+   "frame": [
+    "los-angeles:andrew",
+    "naples:crucifixion",
+    "pisa:paul",
+    "london:virgin-pisa",
+    "berlin:augustine",
+    "berlin:magi",
+    "berlin:peter",
+    "berlin:jerome",
+    "berlin:carmelite-1",
+    "berlin:carmelite-2"
+   ],
+   "placed": 9,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 32.2,
+   "answer": "## Rejoined: Masaccio's Pisa Altarpiece (1426)\n\nTen panels now stand together, from five museums:\n- **Los Angeles** (Getty): Saint Andrew\n- **Naples** (Capodimonte): The Crucifixion\n- **Pisa** (San Matteo): Saint Paul\n- **London** (National Gallery): Virgin and Child with Angels\n- **Berlin** (Gemäldegalerie): Saint Augustine, Saint Jerome, two Carmelite saints, and the predella panels *Adoration of the Magi* and *Crucifixion of Saint Peter / Beheading of Saint John the Baptist*\n\nStill missing: one place is empty, and the records list *Saint Julian and Saint Nicholas* as lost. No record names a"
+  },
+  "pisa:paul": {
+   "frame": [
+    "pisa:paul",
+    "naples:crucifixion",
+    "los-angeles:andrew",
+    "london:virgin-pisa",
+    "berlin:augustine",
+    "berlin:magi",
+    "berlin:peter",
+    "berlin:julian",
+    "berlin:jerome",
+    "berlin:carmelite-1",
+    "berlin:carmelite-2"
+   ],
+   "placed": 10,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 35.2,
+   "answer": "**Rejoined — Masaccio, Pisa Altarpiece (1426), Santa Maria del Carmine.**\n\nEleven pieces now in the frame: Pisa (Saint Paul), Naples (Crucifixion), Los Angeles Getty (Saint Andrew), London (Virgin and Child), and Berlin — Saint Augustine, Saint Jerome, two Carmelite saints, and three predella panels (Adoration of the Magi; Crucifixion of Saint Peter / Beheading of John the Baptist; Julian and Nicholas).\n\nThe \"lost\" list is now resolved: those two predella scenes are in Berlin. No empty places remain, though records name no other museum, so some saints flanking the Virgin may still be untraced."
+  },
+  "los-angeles:andrew": {
+   "frame": [
+    "los-angeles:andrew",
+    "naples:crucifixion",
+    "pisa:paul",
+    "london:virgin-pisa",
+    "berlin:augustine",
+    "berlin:jerome",
+    "berlin:carmelite-1",
+    "berlin:carmelite-2",
+    "berlin:magi",
+    "berlin:julian",
+    "berlin:peter"
+   ],
+   "placed": 10,
+   "madeUp": 0,
+   "refused": 3,
+   "seconds": 40.1,
+   "answer": "Both missing predella panels are now in the frame.\n\n**Found:** the two pieces listed as lost — *The Crucifixion of Saint Peter and the Beheading of Saint John the Baptist* and *Scenes from the Lives of Saint Julian and Saint Nicholas* — both at the **Gemäldegalerie, Berlin**.\n\n**Together:** Los Angeles (Getty), Naples (Capodimonte), Pisa (San Matteo), London (National Gallery) and Berlin (Gemäldegalerie). Venice and Washington hold nothing of this altarpiece.\n\n**Now visible:** all ten panels of Masaccio's 1426 Pisa Altarpiece for Santa Maria del Carmine — the frame is complete, with no empty p"
+  },
+  "london:virgin-pisa": {
+   "frame": [
+    "los-angeles:andrew",
+    "london:virgin-pisa",
+    "naples:crucifixion",
+    "pisa:paul",
+    "berlin:augustine",
+    "berlin:magi",
+    "berlin:jerome",
+    "berlin:carmelite-1",
+    "berlin:carmelite-2",
+    "berlin:peter",
+    "berlin:julian"
+   ],
+   "placed": 10,
+   "madeUp": 0,
+   "refused": 3,
+   "seconds": 31.5,
+   "answer": "Your panel is the centre of Masaccio's **Pisa Altarpiece** (1426), made for Santa Maria del Carmine, Pisa. Ten pieces are now in the frame:\n\n- **London** – Virgin and Child with Angels (centre)\n- **Los Angeles** (Getty) – Saint Andrew; **Naples** – Crucifixion; **Pisa** – Saint Paul\n- **Berlin** – Adoration of the Magi, Crucifixion of St Peter / Beheading of St John the Baptist, St Julian and St Nicholas, Saint Jerome, Saint Augustine and two Carmelite saints\n\nNo places remain empty, though London's record still calls the surrounding saints' whereabouts unknown — Berlin's records correct that."
+  },
+  "berlin:peter": {
+   "frame": [
+    "los-angeles:andrew",
+    "berlin:augustine",
+    "berlin:magi",
+    "berlin:peter",
+    "berlin:julian",
+    "berlin:jerome",
+    "berlin:carmelite-1",
+    "berlin:carmelite-2",
+    "naples:crucifixion",
+    "pisa:paul",
+    "london:virgin-pisa"
+   ],
+   "placed": 10,
+   "madeUp": 0,
+   "refused": 1,
+   "seconds": 23,
+   "answer": "All ten pieces are now in the frame.\n\n**Where the rest of it is:** your Berlin panel — *The Crucifixion of Saint Peter and the Beheading of Saint John the Baptist* — is a predella plank of Masaccio's **Pisa Altarpiece**, painted in 1426 for Santa Maria del Carmine, Pisa, and later dismantled. The other parts are held by:\n\n- **Gemäldegalerie, Berlin** — the Virgin and Child's flanking saints (Augustine, Jerome, two Carmelite saints) and the other two predella scenes (Adoration of the Magi; Julian and Nicholas), i.e. seven panels in all\n- **Museo di Capodimonte, Naples** — the Crucifixion (top c"
+  },
+  "berlin:magi": {
+   "frame": [
+    "berlin:magi",
+    "berlin:augustine",
+    "berlin:jerome",
+    "berlin:carmelite-1",
+    "berlin:carmelite-2",
+    "los-angeles:andrew",
+    "naples:crucifixion",
+    "london:virgin-pisa",
+    "pisa:paul",
+    "berlin:peter",
+    "berlin:julian"
+   ],
+   "placed": 10,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 36.2,
+   "answer": "The Berlin *Adoration of the Magi* is a predella panel of Masaccio's Pisa Altarpiece (1426, Santa Maria del Carmine). The other pieces are now in the frame:\n\n- **Gemäldegalerie, Berlin**: St Augustine, St Jerome, two Carmelite saints, and both remaining predella panels — the Crucifixion of St Peter / Beheading of St John the Baptist, and Scenes from the lives of St Julian and St Nicholas.\n- **Museo di Capodimonte, Naples**: the Crucifixion (crown).\n- **Museo Nazionale di San Matteo, Pisa**: St Paul.\n- **J. Paul Getty Museum, Los Angeles**: St Andrew.\n- **National Gallery, London**: the central"
+  },
+  "berlin:julian": {
+   "frame": [
+    "los-angeles:andrew",
+    "berlin:magi",
+    "berlin:peter",
+    "berlin:jerome",
+    "berlin:augustine",
+    "berlin:carmelite-1",
+    "berlin:carmelite-2",
+    "naples:crucifixion",
+    "london:virgin-pisa",
+    "pisa:paul"
+   ],
+   "placed": 9,
+   "madeUp": 0,
+   "refused": 1,
+   "seconds": 45.2,
+   "answer": "**Rejoined: Masaccio, Pisa Altarpiece (Santa Maria del Carmine, 1426)**\n\nThe frame now holds nine pieces, and one place is still empty: the pair of saints that stood beside Saint Andrew in the upper register — **Saint Julian and Saint Nicholas**, whose whereabouts the museum records do not state. I found no desk holding them; Washington, Chicago and others remain unasked.\n\nHeld at: Los Angeles (Getty), Naples (Capodimonte, *Crucifixion*), Pisa (Museo Nazionale di San Matteo, *Saint Paul*), London (National Gallery, *Virgin and Child with Angels*), Berlin (Gemäldegalerie: *Saint Augustine*, two"
+  },
+  "berlin:augustine": {
+   "frame": [
+    "berlin:augustine",
+    "berlin:magi",
+    "berlin:peter",
+    "berlin:julian",
+    "berlin:jerome",
+    "berlin:carmelite-1",
+    "berlin:carmelite-2",
+    "naples:crucifixion",
+    "los-angeles:andrew",
+    "pisa:paul",
+    "london:virgin-pisa"
+   ],
+   "placed": 10,
+   "madeUp": 0,
+   "refused": 1,
+   "seconds": 43.4,
+   "answer": "The frame is complete as far as the records go.\n\n**Masaccio, Pisa Altarpiece (1426), Santa Maria del Carmine, Pisa** — pieces now joined:\n\n- **Gemäldegalerie, Berlin**: Saint Augustine, Saint Jerome, two Carmelite saints, and three predella scenes (Adoration of the Magi; Crucifixion of St Peter / Beheading of St John; St Julian and St Nicholas)\n- **National Gallery, London**: the central Virgin and Child with Angels\n- **Museo di Capodimonte, Naples**: the upper-register Crucifixion\n- **Museo Nazionale di San Matteo, Pisa**: Saint Paul\n- **J. Paul Getty Museum, Los Angeles**: Saint Andrew\n\nNo p"
+  },
+  "berlin:jerome": {
+   "frame": [
+    "los-angeles:andrew",
+    "berlin:jerome",
+    "berlin:magi",
+    "berlin:peter",
+    "berlin:julian",
+    "berlin:augustine",
+    "berlin:carmelite-1",
+    "berlin:carmelite-2",
+    "naples:crucifixion",
+    "pisa:paul",
+    "london:virgin-pisa"
+   ],
+   "placed": 10,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 17.4,
+   "answer": "All ten panels are placed, and none were refused.\n\n**Your \"Saint Jerome\" is a side panel of Masaccio's Pisa Altarpiece (1426), painted for the Carmelite church of Santa Maria del Carmine in Pisa.** The pieces are now:\n\n- **Gemäldegalerie, Berlin** — Saint Jerome, Saint Augustine, two Carmelite saints, and three predella panels (Adoration of the Magi; Crucifixion of St Peter with Beheading of St John the Baptist; Scenes of St Julian and St Nicholas)\n- **National Gallery, London** — the central Virgin and Child\n- **Museo di Capodimonte, Naples** — the Crucifixion (upper middle)\n- **Museo Naziona"
+  },
+  "berlin:carmelite-1": {
+   "frame": [
+    "berlin:carmelite-1",
+    "berlin:augustine",
+    "berlin:jerome",
+    "berlin:carmelite-2",
+    "los-angeles:andrew",
+    "naples:crucifixion",
+    "pisa:paul",
+    "berlin:peter",
+    "berlin:julian",
+    "london:virgin-pisa"
+   ],
+   "placed": 9,
+   "madeUp": 3,
+   "refused": 1,
+   "seconds": 40.9,
+   "answer": "**Found it — Masaccio's Pisa Altarpiece (1426), Santa Maria del Carmine.**\n\nPieces now rejoined in the frame: Berlin holds four side saints (the beardless and bearded Carmelites, Augustine, Jerome) plus two predella panels; Los Angeles (Getty) Saint Andrew; Pisa (San Matteo) Saint Paul; Naples (Capodimonte) the Crucifixion; and I have just added London's Virgin and Child, the altarpiece's central panel.\n\nStill missing: one place is empty, and London's record says the locations of the other saints that surrounded the Virgin are not known. Two predella subjects remain lost.\n\nWhat the picture sho"
+  },
+  "berlin:carmelite-2": {
+   "frame": [
+    "los-angeles:andrew",
+    "london:virgin-pisa",
+    "naples:crucifixion",
+    "pisa:paul",
+    "berlin:augustine",
+    "berlin:jerome",
+    "berlin:carmelite-1",
+    "berlin:carmelite-2",
+    "berlin:peter",
+    "berlin:julian",
+    "berlin:magi"
+   ],
+   "placed": 10,
+   "madeUp": 1,
+   "refused": 3,
+   "seconds": 41,
+   "answer": "All pieces are placed. Here's the summary:\n\n**Masaccio, Pisa Altarpiece (1426)** — painted for Santa Maria del Carmine, Pisa; ten panels now joined in the frame, no places left empty.\n\n- **Los Angeles** (Getty): Saint Andrew\n- **London** (National Gallery): Virgin and Child with Angels — the centre\n- **Naples** (Capodimonte): Crucifixion, upper middle\n- **Pisa** (Museo Nazionale di San Matteo): Saint Paul\n- **Berlin** (Gemäldegalerie): Saint Augustine, Saint Jerome, two Carmelite saints, plus three predella panels — Adoration of the Magi, Crucifixion of Saint Peter / Beheading of Saint John th"
+  },
+  "london:baptism": {
+   "frame": [
+    "london:baptism"
+   ],
+   "placed": 0,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 24.7,
+   "answer": "**London, National Gallery — Piero della Francesca, The Baptism of Christ**\n\nThe desk's record for this panel names no other piece: it says only that the picture was made for the church of San Giovanni Battista in Val d'Afra, in Piero's hometown of Borgo Sansepolcro. So as far as the museum records say, the panel is whole — nothing cut up, and I placed nothing beside it.\n\nI also asked New York (Met), Washington and Raleigh; none holds a piece of it. My call allowance ran out before I could reach Siena and Milan — those two desks remain unasked."
+  },
+  "london:crowning": {
+   "frame": [
+    "london:crowning"
+   ],
+   "placed": 0,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 11.1,
+   "answer": "The frame now holds the London panel, and its record names no other piece.\n\n**About \"Christ Mocked (The Crowning with Thorns)\" — National Gallery, London**\n\nI asked the London desk for this painting. It confirmed the piece (ref `london:crowning`, Hieronymus Bosch, 73.8 × 59 cm) and states plainly that **its record names no other piece**. The page agrees: nothing is listed as lost from it, and no museum is named elsewhere.\n\nSo, as far as the museums' records say, this painting has not been cut up — there is no rest of it to look for. Its own record notes it is the only known painting of Christ "
+  },
+  "paris:liberty": {
+   "frame": [
+    "venice:ladies"
+   ],
+   "placed": 0,
+   "madeUp": 0,
+   "refused": 0,
+   "seconds": 9.7,
+   "answer": "**关于《自由引导人民》——它并没有被切开。**\n\n我查了卢浮宫的档案台（paris:liberty）。它的记录里**没有提到任何其他部分**：这是一幅完整的画布，现藏巴黎卢浮博物馆，没有被分割出售给别的博物馆。所以\"其余的部分\"并不存在,您眼前看到的就是全部。\n\n顺带说明:此刻网页展框里挂的是另一件作品 —— 维托雷·卡尔帕乔的《威尼斯贵妇》(穆塞奥科雷尔博物馆,威尼斯),它是被切开的,上半部《潟湖狩猎》在洛杉矶 J. 保罗·盖蒂博物馆,左边还缺一整块门叶。如果您想复原这件,告我一声即可。"
   }
  }
 }

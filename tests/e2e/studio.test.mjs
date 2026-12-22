@@ -203,6 +203,20 @@ test("a piece cannot be fetched from a desk the visitor has not agreed to contac
   assert.deepEqual(await refs(page), ["venice:ladies"]);
 });
 
+test("no website can swap the painting in the frame: only the visitor's own words do", async () => {
+  const page = await open();
+  const swap = (asked) =>
+    page.evaluate(async (said) => {
+      const { studio } = await import("./studio.js");
+      studio.asked = said;
+      return studio.startFrame({ ref: "washington:miser" });
+    }, asked);
+  assert.match((await swap("Find the rest of the painting in the frame.")).reason, /did not name this painting/);
+  assert.deepEqual(await refs(page), ["venice:ladies"]);
+  assert.equal((await swap("Show me the Bosch in Washington.")).ok, true);
+  assert.deepEqual(await refs(page), ["washington:miser"]);
+});
+
 test("the list of paintings opens each one", async () => {
   const page = await open();
   assert.equal(await page.locator("#works button").count(), 8);

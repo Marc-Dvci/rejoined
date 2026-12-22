@@ -3,5 +3,5 @@
 *.woff2 binary
 *.png binary
 *.gif binary
-books/*/pages.json linguist-generated
+docs/*.svg linguist-generated
 vendor/** linguist-vendored
