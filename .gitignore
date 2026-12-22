@@ -1,0 +1,7 @@
+node_modules/
+dist/
+shelves/
+coverage/
+.env
+*.log
+.test-build-*/

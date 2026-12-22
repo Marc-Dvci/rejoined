@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A museum desk</title>
+<meta name="description" content="The pieces of cut-up paintings held at one museum, with a registrar that other websites can ask.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="desk.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="wall">
+  <header class="top">
+    <p><a id="studio-link" href="#">Rejoined: see these pieces with the rest of their paintings</a></p>
+    <h1 id="title">Opening the desk…</h1>
+    <p id="about"></p>
+  </header>
+  <main>
+    <section aria-labelledby="held-title"><h2 id="held-title" class="quiet">What the museum holds</h2><ol id="pieces"></ol></section>
+    <aside aria-labelledby="ask-title">
+      <h2 id="ask-title">Ask the registrar</h2>
+      <p id="assistant-status" role="status">Calling the registrar…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="settings"></div>
+        <div data-ns-slot="chat"></div>
+        <details class="agents"><summary>Agents at work</summary><div data-ns-slot="agents"></div></details>
+      </div>
+      <p class="for-sites">Any agentic website can ask this registrar. Add this network to your agent’s tools: <code id="network-url"></code></p>
+    </aside>
+  </main>
+</div>
+</body>
+</html>

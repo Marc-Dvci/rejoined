@@ -1,0 +1,115 @@
+{
+  "id": "ladies",
+  "rank": 1,
+  "title": "Two Venetian Ladies and Hunting on the Lagoon",
+  "names": [
+    "Hunting on the Lagoon",
+    "Two Venetian Ladies",
+    "Two Women on a Balcony"
+  ],
+  "maker": "Vittore Carpaccio",
+  "year": "about 1490 to 1495",
+  "wall": "#1f4547",
+  "start": "venice:ladies",
+  "ask": "Who are they waiting for?",
+  "before": "Two women sit on a terrace in Venice, and nobody can say what they are waiting for. For a long time visitors were told they were courtesans, bored between clients. But the vase on the wall holds a bare stem, and just above it the picture stops, because someone sawed the top off.",
+  "after": "Now you can see what lies behind the terrace: the lagoon, and men in boats hunting birds. They are probably the women's husbands. The lily flowers over the water, because its stem stands in the vase below.",
+  "order": "The Getty Museum and the Museo Correr agree on how the two halves meet: the wood grain runs through both.",
+  "width": 131.6,
+  "height": 168,
+  "slots": [
+    {
+      "ref": "los-angeles:hunting",
+      "x": 67.8,
+      "y": 0
+    },
+    {
+      "ref": "venice:ladies",
+      "x": 67.9,
+      "y": 74.4
+    }
+  ],
+  "gaps": [
+    {
+      "id": "door",
+      "what": "the other leaf of the door, as large as these two together",
+      "x": 0,
+      "y": 0,
+      "w": 63.8,
+      "h": 168,
+      "sized": true,
+      "wanted": "A tall Venetian panel, perhaps sawn into two like this one",
+      "source": "https://en.wikipedia.org/wiki/Two_Venetian_Ladies"
+    }
+  ],
+  "joins": [
+    {
+      "piece": "los-angeles:hunting",
+      "next_to": "venice:ladies",
+      "side": "above"
+    }
+  ],
+  "pieces": [
+    {
+      "ref": "venice:ladies",
+      "title": "Two Venetian Ladies",
+      "titles": [
+        "Two Women on a Balcony"
+      ],
+      "maker": "Vittore Carpaccio",
+      "year": "about 1490 to 1495",
+      "from": 1490,
+      "to": 1495,
+      "medium": "oil on panel",
+      "height": 94,
+      "width": 63.5,
+      "inventory": "",
+      "credit": "Museo Correr, Venice",
+      "url": "https://factumfoundation.org/our-projects/digitisation/archive-analysis-and-recording-of-cultural-heritage-in-venice/two-venetian-ladies-by-carpaccio/",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The painting known as Two Venetian Ladies (c. 1490), located at the Museo Correr in Venice, is the lower half of a larger panel that was cut down, possibly on each side and in the middle. The upper half Hunting on the Lagoon, is at the J. Paul Getty Museum in Los Angeles, California.",
+          "publisher": "Factum Foundation",
+          "url": "https://factumfoundation.org/our-projects/digitisation/archive-analysis-and-recording-of-cultural-heritage-in-venice/two-venetian-ladies-by-carpaccio/"
+        },
+        {
+          "words": "Another panel the same size as these two combined would have been on the left; probably the two were hinged together to make a diptych, or a folding door or shutter.",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Two_Venetian_Ladies"
+        }
+      ]
+    },
+    {
+      "ref": "los-angeles:hunting",
+      "title": "Hunting on the Lagoon",
+      "titles": [
+        "Fishing and Fowling on the Lagoon",
+        "Letter Rack"
+      ],
+      "maker": "Vittore Carpaccio",
+      "year": "about 1490 to 1495",
+      "from": 1490,
+      "to": 1495,
+      "medium": "oil on panel",
+      "height": 75.6,
+      "width": 63.8,
+      "inventory": "79.PB.72",
+      "credit": "The J. Paul Getty Museum, Los Angeles",
+      "url": "https://www.getty.edu/art/collection/object/103REK",
+      "image": {
+        "credit": "Getty's Open Content Program"
+      },
+      "texts": [
+        {
+          "words": "The lily blossom at the bottom left of the painting is out of scale with the rest of the image. Recent examination indicates that the hunting scene served as the background for a scene of two women sitting on a balcony overlooking the lagoon, a panel that is now in the Correr Museum in Venice. That painting has an empty stem in a vase sitting on a balustrade that matches up with the blossom in the Getty Museum's painting. The identical wood grain of the two panels confirmed that they were once a single panel. The two parts were probably sawed apart before the nineteenth century.",
+          "publisher": "J. Paul Getty Museum",
+          "url": "https://www.getty.edu/art/collection/object/103REK"
+        }
+      ]
+    }
+  ],
+  "found": "They were waiting for the hunters"
+}

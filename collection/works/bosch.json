@@ -1,0 +1,190 @@
+{
+  "id": "bosch",
+  "rank": 2,
+  "title": "The Wayfarer Triptych",
+  "names": [
+    "Wayfarer Triptych",
+    "Pilgrimage of Life Triptych",
+    "Pilgrimage of Life"
+  ],
+  "maker": "Hieronymus Bosch",
+  "year": "about 1490 to 1510",
+  "wall": "#28343c",
+  "start": "washington:miser",
+  "ask": "What stood across from the miser?",
+  "before": "Death comes in at the door, and the old man in bed still reaches for a bag of money. The museum in Washington writes that the other panels of this altarpiece, \"now missing\", would have explained the scene.",
+  "after": "Across from the miser sat people who spend everything: a ship of drinkers in Paris and, sawn off below it, a man riding a barrel in New Haven. Together those two pieces are 92.9 cm high, and the miser is 93. The pedlar in Rotterdam was painted on the outside of the same doors.",
+  "order": "The left wing is the Louvre's panel above Yale's. The pedlar was sawn from the backs of both wings and joined into one picture.",
+  "width": 216,
+  "height": 93,
+  "slots": [
+    {
+      "ref": "paris:ship",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "ref": "new-haven:intemperance",
+      "x": 0.6,
+      "y": 58
+    },
+    {
+      "ref": "washington:miser",
+      "x": 102,
+      "y": 0
+    },
+    {
+      "ref": "rotterdam:pedlar",
+      "x": 145,
+      "y": 11
+    }
+  ],
+  "gaps": [
+    {
+      "id": "centre",
+      "what": "the central panel",
+      "x": 34.5,
+      "y": 0,
+      "w": 65.5,
+      "h": 93,
+      "sized": true,
+      "wanted": "An oak panel, about as tall as the two wings and twice as wide as one of them",
+      "source": "https://eclecticlight.co/2016/07/27/hieronymus-bosch-the-wayfarer-triptych-fragments/"
+    }
+  ],
+  "joins": [
+    {
+      "piece": "new-haven:intemperance",
+      "next_to": "paris:ship",
+      "side": "below"
+    }
+  ],
+  "pieces": [
+    {
+      "ref": "washington:miser",
+      "title": "Death and the Miser",
+      "titles": [
+        "Death of a Miser",
+        "Death of the Miser",
+        "Death and the Usurer"
+      ],
+      "maker": "Hieronymus Bosch",
+      "year": "about 1485 to 1490",
+      "from": 1485,
+      "to": 1510,
+      "medium": "oil on panel",
+      "height": 93,
+      "width": 31,
+      "inventory": "1952.5.33",
+      "credit": "National Gallery of Art, Washington, Samuel H. Kress Collection",
+      "url": "https://www.nga.gov/artworks/41645-death-and-miser",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The panel may have been the left wing of an altarpiece; the other panels — now missing — would have clarified the meaning of some aspects of the scene, such as the discarded and broken armor and weapons in the foreground.",
+          "publisher": "National Gallery of Art",
+          "url": "https://www.nga.gov/artworks/41645-death-and-miser"
+        },
+        {
+          "words": "It has also become clear that the Rotterdam Pedlar tondo, the Paris Ship of Fools panel and the Washington Death of a Miser panel have been painted on wood from one and the same tree.",
+          "publisher": "Jheronimus Bosch Art Center, on the tree rings",
+          "url": "https://jeroenboschplaza.com/recensie/klein-2001/?lang=en"
+        }
+      ]
+    },
+    {
+      "ref": "paris:ship",
+      "title": "Ship of Fools",
+      "titles": [
+        "The Ship of Fools"
+      ],
+      "maker": "Hieronymus Bosch",
+      "year": "about 1490 to 1500",
+      "from": 1490,
+      "to": 1510,
+      "medium": "oil on wood",
+      "height": 58,
+      "width": 32.5,
+      "inventory": "RF 2218",
+      "credit": "Musée du Louvre, Paris",
+      "url": "https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_011.jpg",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The surviving painting is a fragment of a triptych that was cut into several parts.",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ship_of_Fools_(painting)"
+        },
+        {
+          "words": "The bottom third of the panel belongs to Yale University Art Gallery and is exhibited under the title Allegory of Gluttony. The other wing, which has more or less retained its full length, is the Death and the Miser, now in the National Gallery of Art, Washington, D.C.",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ship_of_Fools_(painting)"
+        }
+      ]
+    },
+    {
+      "ref": "new-haven:intemperance",
+      "title": "An Allegory of Intemperance",
+      "titles": [
+        "Allegory of Intemperance",
+        "Allegory of Gluttony",
+        "Allegory of Gluttony and Lust",
+        "Gluttony and Lust"
+      ],
+      "maker": "Hieronymus Bosch",
+      "year": "about 1490 to 1500",
+      "from": 1490,
+      "to": 1510,
+      "medium": "oil on wood",
+      "height": 34.9,
+      "width": 31.4,
+      "inventory": "1959.15.22",
+      "credit": "Yale University Art Gallery, New Haven",
+      "url": "https://commons.wikimedia.org/wiki/File:Jheronimus_Bosch_003.jpg",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The other identified parts are The Ship of Fools, which formed the upper left panel, and the Death and the Miser, which was the right panel; The Wayfarer was painted on the right panel rear.",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Allegory_of_Intemperance"
+        }
+      ]
+    },
+    {
+      "ref": "rotterdam:pedlar",
+      "title": "The Pedlar",
+      "titles": [
+        "The Wayfarer",
+        "Pedlar"
+      ],
+      "maker": "Hieronymus Bosch",
+      "year": "about 1500",
+      "from": 1490,
+      "to": 1510,
+      "medium": "oil on panel",
+      "height": 71,
+      "width": 70.6,
+      "inventory": "1079 (OK)",
+      "credit": "Museum Boijmans Van Beuningen, Rotterdam",
+      "url": "https://artsandculture.google.com/asset/the-pedlar/aQEkh0Mf0Pd3mg",
+      "image": {
+        "credit": "Google Art Project, public domain"
+      },
+      "shape": "octagon",
+      "texts": [
+        {
+          "words": "Since then the interior of the wings have been reconstructed: The Ship of Fools and Gluttony and Lust form the left wing, and Death and the Miser the right wing.",
+          "publisher": "The Eclectic Light Company",
+          "url": "https://eclecticlight.co/2016/07/27/hieronymus-bosch-the-wayfarer-triptych-fragments/"
+        }
+      ]
+    }
+  ],
+  "found": "The people who spend it all"
+}

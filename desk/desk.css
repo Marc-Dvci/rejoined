@@ -1,0 +1,21 @@
+.top { padding: 26px 48px 0; }
+.top h1 { font-size: clamp(36px, 4vw, 56px); line-height: 1.1; margin-top: 26px; }
+.top #about { max-width: 66ch; margin-top: 12px; }
+.wall { min-height: 100svh; }
+main { display: grid; grid-template-columns: 1fr minmax(320px, 400px); gap: 40px 64px; padding: 34px 48px 70px; align-items: start; }
+.quiet { font-size: 25px; }
+#pieces { margin-top: 22px; display: grid; gap: 52px; }
+#pieces li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: start; scroll-margin: 30px; }
+#pieces img { width: 100%; display: block; box-shadow: 0 16px 34px rgb(0 0 0 / 0.4); }
+#pieces li.shown img { outline: 3px solid var(--lamp); outline-offset: 6px; }
+#pieces h3 { font-size: 26px; line-height: 1.2; }
+#pieces p { margin-top: 8px; }
+#pieces blockquote { margin-top: 14px; }
+#pieces cite { font-style: normal; color: var(--soft); font-size: 16px; }
+aside { background: #fff; color: var(--ink); padding: 26px 28px 24px; box-shadow: 0 22px 50px rgb(0 0 0 / 0.38); }
+aside h2 { font-size: 26px; }
+#assistant-status { color: #4d5c59; font-size: 15.5px; margin: 6px 0 10px; }
+aside .ns-msgs { min-height: 200px; max-height: 46svh; }
+.for-sites { margin-top: 18px; font-size: 15.5px; color: #4d5c59; }
+.for-sites code { color: var(--ink); overflow-wrap: anywhere; font-size: 14.5px; }
+@media (max-width: 900px) { .top, main { padding-left: 20px; padding-right: 20px; } main, #pieces li { grid-template-columns: 1fr; } }

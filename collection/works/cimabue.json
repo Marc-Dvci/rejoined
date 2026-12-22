@@ -1,0 +1,176 @@
+{
+  "id": "cimabue",
+  "rank": 3,
+  "title": "Diptych of Devotion",
+  "names": [
+    "Diptych of Devotion"
+  ],
+  "maker": "Cimabue",
+  "year": "about 1280",
+  "wall": "#1e2c4a",
+  "start": "paris:mocking",
+  "ask": "Where are the other seven scenes?",
+  "before": "In 2019 this panel, no bigger than a sheet of paper, was found hanging over a hot plate in a kitchen in France. Its owner thought it was a Greek icon. It could be recognised because two museums already held pieces of the same little altarpiece.",
+  "after": "London holds the first scene and New York the last one of this leaf. Five of the eight are still missing, and since nobody was looking for this one either, any of them could be hanging in a kitchen.",
+  "order": "The usual reconstruction: two hinged leaves with four scenes each.",
+  "width": 88,
+  "height": 52.6,
+  "slots": [
+    {
+      "ref": "london:virgin",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "ref": "paris:mocking",
+      "x": 0.2,
+      "y": 26.6
+    },
+    {
+      "ref": "new-york-frick:flagellation",
+      "x": 21.6,
+      "y": 27
+    }
+  ],
+  "gaps": [
+    {
+      "id": "scene-2",
+      "what": "a scene perhaps showing the Kiss of Judas",
+      "x": 21.4,
+      "y": 0,
+      "w": 20.5,
+      "h": 25.6,
+      "sized": true,
+      "wanted": "Gold ground, a red line painted along the edges, perhaps the Kiss of Judas",
+      "source": "https://commons.wikimedia.org/wiki/File:Cimabue_Diptych_Overview_FR.svg"
+    },
+    {
+      "id": "scene-5",
+      "what": "the four scenes of the right leaf",
+      "x": 46,
+      "y": 0,
+      "w": 20.5,
+      "h": 25.6,
+      "sized": true,
+      "wanted": "Gold ground, a red line painted along the edges, a scene from the last days of Christ",
+      "source": "https://commons.wikimedia.org/wiki/File:Cimabue_Diptych_Overview_FR.svg"
+    },
+    {
+      "id": "scene-6",
+      "what": "",
+      "x": 67.4,
+      "y": 0,
+      "w": 20.5,
+      "h": 25.6
+    },
+    {
+      "id": "scene-7",
+      "what": "",
+      "x": 46,
+      "y": 26.6,
+      "w": 20.5,
+      "h": 25.6
+    },
+    {
+      "id": "scene-8",
+      "what": "",
+      "x": 67.4,
+      "y": 26.6,
+      "w": 20.5,
+      "h": 25.6
+    }
+  ],
+  "joins": [],
+  "pieces": [
+    {
+      "ref": "paris:mocking",
+      "title": "The Mocking of Christ",
+      "titles": [
+        "Christ Mocked",
+        "La Dérision du Christ"
+      ],
+      "maker": "Cimabue",
+      "year": "about 1280",
+      "from": 1275,
+      "to": 1290,
+      "medium": "tempera and gold on poplar panel",
+      "height": 25.8,
+      "width": 20.3,
+      "inventory": "RFML.PE.2023.33.1",
+      "credit": "Musée du Louvre, Paris",
+      "url": "https://en.wikipedia.org/wiki/The_Mocking_of_Christ_(Cimabue)",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The panel is thought to be part of a diptych with four painted scenes on each wing, depicting the passion of Christ, sometimes known as the Diptych of Devotion. Two other scenes by Cimabue, painted on wood panels of similar size, have been identified as parts of the same diptych: the Virgin and Child with Two Angels in the collection of the National Gallery in London (discovered in Suffolk in 2000) and The Flagellation of Christ, in the Frick Collection in New York since 1950.",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Mocking_of_Christ_(Cimabue)"
+        },
+        {
+          "words": "The 10- by 8-inch painting, now deemed a French “national treasure,” hung unnoticed for years above a hot plate in a 90-year-old French woman’s kitchen before experts identified it.",
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/smart-news/forgotten-268-million-cimabue-painting-found-in-an-elderly-womans-home-heads-to-the-louvre-180983280/"
+        }
+      ]
+    },
+    {
+      "ref": "london:virgin",
+      "title": "The Virgin and Child with Two Angels",
+      "titles": [
+        "Virgin and Child with Two Angels",
+        "Virgin and Child Enthroned with Two Angels"
+      ],
+      "maker": "Cimabue",
+      "year": "about 1280 to 1285",
+      "from": 1280,
+      "to": 1285,
+      "medium": "egg tempera on wood",
+      "height": 25.6,
+      "width": 20.8,
+      "inventory": "NG6583",
+      "credit": "Accepted by HM Government in lieu of Inheritance Tax and allocated to the National Gallery, 2000",
+      "url": "https://www.nationalgallery.org.uk/paintings/cimabue-the-virgin-and-child-with-two-angels",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Soon after this, a link was made between it and a panel in the Frick Collection, New York which depicts the Flagellation. They were both probably part of a much larger panel painted with small images showing the events leading up to Christ’s death. A third panel from the same group, The Mocking of Christ, was discovered in a French private collection in 2019 and is now in the collection of the Musée du Louvre, Paris.",
+          "publisher": "National Gallery",
+          "url": "https://www.nationalgallery.org.uk/paintings/cimabue-the-virgin-and-child-with-two-angels"
+        }
+      ]
+    },
+    {
+      "ref": "new-york-frick:flagellation",
+      "title": "The Flagellation of Christ",
+      "titles": [
+        "Flagellation of Christ",
+        "Flagellation"
+      ],
+      "maker": "Cimabue",
+      "year": "about 1280",
+      "from": 1275,
+      "to": 1290,
+      "medium": "tempera on panel",
+      "height": 24.8,
+      "width": 20,
+      "inventory": "1950.1.159",
+      "credit": "Purchased by The Frick Collection, 1950",
+      "url": "https://collections.frick.org/objects/380/the-flagellation-of-christ",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Technical examination shows that the Frick panel was part of a larger complex — probably made up of eight scenes and mounted as a diptych--including The Virgin and Child Enthroned with Two Angels now at the National Gallery in London. A third related panel, The Mocking of Christ, was recently discovered in France and is now at the Musée du Louvre in Paris.",
+          "publisher": "The Frick Collection",
+          "url": "https://collections.frick.org/objects/380/the-flagellation-of-christ"
+        }
+      ]
+    }
+  ],
+  "found": "Three scenes out of eight"
+}

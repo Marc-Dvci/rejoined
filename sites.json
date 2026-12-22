@@ -1,0 +1,4 @@
+{
+  "local": { "studio": "http://localhost:8500", "desk": "http://127.0.0.1:{port}", "firstPort": 8501 },
+  "production": { "studio": "https://rejoined.pages.dev", "desk": "https://rejoined-{site}.pages.dev" }
+}

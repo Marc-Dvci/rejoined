@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejoined: cut-up paintings, back in one piece</title>
+<meta name="description" content="Paintings were sawn apart and sold to different museums. Rejoined asks each museum's own site for the piece it holds and puts the picture back together at true scale.">
+<meta property="og:title" content="Rejoined: cut-up paintings, back in one piece">
+<meta property="og:description" content="Paintings were sawn apart and sold to different museums. Ask the museums, and see the whole picture again.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#ask-input">Skip to the question box</a>
+<div class="wall" id="wall">
+  <header class="top">
+    <p class="name"><a href="#">Rejoined</a></p>
+    <p class="what">Old paintings were sawn apart and sold. Ask the museums, and see them whole again.</p>
+    <nav aria-label="On this page">
+      <a href="#paintings">Paintings</a>
+      <a href="#loan">Loan file</a>
+      <a href="#missing">Missing panels</a>
+      <button type="button" id="open-assistant" class="plain" aria-controls="drawer" aria-expanded="false">AI model settings</button>
+    </nav>
+  </header>
+  <main>
+    <section class="text" aria-labelledby="title">
+      <h1 id="title">Opening the frame…</h1>
+      <p id="work-title"></p>
+      <p id="story"></p>
+      <p class="actions"><button type="button" id="find" class="solid" hidden>Ask the museums for the rest</button><button type="button" id="next" class="plain" hidden>Show me another one</button></p>
+      <div id="slip-place"></div>
+      <ol id="holders" aria-label="Where the pieces are"></ol>
+      <p id="status" role="status"></p>
+      <form id="ask" autocomplete="off">
+        <label for="ask-input">Standing in front of a painting? Type its title and the museum.</label>
+        <span><input id="ask-input" name="question" type="text" maxlength="300" placeholder="Death and the Miser, Washington" data-agent-check="input"><button type="submit" data-agent-check="send">Find the rest</button></span>
+      </form>
+    </section>
+    <section class="hang" id="hang" aria-label="The frame">
+      <div id="frame"></div>
+      <figure id="pencil" hidden><i aria-hidden="true"></i><figcaption>A pencil, for scale</figcaption></figure>
+    </section>
+  </main>
+</div>
+
+<section class="wall room works" id="paintings" aria-labelledby="works-title">
+  <h2 id="works-title">Paintings in pieces</h2>
+  <p class="lead" id="works-lead"></p>
+  <ol id="works"></ol>
+</section>
+
+<section class="room paper-room" id="loan" aria-labelledby="loan-title">
+  <h2 id="loan-title">Borrow them all</h2>
+  <p class="lead">Hanging the pieces in one room takes years, and it starts with a letter to every museum. This file grows with the frame above.</p>
+  <form id="show" autocomplete="off">
+    <label>Your museum <input name="host" maxlength="80" placeholder="Musée de l’Œuvre Notre-Dame, Strasbourg"></label>
+    <label>From <input name="from" maxlength="30" placeholder="1 March 2029"></label>
+    <label>To <input name="to" maxlength="30" placeholder="30 June 2029"></label>
+  </form>
+  <div id="file"></div>
+</section>
+
+<section class="wall room lost-room" id="missing" aria-labelledby="missing-title">
+  <h2 id="missing-title">Have you seen this?</h2>
+  <p class="lead">In 2019 a panel by Cimabue was found over a hot plate in a French kitchen. These are still out there, somewhere. If you own an old painted panel, measure it.</p>
+  <form id="measure" autocomplete="off">
+    <label>Height <span><input name="height" inputmode="decimal" maxlength="6" required placeholder="25.6"> cm</span></label>
+    <label>Width <span><input name="width" inputmode="decimal" maxlength="6" required placeholder="20.5"> cm</span></label>
+    <button type="submit" class="solid">Compare it</button>
+  </form>
+  <p id="verdict" role="status"></p>
+  <ul id="posters"></ul>
+</section>
+
+<footer class="foot">
+  <p>Every museum here answers through its own desk, a separate website built from the museum’s public records. The desks are independent, and any museum can run its own. <a href="kit.html">Open a desk for your museum</a>.</p>
+  <p id="credits"></p>
+</footer>
+
+<aside class="drawer" id="drawer" aria-label="The conversation and the AI model" hidden>
+  <div class="drawer-head"><h2>The restorer</h2><button type="button" id="close-drawer" class="plain">Close</button></div>
+  <p id="assistant-status" class="drawer-status" role="status">Calling the restorer…</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div data-ns-slot="settings"></div>
+    <div data-ns-slot="chat"></div>
+    <details class="agents"><summary>Agents at work</summary><div data-ns-slot="agents"></div></details>
+  </div>
+</aside>
+<dialog class="record" id="record" aria-labelledby="record-title"></dialog>
+</body>
+</html>

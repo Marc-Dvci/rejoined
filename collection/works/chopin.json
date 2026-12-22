@@ -1,0 +1,112 @@
+{
+  "id": "chopin",
+  "rank": 4,
+  "title": "Portrait of Frédéric Chopin and George Sand",
+  "names": [
+    "double portrait",
+    "Chopin and George Sand"
+  ],
+  "maker": "Eugène Delacroix",
+  "year": "1838",
+  "wall": "#54212a",
+  "start": "copenhagen:sand",
+  "ask": "What is she listening to?",
+  "before": "The novelist George Sand sits with her sewing in her lap and listens to something. It moves her, and the painting doesn't say what it is.",
+  "after": "She is listening to Chopin, who was sitting at the piano beside her. They were lovers, and Delacroix painted them together in 1838. He kept the unfinished picture until he died. Then its owner had it cut in two, probably because two paintings sell for more than one.",
+  "order": "Placed after Delacroix's own pencil drawing of the scene.",
+  "width": 150,
+  "height": 122,
+  "slots": [
+    {
+      "ref": "copenhagen:sand",
+      "x": 0,
+      "y": 28
+    },
+    {
+      "ref": "paris:chopin",
+      "x": 61,
+      "y": 15
+    }
+  ],
+  "gaps": [
+    {
+      "id": "piano",
+      "what": "the canvas around them, where the piano was never painted",
+      "x": 0,
+      "y": 0,
+      "w": 150,
+      "h": 122,
+      "under": true,
+      "source": "https://en.wikipedia.org/wiki/Portrait_of_Fr%C3%A9d%C3%A9ric_Chopin_and_George_Sand"
+    }
+  ],
+  "joins": [
+    {
+      "piece": "paris:chopin",
+      "next_to": "copenhagen:sand",
+      "side": "same_work"
+    }
+  ],
+  "pieces": [
+    {
+      "ref": "copenhagen:sand",
+      "title": "George Sand",
+      "titles": [
+        "Portrait of George Sand"
+      ],
+      "maker": "Eugène Delacroix",
+      "year": "1838",
+      "from": 1838,
+      "to": 1838,
+      "medium": "oil on canvas",
+      "height": 78,
+      "width": 56.5,
+      "inventory": "280 WH",
+      "credit": "Museum Ordrupgaard, near Copenhagen",
+      "url": "https://museumordrupgaard.dk/en/collection/george-sand",
+      "image": {
+        "credit": "Museum Ordrupgaard, photograph Anders Sune Berg"
+      },
+      "texts": [
+        {
+          "words": "Today Chopin's portrait is housed at the Louvre in Paris, while Sand's hangs at Copenhagen's Ordrupgaard Museum.",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Portrait_of_Fr%C3%A9d%C3%A9ric_Chopin_and_George_Sand"
+        },
+        {
+          "words": "The double portrait showed Chopin playing the piano while Sand sat and listened.",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Portrait_of_Fr%C3%A9d%C3%A9ric_Chopin_and_George_Sand"
+        }
+      ]
+    },
+    {
+      "ref": "paris:chopin",
+      "title": "Frédéric Chopin",
+      "titles": [
+        "Portrait of Frédéric Chopin"
+      ],
+      "maker": "Eugène Delacroix",
+      "year": "1838",
+      "from": 1838,
+      "to": 1838,
+      "medium": "oil on canvas",
+      "height": 45.5,
+      "width": 38,
+      "inventory": "RF 1717",
+      "credit": "Musée du Louvre, Paris",
+      "url": "https://commons.wikimedia.org/wiki/File:Fr%C3%A9d%C3%A9ric_Chopin_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1717.jpg",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Chopin's portrait comprises only a headshot, while Sand's shows her upper body but is narrowly cut. This led to the loss of large areas of the original canvas. The divide is likely due to the then-owner's belief that two paintings would sell for a higher price than one. Today Chopin's portrait is housed at the Louvre in Paris, while Sand's hangs at Copenhagen's Ordrupgaard Museum.",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Portrait_of_Fr%C3%A9d%C3%A9ric_Chopin_and_George_Sand"
+        }
+      ]
+    }
+  ],
+  "found": "She was listening to Chopin"
+}
