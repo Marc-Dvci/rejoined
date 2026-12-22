@@ -1,0 +1,452 @@
+{
+  "id": "masaccio",
+  "rank": 8,
+  "title": "Pisa Altarpiece",
+  "names": [
+    "Pisa Polyptych",
+    "Santa Maria del Carmine in Pisa",
+    "Carmine in Pisa"
+  ],
+  "maker": "Masaccio",
+  "year": "1426",
+  "wall": "#5b3a2a",
+  "start": "los-angeles:andrew",
+  "ask": "What is he looking at?",
+  "before": "Saint Andrew stands on a gold ground in Los Angeles and looks past you, up and to one side. He is upset by something, and the panel ends before it says what.",
+  "found": "He was looking at the cross",
+  "after": "The Crucifixion stood beside him, at the top of an altarpiece four and a half metres high. It hangs in Naples now. The Virgin from the middle is in London and the small scenes from the foot are in Berlin. Only one of the eleven surviving pieces is still in Pisa.",
+  "order": "The usual reconstruction, after Vasari’s description. The four small saints probably stood on the pillars at the sides.",
+  "short": "Pisa Altarpiece",
+  "width": 216.2,
+  "height": 246.6,
+  "slots": [
+    {
+      "ref": "naples:crucifixion",
+      "x": 76.4,
+      "y": 0
+    },
+    {
+      "ref": "pisa:paul",
+      "x": 26.5,
+      "y": 32
+    },
+    {
+      "ref": "los-angeles:andrew",
+      "x": 158,
+      "y": 30.6
+    },
+    {
+      "ref": "london:virgin-pisa",
+      "x": 71.1,
+      "y": 86
+    },
+    {
+      "ref": "berlin:peter",
+      "x": 14,
+      "y": 224.2
+    },
+    {
+      "ref": "berlin:magi",
+      "x": 77.2,
+      "y": 224.2
+    },
+    {
+      "ref": "berlin:julian",
+      "x": 139.9,
+      "y": 224.2
+    },
+    {
+      "ref": "berlin:augustine",
+      "x": 0,
+      "y": 100
+    },
+    {
+      "ref": "berlin:jerome",
+      "x": 204.2,
+      "y": 100
+    },
+    {
+      "ref": "berlin:carmelite-1",
+      "x": 0,
+      "y": 144
+    },
+    {
+      "ref": "berlin:carmelite-2",
+      "x": 204.2,
+      "y": 144
+    }
+  ],
+  "gaps": [
+    {
+      "id": "left",
+      "what": "Saint Peter and Saint John the Baptist",
+      "x": 14,
+      "y": 86,
+      "w": 55,
+      "h": 134.8,
+      "source": "https://www.nationalgallery.org.uk/paintings/masaccio-the-virgin-and-child"
+    },
+    {
+      "id": "right",
+      "what": "Saint Julian and Saint Nicholas",
+      "x": 146.8,
+      "y": 86,
+      "w": 55,
+      "h": 134.8,
+      "source": "https://www.nationalgallery.org.uk/paintings/masaccio-the-virgin-and-child"
+    }
+  ],
+  "joins": [],
+  "pieces": [
+    {
+      "ref": "los-angeles:andrew",
+      "title": "Saint Andrew",
+      "titles": [
+        "St. Andrew"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 52.4,
+      "width": 32.1,
+      "inventory": "79.PB.61",
+      "credit": "The J. Paul Getty Museum, Los Angeles",
+      "url": "https://www.getty.edu/art/collection/object/103REF",
+      "image": {
+        "credit": "Getty’s Open Content Program"
+      },
+      "texts": [
+        {
+          "words": "St. Andrew's haunting gaze in this painting is turned toward Christ on the cross, shown in the altarpiece's upper middle panel. Other panels of the fifteen-foot-tall altarpiece are in museums throughout Europe.",
+          "publisher": "J. Paul Getty Museum",
+          "url": "https://www.getty.edu/art/collection/object/103REF"
+        },
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ],
+      "shape": "arched"
+    },
+    {
+      "ref": "naples:crucifixion",
+      "title": "The Crucifixion",
+      "titles": [
+        "Crucifixion",
+        "Christ on the cross"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 82,
+      "width": 64.4,
+      "inventory": "Q 36",
+      "credit": "Museo e Real Bosco di Capodimonte, Naples",
+      "url": "https://www.louvre.fr/en/exhibitions-and-events/exhibitions/naples-in-paris",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ]
+    },
+    {
+      "ref": "pisa:paul",
+      "title": "Saint Paul",
+      "titles": [
+        "St. Paul"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 51,
+      "width": 30,
+      "inventory": "1720",
+      "credit": "Museo Nazionale di San Matteo, Pisa",
+      "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ]
+    },
+    {
+      "ref": "london:virgin-pisa",
+      "title": "The Virgin and Child",
+      "titles": [
+        "Madonna and Child with Angels",
+        "Madonna and Child"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 134.8,
+      "width": 73.5,
+      "inventory": "NG3046",
+      "credit": "The National Gallery, London",
+      "url": "https://www.nationalgallery.org.uk/paintings/masaccio-the-virgin-and-child",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "This was once the central panel of an altarpiece, probably a polyptych, made by Masaccio for the Carmelite church of Santa Maria del Carmine in Pisa.",
+          "publisher": "National Gallery",
+          "url": "https://www.nationalgallery.org.uk/paintings/masaccio-the-virgin-and-child"
+        },
+        {
+          "words": "The three panels from the predella and the Crucifixion are in other museums but the location of the saints surrounding the Virgin and Child is not known.",
+          "publisher": "National Gallery",
+          "url": "https://www.nationalgallery.org.uk/paintings/masaccio-the-virgin-and-child"
+        },
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ]
+    },
+    {
+      "ref": "berlin:magi",
+      "title": "The Adoration of the Magi",
+      "titles": [
+        "Adoration of the Kings"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 22.3,
+      "width": 61.7,
+      "inventory": "58A",
+      "credit": "Gemäldegalerie, Staatliche Museen zu Berlin",
+      "url": "https://recherche.smb.museum/detail/864745/altarpredella---die-anbetung-der-k%c3%b6nige",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "gehörte diese Tafel zu einem demontierten Polyptychon, das 1426 von Masaccio für die Kirche Santa Maria del Carmine in Pisa gemalt wurde.",
+          "publisher": "Gemäldegalerie, Berlin",
+          "url": "https://recherche.smb.museum/detail/864745/altarpredella---die-anbetung-der-k%c3%b6nige"
+        },
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ]
+    },
+    {
+      "ref": "berlin:peter",
+      "title": "The Crucifixion of Saint Peter and the Beheading of Saint John the Baptist",
+      "titles": [
+        "Crucifixion of St Peter"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 22.3,
+      "width": 62.2,
+      "inventory": "58B",
+      "credit": "Gemäldegalerie, Staatliche Museen zu Berlin",
+      "url": "https://recherche.smb.museum/detail/864745/altarpredella---die-anbetung-der-k%c3%b6nige",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "gehörte diese Tafel zu einem demontierten Polyptychon, das 1426 von Masaccio für die Kirche Santa Maria del Carmine in Pisa gemalt wurde.",
+          "publisher": "Gemäldegalerie, Berlin",
+          "url": "https://recherche.smb.museum/detail/864745/altarpredella---die-anbetung-der-k%c3%b6nige"
+        },
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ]
+    },
+    {
+      "ref": "berlin:julian",
+      "title": "Scenes from the Lives of Saint Julian and Saint Nicholas",
+      "titles": [
+        "Legend of St. Julian"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 22.2,
+      "width": 62.7,
+      "inventory": "58E",
+      "credit": "Gemäldegalerie, Staatliche Museen zu Berlin",
+      "url": "https://recherche.smb.museum/detail/864745/altarpredella---die-anbetung-der-k%c3%b6nige",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "gehörte diese Tafel zu einem demontierten Polyptychon, das 1426 von Masaccio für die Kirche Santa Maria del Carmine in Pisa gemalt wurde.",
+          "publisher": "Gemäldegalerie, Berlin",
+          "url": "https://recherche.smb.museum/detail/864745/altarpredella---die-anbetung-der-k%c3%b6nige"
+        },
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ]
+    },
+    {
+      "ref": "berlin:jerome",
+      "title": "Saint Jerome",
+      "titles": [
+        "St. Jerome"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 38,
+      "width": 12,
+      "inventory": "58D/1",
+      "credit": "Gemäldegalerie, Staatliche Museen zu Berlin",
+      "url": "https://smb.museum-digital.de/object/60867",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "gehörte diese Tafel zu einem demontierten Polyptychon, das 1426 von Masaccio für die Kirche Santa Maria del Carmine in Pisa gemalt wurde.",
+          "publisher": "Gemäldegalerie, Berlin",
+          "url": "https://recherche.smb.museum/detail/864745/altarpredella---die-anbetung-der-k%c3%b6nige"
+        },
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ]
+    },
+    {
+      "ref": "berlin:augustine",
+      "title": "Saint Augustine",
+      "titles": [
+        "St. Augustine"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 38,
+      "width": 12,
+      "inventory": "58D/2",
+      "credit": "Gemäldegalerie, Staatliche Museen zu Berlin",
+      "url": "https://smb.museum-digital.de/object/60867",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "gehörte diese Tafel zu einem demontierten Polyptychon, das 1426 von Masaccio für die Kirche Santa Maria del Carmine in Pisa gemalt wurde.",
+          "publisher": "Gemäldegalerie, Berlin",
+          "url": "https://recherche.smb.museum/detail/864745/altarpredella---die-anbetung-der-k%c3%b6nige"
+        },
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ]
+    },
+    {
+      "ref": "berlin:carmelite-1",
+      "title": "A Beardless Carmelite Saint",
+      "titles": [
+        "Carmelite Saint"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 38,
+      "width": 12,
+      "inventory": "58D/3",
+      "credit": "Gemäldegalerie, Staatliche Museen zu Berlin",
+      "url": "https://smb.museum-digital.de/object/60867",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "gehörte diese Tafel zu einem demontierten Polyptychon, das 1426 von Masaccio für die Kirche Santa Maria del Carmine in Pisa gemalt wurde.",
+          "publisher": "Gemäldegalerie, Berlin",
+          "url": "https://recherche.smb.museum/detail/864745/altarpredella---die-anbetung-der-k%c3%b6nige"
+        },
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ]
+    },
+    {
+      "ref": "berlin:carmelite-2",
+      "title": "A Bearded Carmelite Saint",
+      "titles": [
+        "Carmelite Saint"
+      ],
+      "maker": "Masaccio",
+      "year": "1426",
+      "from": 1426,
+      "to": 1426,
+      "medium": "tempera and gold on wood",
+      "height": 38,
+      "width": 12,
+      "inventory": "58D/4",
+      "credit": "Gemäldegalerie, Staatliche Museen zu Berlin",
+      "url": "https://smb.museum-digital.de/object/60867",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "gehörte diese Tafel zu einem demontierten Polyptychon, das 1426 von Masaccio für die Kirche Santa Maria del Carmine in Pisa gemalt wurde.",
+          "publisher": "Gemäldegalerie, Berlin",
+          "url": "https://recherche.smb.museum/detail/864745/altarpredella---die-anbetung-der-k%c3%b6nige"
+        },
+        {
+          "words": "Upper Register: Crucifixion (Museo di Capodimonte, Naples) Saint Paul (Museo Nazionale di Pisa) Saint Andrew (Getty Museum, Los Angeles) Lower Register: Madonna and Child with Angels (National Gallery, London) Saint Augustine (with the following all Gemäldegalerie, Berlin)",
+          "publisher": "Wikipedia, on the Pisa Altarpiece",
+          "url": "https://en.wikipedia.org/wiki/Pisa_Altarpiece"
+        }
+      ]
+    }
+  ]
+}

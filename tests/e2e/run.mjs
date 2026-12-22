@@ -1,4 +1,4 @@
-// Serve the ten built sites once, then run the browser suites side by side against them.
+// Serve the built sites once, then run the browser suites side by side against them.
 //
 //   node tests/e2e/run.mjs
 

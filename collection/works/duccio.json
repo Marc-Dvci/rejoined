@@ -1,0 +1,332 @@
+{
+  "id": "duccio",
+  "rank": 6,
+  "title": "The back predella of the Maestà",
+  "names": [
+    "Maestà",
+    "back predella"
+  ],
+  "maker": "Duccio di Buoninsegna",
+  "year": "1308 to 1311",
+  "wall": "#23405a",
+  "start": "london:healing",
+  "ask": "What is the first thing he sees?",
+  "before": "A blind man has just got his sight back. You can follow him from left to right: he is healed, he washes his face, he drops his stick and looks up. Then the picture ends, because it was sawn out of a longer one.",
+  "found": "He was looking at the light",
+  "after": "He was looking into the next scene, where Christ shines on the mountain. The nine scenes ran along the foot of Siena’s great altarpiece until it was sawn apart in the 1770s. Eight survive, in six museums, and the first has never been found.",
+  "order": "The order is the National Gallery’s. An X-ray shows that the two London scenes were painted on one plank.",
+  "short": "The back predella of the Maestà",
+  "width": 423.6,
+  "height": 44.4,
+  "slots": [
+    {
+      "ref": "siena:temple",
+      "x": 47.2,
+      "y": 0.4
+    },
+    {
+      "ref": "new-york-frick:mountain",
+      "x": 94.4,
+      "y": 0.6
+    },
+    {
+      "ref": "washington:calling",
+      "x": 141.9,
+      "y": 0.8
+    },
+    {
+      "ref": "siena:cana",
+      "x": 188.6,
+      "y": 0.4
+    },
+    {
+      "ref": "madrid:samaritan",
+      "x": 236.0,
+      "y": 0.4
+    },
+    {
+      "ref": "london:healing",
+      "x": 283.6,
+      "y": 0.4
+    },
+    {
+      "ref": "london:transfiguration",
+      "x": 330.3,
+      "y": 0.2
+    },
+    {
+      "ref": "fort-worth:lazarus",
+      "x": 377.4,
+      "y": 0.4
+    }
+  ],
+  "gaps": [
+    {
+      "id": "first",
+      "what": "the first scene",
+      "x": 0,
+      "y": 0.4,
+      "w": 46,
+      "h": 43.6,
+      "sized": true,
+      "wanted": "Gold ground, perhaps the Baptism of Christ or his first temptation",
+      "source": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels"
+    }
+  ],
+  "joins": [
+    {
+      "piece": "london:transfiguration",
+      "next_to": "london:healing",
+      "side": "right_of"
+    }
+  ],
+  "pieces": [
+    {
+      "ref": "siena:temple",
+      "title": "The Temptation on the Temple",
+      "titles": [
+        "Temptation on the Temple"
+      ],
+      "maker": "Duccio di Buoninsegna",
+      "year": "1308 to 1311",
+      "from": 1307,
+      "to": 1311,
+      "medium": "tempera and gold on wood",
+      "height": 43.5,
+      "width": 46,
+      "inventory": "",
+      "credit": "Museo dell’Opera del Duomo, Siena",
+      "url": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The back predella consisted of probably nine scenes from the Ministry of Christ, of which the following eight survive: the Temptation on the Temple (Siena, Museo dell’Opera del Duomo), the Temptation on the Mountain (New York, Frick Collection), the Calling of Peter and Andrew (Washington, National Gallery of Art), the Feast at Cana (Siena, Museo dell’Opera del Duomo), Christ and the Woman of Samaria (Madrid, Thyssen‐Bornemisza Collection), the Healing of the Man born Blind (NG 1140; see p. 165 ), the Transfiguration (NG 1330; see p. 171 ), and the Raising of Lazarus (Fort Worth, Kimbell Art Museum).",
+          "publisher": "National Gallery, London, catalogue",
+          "url": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels"
+        }
+      ],
+      "unsized": true
+    },
+    {
+      "ref": "new-york-frick:mountain",
+      "title": "The Temptation of Christ on the Mountain",
+      "titles": [
+        "Temptation on the Mountain"
+      ],
+      "maker": "Duccio di Buoninsegna",
+      "year": "1308 to 1311",
+      "from": 1307,
+      "to": 1311,
+      "medium": "tempera and gold on wood",
+      "height": 43.2,
+      "width": 46,
+      "inventory": "1927.1.35",
+      "credit": "Purchased by The Frick Collection, 1927",
+      "url": "https://collections.frick.org/objects/152/the-temptation-of-christ-on-the-mountain",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The back predella consisted of probably nine scenes from the Ministry of Christ, of which the following eight survive: the Temptation on the Temple (Siena, Museo dell’Opera del Duomo), the Temptation on the Mountain (New York, Frick Collection), the Calling of Peter and Andrew (Washington, National Gallery of Art), the Feast at Cana (Siena, Museo dell’Opera del Duomo), Christ and the Woman of Samaria (Madrid, Thyssen‐Bornemisza Collection), the Healing of the Man born Blind (NG 1140; see p. 165 ), the Transfiguration (NG 1330; see p. 171 ), and the Raising of Lazarus (Fort Worth, Kimbell Art Museum).",
+          "publisher": "National Gallery, London, catalogue",
+          "url": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels"
+        },
+        {
+          "words": "Originally displayed on the back of the Maestà, the Frick panel portrays the Temptation of Christ, when he fasted for forty days and nights in the desert.",
+          "publisher": "The Frick Collection",
+          "url": "https://collections.frick.org/objects/152/the-temptation-of-christ-on-the-mountain"
+        }
+      ]
+    },
+    {
+      "ref": "washington:calling",
+      "title": "The Calling of the Apostles Peter and Andrew",
+      "titles": [
+        "Calling of Peter and Andrew"
+      ],
+      "maker": "Duccio di Buoninsegna",
+      "year": "1308 to 1311",
+      "from": 1307,
+      "to": 1311,
+      "medium": "tempera and gold on wood",
+      "height": 42.7,
+      "width": 45.5,
+      "inventory": "1939.1.141",
+      "credit": "National Gallery of Art, Washington, Samuel H. Kress Collection",
+      "url": "https://www.nga.gov/artworks/282-calling-apostles-peter-and-andrew",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The back predella consisted of probably nine scenes from the Ministry of Christ, of which the following eight survive: the Temptation on the Temple (Siena, Museo dell’Opera del Duomo), the Temptation on the Mountain (New York, Frick Collection), the Calling of Peter and Andrew (Washington, National Gallery of Art), the Feast at Cana (Siena, Museo dell’Opera del Duomo), Christ and the Woman of Samaria (Madrid, Thyssen‐Bornemisza Collection), the Healing of the Man born Blind (NG 1140; see p. 165 ), the Transfiguration (NG 1330; see p. 171 ), and the Raising of Lazarus (Fort Worth, Kimbell Art Museum).",
+          "publisher": "National Gallery, London, catalogue",
+          "url": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels"
+        },
+        {
+          "words": "Moved to a side altar in 1506, the altarpiece was sawn apart in the 1770s and individual panels subsequently dispersed.",
+          "publisher": "National Gallery of Art, Washington",
+          "url": "https://www.nga.gov/artworks/282-calling-apostles-peter-and-andrew"
+        }
+      ]
+    },
+    {
+      "ref": "siena:cana",
+      "title": "The Wedding at Cana",
+      "titles": [
+        "Feast at Cana"
+      ],
+      "maker": "Duccio di Buoninsegna",
+      "year": "1308 to 1311",
+      "from": 1307,
+      "to": 1311,
+      "medium": "tempera and gold on wood",
+      "height": 43.5,
+      "width": 46.5,
+      "inventory": "",
+      "credit": "Museo dell’Opera del Duomo, Siena",
+      "url": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The back predella consisted of probably nine scenes from the Ministry of Christ, of which the following eight survive: the Temptation on the Temple (Siena, Museo dell’Opera del Duomo), the Temptation on the Mountain (New York, Frick Collection), the Calling of Peter and Andrew (Washington, National Gallery of Art), the Feast at Cana (Siena, Museo dell’Opera del Duomo), Christ and the Woman of Samaria (Madrid, Thyssen‐Bornemisza Collection), the Healing of the Man born Blind (NG 1140; see p. 165 ), the Transfiguration (NG 1330; see p. 171 ), and the Raising of Lazarus (Fort Worth, Kimbell Art Museum).",
+          "publisher": "National Gallery, London, catalogue",
+          "url": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels"
+        }
+      ]
+    },
+    {
+      "ref": "madrid:samaritan",
+      "title": "Christ and the Samaritan Woman",
+      "titles": [
+        "Christ and the Woman of Samaria"
+      ],
+      "maker": "Duccio di Buoninsegna",
+      "year": "1308 to 1311",
+      "from": 1307,
+      "to": 1311,
+      "medium": "tempera and gold on wood",
+      "height": 43.5,
+      "width": 46,
+      "inventory": "133 (1971.7)",
+      "credit": "Museo Nacional Thyssen-Bornemisza, Madrid",
+      "url": "https://www.museothyssen.org/en/collection/artists/duccio-di-buoninsegna/christ-and-samaritan-woman",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The back predella consisted of probably nine scenes from the Ministry of Christ, of which the following eight survive: the Temptation on the Temple (Siena, Museo dell’Opera del Duomo), the Temptation on the Mountain (New York, Frick Collection), the Calling of Peter and Andrew (Washington, National Gallery of Art), the Feast at Cana (Siena, Museo dell’Opera del Duomo), Christ and the Woman of Samaria (Madrid, Thyssen‐Bornemisza Collection), the Healing of the Man born Blind (NG 1140; see p. 165 ), the Transfiguration (NG 1330; see p. 171 ), and the Raising of Lazarus (Fort Worth, Kimbell Art Museum).",
+          "publisher": "National Gallery, London, catalogue",
+          "url": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels"
+        },
+        {
+          "words": "The monumental double-sided altarpiece was dismantled around 1771, and while most of the panels are now in the Museo dell’Opera del Duomo (Siena), some were acquired by private collections and museums.",
+          "publisher": "Museo Nacional Thyssen-Bornemisza",
+          "url": "https://www.museothyssen.org/en/collection/artists/duccio-di-buoninsegna/christ-and-samaritan-woman"
+        }
+      ]
+    },
+    {
+      "ref": "london:healing",
+      "title": "The Healing of the Man born Blind",
+      "titles": [
+        "Healing of the Man born Blind"
+      ],
+      "maker": "Duccio di Buoninsegna",
+      "year": "1308 to 1311",
+      "from": 1307,
+      "to": 1311,
+      "medium": "tempera and gold on wood",
+      "height": 43.6,
+      "width": 45.2,
+      "inventory": "NG1140",
+      "credit": "Purchased by the National Gallery, London, 1883",
+      "url": "https://www.nationalgallery.org.uk/paintings/duccio-the-healing-of-the-man-born-blind",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The scene next to this one on the predella was The Transfiguration – when Jesus was filled with divine light.",
+          "publisher": "National Gallery",
+          "url": "https://www.nationalgallery.org.uk/paintings/duccio-the-healing-of-the-man-born-blind"
+        },
+        {
+          "words": "The back predella consisted of probably nine scenes from the Ministry of Christ, of which the following eight survive: the Temptation on the Temple (Siena, Museo dell’Opera del Duomo), the Temptation on the Mountain (New York, Frick Collection), the Calling of Peter and Andrew (Washington, National Gallery of Art), the Feast at Cana (Siena, Museo dell’Opera del Duomo), Christ and the Woman of Samaria (Madrid, Thyssen‐Bornemisza Collection), the Healing of the Man born Blind (NG 1140; see p. 165 ), the Transfiguration (NG 1330; see p. 171 ), and the Raising of Lazarus (Fort Worth, Kimbell Art Museum).",
+          "publisher": "National Gallery, London, catalogue",
+          "url": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels"
+        }
+      ]
+    },
+    {
+      "ref": "london:transfiguration",
+      "title": "The Transfiguration",
+      "titles": [
+        "Transfiguration"
+      ],
+      "maker": "Duccio di Buoninsegna",
+      "year": "1308 to 1311",
+      "from": 1307,
+      "to": 1311,
+      "medium": "tempera and gold on wood",
+      "height": 44,
+      "width": 46.2,
+      "inventory": "NG1330",
+      "credit": "Presented to the National Gallery, London, by R.H. Wilson, 1891",
+      "url": "https://www.nationalgallery.org.uk/paintings/duccio-the-transfiguration",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Before the predella was cut into different scenes in the eighteenth century, the cured blind man in The Healing of the Man born Blind was looking up towards the figure of the transfigured Christ here.",
+          "publisher": "National Gallery",
+          "url": "https://www.nationalgallery.org.uk/paintings/duccio-the-transfiguration"
+        },
+        {
+          "words": "The back predella consisted of probably nine scenes from the Ministry of Christ, of which the following eight survive: the Temptation on the Temple (Siena, Museo dell’Opera del Duomo), the Temptation on the Mountain (New York, Frick Collection), the Calling of Peter and Andrew (Washington, National Gallery of Art), the Feast at Cana (Siena, Museo dell’Opera del Duomo), Christ and the Woman of Samaria (Madrid, Thyssen‐Bornemisza Collection), the Healing of the Man born Blind (NG 1140; see p. 165 ), the Transfiguration (NG 1330; see p. 171 ), and the Raising of Lazarus (Fort Worth, Kimbell Art Museum).",
+          "publisher": "National Gallery, London, catalogue",
+          "url": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels"
+        }
+      ]
+    },
+    {
+      "ref": "fort-worth:lazarus",
+      "title": "The Raising of Lazarus",
+      "titles": [
+        "Raising of Lazarus"
+      ],
+      "maker": "Duccio di Buoninsegna",
+      "year": "1308 to 1311",
+      "from": 1307,
+      "to": 1311,
+      "medium": "tempera and gold on wood",
+      "height": 43.5,
+      "width": 46.4,
+      "inventory": "",
+      "credit": "Kimbell Art Museum, Fort Worth",
+      "url": "https://artsandculture.google.com/asset/the-raising-of-lazarus-duccio-di-buoninsegna/ywFZlaQNWm-Xcw",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The back predella consisted of probably nine scenes from the Ministry of Christ, of which the following eight survive: the Temptation on the Temple (Siena, Museo dell’Opera del Duomo), the Temptation on the Mountain (New York, Frick Collection), the Calling of Peter and Andrew (Washington, National Gallery of Art), the Feast at Cana (Siena, Museo dell’Opera del Duomo), Christ and the Woman of Samaria (Madrid, Thyssen‐Bornemisza Collection), the Healing of the Man born Blind (NG 1140; see p. 165 ), the Transfiguration (NG 1330; see p. 171 ), and the Raising of Lazarus (Fort Worth, Kimbell Art Museum).",
+          "publisher": "National Gallery, London, catalogue",
+          "url": "https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2011/maesta-predella-panels"
+        },
+        {
+          "words": "The Kimbell Raising of Lazarus was most likely the final scene of this back predella, providing the climactic proof of Christ’s divinity, when he brings a man back from the dead.",
+          "publisher": "Kimbell Art Museum, on Google Arts & Culture",
+          "url": "https://artsandculture.google.com/asset/the-raising-of-lazarus-duccio-di-buoninsegna/ywFZlaQNWm-Xcw"
+        }
+      ]
+    }
+  ]
+}

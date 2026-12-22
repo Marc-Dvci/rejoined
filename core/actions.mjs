@@ -48,7 +48,7 @@ export const studioActions = (deskIds) => [
         pieces: {
           type: "array",
           minItems: 1,
-          maxItems: 12,
+          maxItems: 16,
           items: {
             type: "object",
             properties: {

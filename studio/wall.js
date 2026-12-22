@@ -19,6 +19,8 @@ export class Wall {
     this.shown = new Map();
     this.colours = new Map();
     this.states = new Map();
+    /** Close to the first piece, as a visitor meets it in its museum, until the others are asked. */
+    this.close = false;
     this.root.append(this.canvas);
     new ResizeObserver(() => this.draw()).observe($("#hang"));
   }
@@ -49,8 +51,16 @@ export class Wall {
     this.draw();
   }
 
-  forget() {
-    this.states.clear();
+  /** Stand close to the first piece again, or step back to see the whole frame. */
+  stand(close) {
+    this.close = close;
+    if (close) this.states.clear();
+  }
+
+  stepBack() {
+    if (!this.close) return;
+    this.close = false;
+    this.draw();
   }
 
   #hang({ record, order }, late) {
@@ -78,15 +88,14 @@ export class Wall {
     return node;
   }
 
-  /** Pixels per centimetre that let the frame fill the space it has. */
-  #scale(box) {
+  /** The space the wall has for the frame, in pixels. */
+  #room() {
     const hang = $("#hang");
     const style = getComputedStyle(hang);
-    const room = {
+    return {
       w: hang.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
       h: parseFloat(style.getPropertyValue("--room")) * window.innerHeight * 0.01,
     };
-    return Math.min(room.w / box.w, room.h / (box.h + 6), 14);
   }
 
   draw() {
@@ -95,7 +104,8 @@ export class Wall {
       return;
     }
     const box = this.frame.bounds();
-    const scale = this.#scale(box);
+    const room = this.#room();
+    const scale = Math.min(room.w / box.w, room.h / (box.h + 6), 14);
     const px = (cm) => Math.round(cm * scale * 10) / 10;
     const put = ({ x, y, w, h }) => ({ x: px(x - box.x), y: px(y - box.y), w: px(w), h: px(h) });
     const size = { w: px(box.w), h: px(box.h) };
@@ -139,7 +149,22 @@ export class Wall {
       pictures,
     );
     this.#label(waiting, gaps);
-    this.#pencil(scale, size);
+    this.#pencil(scale * this.#stand(pictures[0], size, room), size);
+  }
+
+  /** Move the wall so that the first piece fills the view, or show the whole frame. Returns the enlargement. */
+  #stand(first, size, room) {
+    const near = this.close && this.frame.pieces.length === 1;
+    const zoom = near ? Math.max(1, Math.min(room.w / (first.w * 1.5), (room.h * 0.94) / first.h, 3.6)) : 1;
+    $("#hang").classList.toggle("near", near);
+    // The enlarged piece takes no room in the layout, so the pencil makes way for it.
+    $("#pencil").style.marginTop = near ? `${Math.max(18, Math.round((first.h * zoom - size.h) / 2 + 18))}px` : "";
+    $("#hang").style.minHeight = near ? `${Math.round(room.h * 0.94 + 74)}px` : "";
+    const shift = (start, length, whole) => (near ? whole / 2 - (start + length / 2) : 0) * zoom;
+    this.root.style.transform = near
+      ? `translate(${shift(first.x, first.w, size.w)}px, ${shift(first.y, first.h, size.h)}px) scale(${zoom})`
+      : "";
+    return zoom;
   }
 
   /** Lettering straight on the wall, in a gap of the hatching. */

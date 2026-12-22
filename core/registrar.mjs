@@ -29,7 +29,7 @@ const fields = (record) => [
  * @param {string} asked
  * @param {number} [limit]
  */
-export function search(records, asked, limit = 6) {
+export function search(records, asked, limit = MOST) {
   const wanted = terms(asked);
   if (!wanted.length) return [];
   const rare = new Map(
@@ -53,6 +53,9 @@ export function search(records, asked, limit = 6) {
     .slice(0, limit)
     .map(({ record, score }) => ({ record, score }));
 }
+
+/** Pieces one answer can hold. The Pisa Altarpiece has seven in Berlin alone. */
+export const MOST = 8;
 
 /** Searches a registrar gets for one question. Small models like to go on searching instead of answering. */
 export const SEARCHES = 2;
@@ -118,7 +121,7 @@ export function findPieces({ records, museum, city }, { words: asked }, store = 
 export const FIND_PIECES = {
   name: "find_pieces",
   description:
-    "Search this museum desk's records by title, painter, subject or name of the whole work. Returns up to six pieces with their ref, size and the exact words of their record. One search is enough.",
+    "Search this museum desk's records by title, painter, subject or name of the whole work. Returns up to eight pieces with their ref, size and the exact words of their record. One search is enough.",
   effect: "read",
   inputSchema: {
     type: "object",

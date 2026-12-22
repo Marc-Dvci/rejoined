@@ -1,4 +1,4 @@
-// Starts the ten built sites and a silent browser for the end-to-end tests.
+// Starts the built sites and a silent browser for the end-to-end tests.
 
 import { existsSync, globSync } from "node:fs";
 import { readFile } from "node:fs/promises";

@@ -136,7 +136,7 @@ export class Assistant {
     const slip = document.createElement("div");
     slip.className = "slip ns-consent";
     slip.setAttribute("role", "group");
-    const title = document.createElement("h3");
+    const title = document.createElement("h2");
     title.tabIndex = -1;
     title.textContent = `Ask ${partner?.name ?? info.peerLabel ?? host}?`;
     slip.setAttribute("aria-label", title.textContent);

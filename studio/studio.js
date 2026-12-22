@@ -71,7 +71,7 @@ class Studio {
   /** Put the first piece of a known work in the frame. */
   show(id, scroll = true) {
     const work = this.works.find((entry) => entry.id === id);
-    this.wall.forget();
+    this.wall.stand(!this.busy);
     this.answer = "";
     const result = this.frame.start(this.starts.get(work.start));
     if (scroll) {
@@ -142,7 +142,7 @@ class Studio {
   async startFrame({ ref }) {
     try {
       const record = await this.#record(ref);
-      this.wall.forget();
+      this.wall.stand(false);
       return this.frame.start(record);
     } catch (error) {
       return refuse(error.message);
@@ -218,7 +218,8 @@ class Studio {
     this.letters.clear();
     const box = this.frame.bounds();
     $("#wall").style.setProperty("--wall", work?.wall ?? "#2f3b42");
-    $("#wall").classList.toggle("long", box.w > box.h * 4);
+    this.long = box.w > box.h * 4;
+    $("#wall").classList.toggle("long", this.long && !this.wall.close);
     this.wall.show(this.frame);
     this.#text(work, pieces);
     this.#loanFile();
@@ -292,8 +293,12 @@ class Studio {
     document.body.classList.toggle("busy", running);
     $("#find").disabled = running;
     $("#next").hidden = running;
-    if (running) $("#status").textContent = "The restorer is reading the record.";
-    else {
+    if (running) {
+      $("#status").textContent = "The restorer is reading the record.";
+      this.wall.stepBack();
+      $("#wall").classList.toggle("long", this.long);
+      this.wall.draw();
+    } else {
       const complete = this.frame.work && !this.frame.waiting().length;
       this.answer = answer;
       $("#status").textContent = complete && !this.assistant?.custom ? "" : answer;
@@ -359,11 +364,12 @@ class Studio {
     $("#works").replaceChildren(
       ...this.works.map((work) => {
         const scale = (210 / widest) * (widest / Math.sqrt(work.width * work.height)) ** 0.55;
+        const part = (value, whole) => `${(100 * value) / whole}%`;
         const box = ({ x, y, w, h }) => ({
-          left: `${x * scale}px`,
-          top: `${y * scale}px`,
-          width: `${w * scale}px`,
-          height: `${h * scale}px`,
+          left: part(x, work.width),
+          top: part(y, work.height),
+          width: part(w, work.width),
+          height: part(h, work.height),
         });
         const record = this.starts.get(work.start);
         return el(
@@ -374,7 +380,11 @@ class Studio {
             { type: "button", onclick: () => this.show(work.id) },
             el(
               "span",
-              { class: "mini", "aria-hidden": "true", style: { width: `${work.width * scale}px`, height: `${work.height * scale}px` } },
+              {
+                class: "mini",
+                "aria-hidden": "true",
+                style: { width: `${work.width * scale}px`, "aspect-ratio": `${work.width} / ${work.height}` },
+              },
               ...work.gaps.filter((gap) => !gap.under).map((gap) => el("i", { style: box(gap) })),
               ...work.slots.map((slot) =>
                 slot.ref === work.start

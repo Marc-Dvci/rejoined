@@ -1,0 +1,356 @@
+{
+  "id": "piero",
+  "rank": 7,
+  "title": "Altarpiece of Saint Augustine",
+  "names": [
+    "Polyptych of Saint Augustine",
+    "Sant’Agostino altarpiece",
+    "church of Sant’Agostino"
+  ],
+  "maker": "Piero della Francesca",
+  "year": "1454 to 1469",
+  "wall": "#3a3f2c",
+  "start": "london:michael",
+  "ask": "Whose cloak is this?",
+  "before": "Look at the lower right corner. Beside the archangel’s foot there is a stone step, and on it lies a piece of gold cloth. Neither belongs to him. Somebody was sitting in the next picture, and her cloak spread into this one.",
+  "found": "The Virgin’s, and she is lost",
+  "after": "The cloak was the Virgin’s. She sat in the middle, between two saints on either side, and the porphyry step of her throne comes back in New York, in the corner of Saint John’s panel. The saints hang in four countries now. Nobody has found the Virgin.",
+  "order": "The museums agree on the four large saints. The places of the three small ones at the sides are not recorded.",
+  "short": "Altarpiece of Saint Augustine",
+  "width": 405.5,
+  "height": 181,
+  "slots": [
+    {
+      "ref": "lisbon:augustine",
+      "x": 31,
+      "y": 6.4
+    },
+    {
+      "ref": "london:michael",
+      "x": 92.5,
+      "y": 6.4
+    },
+    {
+      "ref": "new-york-frick:john",
+      "x": 251.5,
+      "y": 5.4
+    },
+    {
+      "ref": "milan:nicholas",
+      "x": 315,
+      "y": 0
+    },
+    {
+      "ref": "new-york-frick:monica",
+      "x": 0,
+      "y": 18
+    },
+    {
+      "ref": "new-york-frick:leonard",
+      "x": 0,
+      "y": 70
+    },
+    {
+      "ref": "washington:apollonia",
+      "x": 377.5,
+      "y": 18
+    },
+    {
+      "ref": "new-york-frick:crucifixion",
+      "x": 182,
+      "y": 143
+    }
+  ],
+  "gaps": [
+    {
+      "id": "virgin",
+      "what": "the Virgin in the middle",
+      "x": 154,
+      "y": 0,
+      "w": 95.5,
+      "h": 139.4,
+      "wanted": "",
+      "source": "https://www.nationalgallery.org.uk/paintings/piero-della-francesca-saint-michael"
+    }
+  ],
+  "joins": [],
+  "pieces": [
+    {
+      "ref": "london:michael",
+      "title": "Saint Michael",
+      "titles": [
+        "St. Michael",
+        "Michael the Archangel"
+      ],
+      "maker": "Piero della Francesca",
+      "year": "1454 to 1469",
+      "from": 1454,
+      "to": 1469,
+      "medium": "oil and tempera on panel",
+      "height": 133,
+      "width": 59.5,
+      "inventory": "NG769",
+      "credit": "The National Gallery, London",
+      "url": "https://www.nationalgallery.org.uk/paintings/piero-della-francesca-saint-michael",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The lower right corner of the panel includes part of the step of the Virgin’s throne and part of her cloth of gold cloak. The other side panels are in collections around the world.",
+          "publisher": "National Gallery",
+          "url": "https://www.nationalgallery.org.uk/paintings/piero-della-francesca-saint-michael"
+        },
+        {
+          "words": "Michael was paired with Saint Augustine, who stood to his left (now in the Museu Nacional de Arte Antiga, Lisbon); to the right of the Virgin were Saint John the Evangelist (The Frick Collection, New York) and Saint Nicholas of Tolentino (Museo Poldi Pezzoli, Milan).",
+          "publisher": "National Gallery",
+          "url": "https://www.nationalgallery.org.uk/paintings/piero-della-francesca-saint-michael"
+        }
+      ],
+      "shape": "arched"
+    },
+    {
+      "ref": "lisbon:augustine",
+      "title": "Saint Augustine",
+      "titles": [
+        "St. Augustine"
+      ],
+      "maker": "Piero della Francesca",
+      "year": "1454 to 1469",
+      "from": 1454,
+      "to": 1469,
+      "medium": "oil and tempera on panel",
+      "height": 133,
+      "width": 59.5,
+      "inventory": "1785 Pint",
+      "credit": "Museu Nacional de Arte Antiga, Lisbon",
+      "url": "https://artsandculture.google.com/asset/wwGfcL2sA-AI5w",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Part of an altarpiece that is today spread around several museums (and whose central panel has since disappeared), this work highlights the genius of Piero della Francesca.",
+          "publisher": "Museu Nacional de Arte Antiga, on Google Arts & Culture",
+          "url": "https://artsandculture.google.com/asset/wwGfcL2sA-AI5w"
+        },
+        {
+          "words": "Michael was paired with Saint Augustine, who stood to his left (now in the Museu Nacional de Arte Antiga, Lisbon); to the right of the Virgin were Saint John the Evangelist (The Frick Collection, New York) and Saint Nicholas of Tolentino (Museo Poldi Pezzoli, Milan).",
+          "publisher": "National Gallery",
+          "url": "https://www.nationalgallery.org.uk/paintings/piero-della-francesca-saint-michael"
+        },
+        {
+          "words": "The panel was part of a polyptych painted by Piero della Francesca between 1454 and 1469 for the high altar of the church of Sant’Agostino in Borgo San Sepolcro.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        }
+      ],
+      "shape": "arched"
+    },
+    {
+      "ref": "new-york-frick:john",
+      "title": "Saint John the Evangelist",
+      "titles": [
+        "St. John the Evangelist"
+      ],
+      "maker": "Piero della Francesca",
+      "year": "1454 to 1469",
+      "from": 1454,
+      "to": 1469,
+      "medium": "oil and tempera on panel",
+      "height": 134,
+      "width": 62.2,
+      "inventory": "1936.1.138",
+      "credit": "The Frick Collection, New York",
+      "url": "https://collections.frick.org/objects/230/st-john-the-evangelist",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "Along with three large saints now dispersed in European collections, this St. John originally flanked a now-lost central compartment, depicting either an Enthroned Virgin and Child or a Coronation (the porphyry step of a throne is visible in the lower left corner).",
+          "publisher": "The Frick Collection",
+          "url": "https://collections.frick.org/objects/230/st-john-the-evangelist"
+        },
+        {
+          "words": "The altarpiece featured four saints, which are now divided among museums around the world: a St. Augustine in Lisbon, a St. Michael in London, and a St. Nicholas of Tolentino in Milan.",
+          "publisher": "The Frick Collection",
+          "url": "https://collections.frick.org/objects/230/st-john-the-evangelist"
+        },
+        {
+          "words": "In the Frick Collection there are also the Crucifixion from the predella and Saint Monica and Saint Leonard, decorating the piers of the polyptych, as did Saint Apollonia now in the National Gallery, in Washington.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        }
+      ],
+      "shape": "arched"
+    },
+    {
+      "ref": "milan:nicholas",
+      "title": "Saint Nicholas of Tolentino",
+      "titles": [
+        "St. Nicholas of Tolentino"
+      ],
+      "maker": "Piero della Francesca",
+      "year": "1454 to 1469",
+      "from": 1454,
+      "to": 1469,
+      "medium": "oil and tempera on panel",
+      "height": 139.4,
+      "width": 59.2,
+      "inventory": "445",
+      "credit": "Museo Poldi Pezzoli, Milan",
+      "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "The panel was part of a polyptych painted by Piero della Francesca between 1454 and 1469 for the high altar of the church of Sant’Agostino in Borgo San Sepolcro.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        },
+        {
+          "words": "In the Frick Collection there are also the Crucifixion from the predella and Saint Monica and Saint Leonard, decorating the piers of the polyptych, as did Saint Apollonia now in the National Gallery, in Washington.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        },
+        {
+          "words": "Michael was paired with Saint Augustine, who stood to his left (now in the Museu Nacional de Arte Antiga, Lisbon); to the right of the Virgin were Saint John the Evangelist (The Frick Collection, New York) and Saint Nicholas of Tolentino (Museo Poldi Pezzoli, Milan).",
+          "publisher": "National Gallery",
+          "url": "https://www.nationalgallery.org.uk/paintings/piero-della-francesca-saint-michael"
+        }
+      ]
+    },
+    {
+      "ref": "new-york-frick:monica",
+      "title": "Saint Monica",
+      "titles": [
+        "An Augustinian Nun",
+        "St. Monica"
+      ],
+      "maker": "Piero della Francesca",
+      "year": "1454 to 1469",
+      "from": 1454,
+      "to": 1469,
+      "medium": "oil and tempera on panel",
+      "height": 38.7,
+      "width": 27.9,
+      "inventory": "1950.1.158",
+      "credit": "The Frick Collection, New York",
+      "url": "https://collections.frick.org/objects/292/an-augustinian-nun-st-monica",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "In the Frick Collection there are also the Crucifixion from the predella and Saint Monica and Saint Leonard, decorating the piers of the polyptych, as did Saint Apollonia now in the National Gallery, in Washington.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        },
+        {
+          "words": "The panel was part of a polyptych painted by Piero della Francesca between 1454 and 1469 for the high altar of the church of Sant’Agostino in Borgo San Sepolcro.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        }
+      ]
+    },
+    {
+      "ref": "new-york-frick:leonard",
+      "title": "Saint Leonard",
+      "titles": [
+        "An Augustinian Monk",
+        "St. Leonard"
+      ],
+      "maker": "Piero della Francesca",
+      "year": "1454 to 1469",
+      "from": 1454,
+      "to": 1469,
+      "medium": "oil and tempera on panel",
+      "height": 40,
+      "width": 28.3,
+      "inventory": "1950.1.157",
+      "credit": "The Frick Collection, New York",
+      "url": "https://collections.frick.org/objects/229/an-augustinian-monk-st-leonard",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "In the Frick Collection there are also the Crucifixion from the predella and Saint Monica and Saint Leonard, decorating the piers of the polyptych, as did Saint Apollonia now in the National Gallery, in Washington.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        },
+        {
+          "words": "The panel was part of a polyptych painted by Piero della Francesca between 1454 and 1469 for the high altar of the church of Sant’Agostino in Borgo San Sepolcro.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        }
+      ]
+    },
+    {
+      "ref": "new-york-frick:crucifixion",
+      "title": "The Crucifixion",
+      "titles": [
+        "Crucifixion"
+      ],
+      "maker": "Piero della Francesca",
+      "year": "1454 to 1469",
+      "from": 1454,
+      "to": 1469,
+      "medium": "oil and tempera on panel",
+      "height": 37.5,
+      "width": 41.1,
+      "inventory": "1961.1.168",
+      "credit": "The Frick Collection, New York",
+      "url": "https://collections.frick.org/objects/231/the-crucifixion",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "In the Frick Collection there are also the Crucifixion from the predella and Saint Monica and Saint Leonard, decorating the piers of the polyptych, as did Saint Apollonia now in the National Gallery, in Washington.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        },
+        {
+          "words": "The panel was part of a polyptych painted by Piero della Francesca between 1454 and 1469 for the high altar of the church of Sant’Agostino in Borgo San Sepolcro.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        }
+      ]
+    },
+    {
+      "ref": "washington:apollonia",
+      "title": "Saint Apollonia",
+      "titles": [
+        "St. Apollonia"
+      ],
+      "maker": "Piero della Francesca",
+      "year": "1454 to 1469",
+      "from": 1454,
+      "to": 1469,
+      "medium": "oil and tempera on panel",
+      "height": 38.8,
+      "width": 28,
+      "inventory": "1952.5.19",
+      "credit": "National Gallery of Art, Washington, Samuel H. Kress Collection",
+      "url": "https://www.nga.gov/artworks/41632-saint-apollonia",
+      "image": {
+        "credit": "Wikimedia Commons, public domain"
+      },
+      "texts": [
+        {
+          "words": "In the Frick Collection there are also the Crucifixion from the predella and Saint Monica and Saint Leonard, decorating the piers of the polyptych, as did Saint Apollonia now in the National Gallery, in Washington.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        },
+        {
+          "words": "The panel was part of a polyptych painted by Piero della Francesca between 1454 and 1469 for the high altar of the church of Sant’Agostino in Borgo San Sepolcro.",
+          "publisher": "Museo Poldi Pezzoli",
+          "url": "https://museopoldipezzoli.it/en/scopri/collezioni/capolavori/opera/san-nicola-da-tolentino/"
+        }
+      ]
+    }
+  ]
+}

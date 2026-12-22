@@ -1,1 +1,84 @@
-[]
+[
+  {
+    "ref": "london:baptism",
+    "title": "The Baptism of Christ",
+    "titles": [
+      "Baptism"
+    ],
+    "maker": "Piero della Francesca",
+    "year": "about 1437 to 1445",
+    "from": 1437,
+    "to": 1445,
+    "medium": "egg tempera on wood",
+    "height": 167,
+    "width": 116,
+    "inventory": "NG665",
+    "credit": "The National Gallery, London",
+    "url": "https://www.nationalgallery.org.uk/paintings/piero-della-francesca-the-baptism-of-christ",
+    "image": {
+      "credit": "Wikimedia Commons, public domain"
+    },
+    "texts": [
+      {
+        "words": "This painting was made for the church of San Giovanni Battista in Val d’Afra in Piero’s hometown, Borgo Sansepolcro.",
+        "publisher": "National Gallery",
+        "url": "https://www.nationalgallery.org.uk/paintings/piero-della-francesca-the-baptism-of-christ"
+      }
+    ]
+  },
+  {
+    "ref": "london:crowning",
+    "title": "Christ Mocked (The Crowning with Thorns)",
+    "titles": [
+      "Christ Mocked",
+      "The Crowning with Thorns"
+    ],
+    "maker": "Hieronymus Bosch",
+    "year": "about 1510",
+    "from": 1505,
+    "to": 1515,
+    "medium": "oil on wood",
+    "height": 73.8,
+    "width": 59,
+    "inventory": "NG4744",
+    "credit": "The National Gallery, London",
+    "url": "https://www.nationalgallery.org.uk/paintings/hieronymus-bosch-christ-mocked-the-crowning-with-thorns",
+    "image": {
+      "credit": "Wikimedia Commons, public domain"
+    },
+    "texts": [
+      {
+        "words": "This is the only painting of Christ mocked now known that can be attributed to Bosch, and its upright format is highly unusual.",
+        "publisher": "National Gallery",
+        "url": "https://www.nationalgallery.org.uk/paintings/hieronymus-bosch-christ-mocked-the-crowning-with-thorns"
+      }
+    ]
+  },
+  {
+    "ref": "paris:liberty",
+    "title": "Liberty Leading the People",
+    "titles": [
+      "La Liberté guidant le peuple"
+    ],
+    "maker": "Eugène Delacroix",
+    "year": "1830",
+    "from": 1830,
+    "to": 1830,
+    "medium": "oil on canvas",
+    "height": 260,
+    "width": 325,
+    "inventory": "RF 129",
+    "credit": "Musée du Louvre, Paris",
+    "url": "https://collections.louvre.fr/ark:/53355/cl010065872",
+    "image": {
+      "credit": "Wikimedia Commons, public domain"
+    },
+    "texts": [
+      {
+        "words": "Peint de septembre à décembre 1830 dans l'atelier loué par Eugène Delacroix au 15 (actuel n°17 ?) quai Voltaire, à Paris",
+        "publisher": "Musée du Louvre",
+        "url": "https://collections.louvre.fr/ark:/53355/cl010065872"
+      }
+    ]
+  }
+]
