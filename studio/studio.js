@@ -3,7 +3,7 @@
 import { findRest, NO_SUCH_REF } from "./core/actions.mjs";
 import { Frame, named, NOT_NAMED, STATES } from "./core/frame.mjs";
 import { compareWithGaps } from "./core/gaps.mjs";
-import { checkLetter, objectText, plainLetter, requests } from "./core/loan.mjs";
+import { checkLetter, dateIn, objectText, plainLetter, requests } from "./core/loan.mjs";
 import { checkQuote } from "./core/quote.mjs";
 import { sentences } from "./core/proof.mjs";
 import { fullSentences } from "./core/text.mjs";
@@ -175,18 +175,17 @@ class Studio {
 
   loanFile() {
     if (!this.frame.pieces.length) return refuse("The frame is empty, so there is nothing to borrow.");
+    const show = this.exhibition();
     return {
       ok: true,
       work: this.frame.work?.title ?? this.frame.pieces[0].record.title,
       painter: this.frame.pieces[0].record.maker,
-      exhibition: this.exhibition(),
-      requests: requests(this.frame.pieces).map(({ desk, museum, city, records }) => ({
-        desk,
-        museum,
-        city,
-        language: this.desks.get(desk)?.language ?? "English",
-        objects: records.map((record) => record.title),
-      })),
+      exhibition: show,
+      requests: requests(this.frame.pieces).map(({ desk, museum, city, records }) => {
+        const language = this.desks.get(desk)?.language ?? "English";
+        const [from, to] = [show.from, show.to].map((date) => dateIn(date, LANGS[language] ?? "en"));
+        return { desk, museum, city, language, from, to, objects: records.map((record) => record.title) };
+      }),
     };
   }
 

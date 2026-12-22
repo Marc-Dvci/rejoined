@@ -66,6 +66,24 @@ export function plainLetter({ museum, records }, { work, maker, others, show }) 
   };
 }
 
+/**
+ * A date such as "1 March 2029", as a letter in another language writes it. Any other text stays as it is.
+ *
+ * @param {string} date
+ * @param {string} lang
+ */
+export function dateIn(date, lang) {
+  const time = /^\d{1,2} \p{L}+ \d{4}$/u.test(tidy(date)) ? Date.parse(`${tidy(date)} UTC`) : NaN;
+  return Number.isNaN(time)
+    ? date
+    : new Date(time).toLocaleDateString(lang === "en" ? "en-GB" : lang, {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+}
+
 /** The numbers in a text, written the way records write them. */
 const numbers = (text) => (tidy(text).match(/\d+(?:[.,]\d+)*/g) ?? []).map((number) => number.replace(/,(?=\d{1,2}$)/, "."));
 

@@ -3,7 +3,7 @@ import test from "node:test";
 import { allowSearch, findPieces, PAUSE_MS, search, terms } from "../../core/registrar.mjs";
 import { compareWithGaps } from "../../core/gaps.mjs";
 import { apart, kilometres } from "../../core/geo.mjs";
-import { checkLetter, objectLines, objectText, plainLetter, requests } from "../../core/loan.mjs";
+import { checkLetter, dateIn, objectLines, objectText, plainLetter, requests } from "../../core/loan.mjs";
 import { prove, sentences } from "../../core/proof.mjs";
 import { clip, fold, fullSentences, tidy } from "../../core/text.mjs";
 import { HUNTING, LADIES, LIBERTY, WORK } from "./pieces.mjs";
@@ -137,6 +137,14 @@ test("the data under a letter comes from the record, and a size nobody published
       .join(" ")
       .includes("cm"),
   );
+});
+
+test("the exhibition's dates are written in the letter's language", () => {
+  assert.equal(dateIn("1 March 2029", "it"), "1 marzo 2029");
+  assert.equal(dateIn("30 June 2029", "de"), "30. Juni 2029");
+  assert.equal(dateIn("1 March 2029", "en"), "1 March 2029");
+  assert.equal(dateIn("spring 2029", "fr"), "spring 2029");
+  assert.equal(dateIn("", "fr"), "");
 });
 
 test("under a letter, the object reads as one sentence and its references", () => {

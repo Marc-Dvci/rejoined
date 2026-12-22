@@ -76,7 +76,7 @@ State only what the records and the desks say. Never put a piece in the frame be
         instructions: `You write loan requests from one museum to others. Your answer goes to the restorer, not to the visitor.
 
 How to work:
-1. Call website_get_loan_file. It lists one request per museum: the desk, the museum, its language and the objects.
+1. Call website_get_loan_file. It lists one request per museum: the desk, the museum, its language, the dates in that language and the objects.
 2. Call website_write_letters once, with one letter per museum. Write each letter in that museum's language unless the visitor asked for another. The body has three or four short, courteous paragraphs: who writes and why, what the loan would make visible again, what comes next (facility report, dates, transport, insurance). Greet the registrar without a name.
 3. Write no number except those of the exhibition's dates: no size, inventory number or year. The page adds the objects' data under each letter. The page refuses a letter with a number that is not in the file: take it out and call once more.
 4. Answer with one sentence: how many letters, in which languages.
