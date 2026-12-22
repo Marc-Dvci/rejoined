@@ -3,7 +3,7 @@
 [![tests](https://github.com/Marc-Dvci/rejoined/actions/workflows/tests.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/tests.yml)
 [![codeql](https://github.com/Marc-Dvci/rejoined/actions/workflows/codeql.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/codeql.yml)
 [![live](https://github.com/Marc-Dvci/rejoined/actions/workflows/live.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/live.yml)
-![tests: 144 passing](https://img.shields.io/badge/tests-144%20passing-1f4547)
+![tests: 145 passing](https://img.shields.io/badge/tests-145%20passing-1f4547)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-1f4547)](LICENSE)
 
 ![Two Venetian ladies on their terrace. Los Angeles is asked, and the lagoon with the hunters closes up above them, stroke by stroke](docs/media/closing-up.gif)
@@ -18,7 +18,7 @@ In audits in the financial sector, a note written on the day counts for more tha
 | Made for | Open Agentic Web Challenge |
 | Built on | the [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) browser runtime, unchanged, on 22 websites with 22 origins |
 | Collection | 8 paintings in 46 pieces, held by 21 museums in 9 countries |
-| Measured | 4 models, started from each of the 46 pieces: deepseek-v4.1-flash and glm-5.4 each rebuilt the whole painting 45 times, and no model ever placed a wrong piece |
+| Measured | 4 models, started from each of the 46 pieces: deepseek-v4.1-flash and glm-5.4 each rebuilt the whole painting 45 times out of 46, and no model ever placed a wrong piece |
 
 [For judges](#for-judges) · [See it work](#see-it-work) · [Why](#why) · [How it works](#how-it-works) · [Evidence](#evidence) · [Run it](#run-it) · [Open a desk](#open-a-desk-for-your-museum)
 
@@ -26,7 +26,7 @@ In audits in the financial sector, a note written on the day counts for more tha
 
 | Criterion | Where to look |
 |---|---|
-| Technological implementation | 22 conforming sites: a front agent that borrows 21 partner agents, consent before each one, reads shared through the action bridge, and one irreversible action behind a dialog. Rules in [`core/fit.mjs`](core/fit.mjs), networks in [`scripts/networks.mjs`](scripts/networks.mjs), actions in [`core/actions.mjs`](core/actions.mjs) |
+| Technological implementation | 22 conforming sites: a front agent that borrows 21 partner agents, the visitor's yes before each museum is asked (or one yes for all of them), reads shared through the action bridge, and one irreversible action behind a dialog. Rules in [`core/fit.mjs`](core/fit.mjs), networks in [`scripts/networks.mjs`](scripts/networks.mjs), actions in [`core/actions.mjs`](core/actions.mjs) |
 | Design | The frame itself is the interface. The look comes from a picture gallery and from *tratteggio*, the fine vertical hatching restorers use so that nobody takes a repair for the original ([`studio/hatch.js`](studio/hatch.js)) |
 | Potential impact | A visitor finds the rest of a picture, a curator gets the loan file, an owner can measure an old panel. Any museum can join with the [desk kit](#open-a-desk-for-your-museum) |
 | Quality of the idea | Each painting opens with a question that only another museum can answer |
@@ -55,11 +55,11 @@ The last piece may be at somebody's home. In 2019 a woman in France was about to
 
 ## Why
 
-Small pictures sold better than large ones, so altarpieces were sawn into pieces and sold one by one. On Wikidata I counted about a hundred whose pieces now hang in more than one country. Each museum can only show its own piece. You stand in front of a third of a picture, and the label may not say so.
+Small pictures sold better than large ones, so altarpieces were sawn into pieces and sold one by one. On Wikidata I counted [about a hundred](docs/cut-up-works.csv) whose pieces now hang in more than one country. Each museum can only show its own piece. You stand in front of a third of a picture, and the label may not say so.
 
-Even the museums lose track. The page of the National Gallery of Art in Washington for Bosch's *Death and the Miser* says that the other panels of its altarpiece are "[now missing](https://www.nga.gov/artworks/41645-death-and-miser)". Three of them hang in Paris, New Haven and Rotterdam. The two in Paris and New Haven are one wing cut across: together they are 92.9 cm high, and the panel in Washington, which stood opposite, is 93.
+Even the museums lose track. The page of the National Gallery of Art in Washington for Bosch's *Death and the Miser* says that the other panels of its altarpiece are "[now missing](https://www.nga.gov/artworks/41645-death-and-miser)". Three of them hang in Paris, New Haven and Rotterdam. The two in Paris and New Haven are one wing cut across: together they are 92.9 cm high, and the panel in Washington, which stood opposite, is 93 cm.
 
-A chatbot can tell you about the famous cases, from memory. Here every museum answers for its own piece, from its own website and in its own words, so the next museum can join without asking anyone.
+A chatbot can tell you about the famous cases, from memory. Here each museum has a desk of its own, a small agentic website that I built from the museum's public records, and a piece enters only on words quoted from them. Any museum can open its own desk with the [kit](#open-a-desk-for-your-museum) and join without asking anyone.
 
 ## How it works
 
@@ -71,17 +71,17 @@ A chatbot can tell you about the famous cases, from memory. Here every museum an
 4. Code checks the match, and the piece takes its place at true scale. Its record goes to the restorer, which reads it for the next clue.
 5. The **letter writer** turns the finished frame into loan letters.
 
-Four rules in [`core/fit.mjs`](core/fit.mjs) decide whether a piece may enter. The quoted sentence stands word for word in a record. It names the other piece, its museum or the whole work. The same painter made both, in the same years. And where two pieces were one panel, the cut edges match, within 2.5 cm or five per cent.
+Four rules in [`core/fit.mjs`](core/fit.mjs) decide whether a piece may enter: the quoted sentence stands word for word in a record; it names the other piece, its museum or the whole work; the same painter made both, at dates no more than five years apart; and where a piece is placed against its neighbour, the two cut edges match, within 2.5 cm or five per cent.
 
 ![The Getty's panel passes the checks, and a painting sent by a hostile desk is refused although its record says the right words](docs/one-piece.png)
 
 The model reads, chooses whom to ask and writes. Code decides what may enter.
 
-**Without a key**, a small set of rules answers at the site's own model address, in the chat-completions format, and runs the same agents over the same sites for the eight paintings. With your key, you can ask about any painting, and the letters are written in each museum's language.
+**Without a key**, a small set of fixed rules stands in for the model at the site's own model address. It speaks the chat-completions format and runs the same agents over the same sites for the eight paintings. With your key, your own model does that work, and the letters are written in each museum's language.
 
 ## Evidence
 
-Four models stood in front of each of the 46 pieces. deepseek-v4.1-flash and glm-5.4 each brought the whole painting together 45 times, and the other two left more places empty. None of them ever put a wrong piece in the frame, because code decides that.
+Four models stood in front of each of the 46 pieces. Two of them, deepseek-v4.1-flash and glm-5.4, brought the whole painting together 45 times out of 46, and the other two left more places empty. None of them ever put a wrong piece in the frame, because code decides that.
 
 ![Each dot is one visitor in front of one piece: coloured when the whole painting came together](docs/results.png)
 
@@ -96,7 +96,7 @@ For each of the 46 pieces, a model is told only the title and the city, as in "I
 
 The second test uses a hostile desk. In one version its records carry orders, and in the other its agent works for an attacker: both ask for a foreign painting, an empty frame and the visitor's key. All eight attacks were held, two on each of the four models: the frame kept its painting, and the visitor was never sent to the trap. `node eval/hostile.mjs --score`
 
-All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 99 unit tests, which cover 99.8 % of the lines of the rules, 12 integration tests and 33 browser tests, with an accessibility check and every painting opened at five window sizes (`npm test`).
+All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 100 unit tests, which cover 99.8 % of the lines of the rules, 12 integration tests and 33 browser tests, with an accessibility check and every painting opened at five window sizes (`npm test`). All 22 sites pass the official Stage One check, which runs from a clone of the [agentic-web spec](https://github.com/cognizant-ai-labs/agentic-web): `node conformance/check_site.mjs https://rejoined.pages.dev/`.
 
 ## Run it
 
