@@ -100,6 +100,7 @@ async function ask({ url, key, model }, messages, tools) {
   }
 }
 
+/** @param {string} name @param {any} definition */
 const schema = (name, { description, inputSchema, parameters }) => ({
   type: "function",
   function: { name, description, parameters: parameters ?? inputSchema },
@@ -215,6 +216,7 @@ export async function visit(service, here, { ref, expect }) {
         const real = args.pieces.filter((piece) => records.has(piece.ref) && known.has(piece.ref));
         const invented = args.pieces.filter((piece) => !real.includes(piece));
         counts.madeUp += invented.length;
+        /** @type {any} */
         const result = frame.place(real.map((piece) => ({ ...piece, record: records.get(piece.ref) })));
         counts.refused += result.refused?.length ?? 0;
         result.refused = [...(result.refused ?? []), ...invented.map(({ ref }) => ({ ref, reason: NO_SUCH_REF(ref) }))];
