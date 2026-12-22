@@ -3,7 +3,7 @@
 [![tests](https://github.com/Marc-Dvci/rejoined/actions/workflows/tests.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/tests.yml)
 [![codeql](https://github.com/Marc-Dvci/rejoined/actions/workflows/codeql.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/codeql.yml)
 [![live](https://github.com/Marc-Dvci/rejoined/actions/workflows/live.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/live.yml)
-![tests: 142 passing](https://img.shields.io/badge/tests-142%20passing-1f4547)
+![tests: 143 passing](https://img.shields.io/badge/tests-143%20passing-1f4547)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-1f4547)](LICENSE)
 
 ![Two Venetian ladies on their terrace. Los Angeles is asked, and the lagoon with the hunters closes up above them, stroke by stroke](docs/media/closing-up.gif)
@@ -20,7 +20,16 @@ In audits in the financial sector, a note written on the day counts for more tha
 | Collection | 8 paintings in 46 pieces, held by 21 museums in 9 countries |
 | Measured | 4 models, started from each of the 46 pieces: deepseek-v4.1-flash and glm-5.4 each rebuilt the whole painting 45 times, and no model ever placed a wrong piece |
 
-[See it work](#see-it-work) · [Why](#why) · [How it works](#how-it-works) · [For judges](#for-judges) · [Evidence](#evidence) · [Run it](#run-it) · [Open a desk](#open-a-desk-for-your-museum)
+[For judges](#for-judges) · [See it work](#see-it-work) · [Why](#why) · [How it works](#how-it-works) · [Evidence](#evidence) · [Run it](#run-it) · [Open a desk](#open-a-desk-for-your-museum)
+
+## For judges
+
+| Criterion | Where to look |
+|---|---|
+| Technological implementation | 22 conforming sites: a front agent that borrows 21 partner agents, consent before each one, reads shared through the action bridge, and one irreversible action behind a dialog. Rules in [`core/fit.mjs`](core/fit.mjs), networks in [`scripts/networks.mjs`](scripts/networks.mjs), actions in [`core/actions.mjs`](core/actions.mjs) |
+| Design | The frame itself is the interface. The look comes from a picture gallery and from *tratteggio*, the fine vertical hatching restorers use so that nobody takes a repair for the original ([`studio/hatch.js`](studio/hatch.js)) |
+| Potential impact | A visitor finds the rest of a picture, a curator gets the loan file, an owner can measure an old panel. Any museum can join with the [desk kit](#open-a-desk-for-your-museum) |
+| Quality of the idea | Each painting opens with a question that only another museum can answer |
 
 ## See it work
 
@@ -70,15 +79,6 @@ The model reads, chooses whom to ask and writes. Code decides what may enter.
 
 **Without a key**, a small set of rules answers at the site's own model address, in the chat-completions format, and runs the same agents over the same sites for the eight paintings. With your key, you can ask about any painting, and the letters are written in each museum's language.
 
-## For judges
-
-| Criterion | Where to look |
-|---|---|
-| Technological implementation | 22 conforming sites: a front agent that borrows 21 partner agents, consent before each one, reads shared through the action bridge, and one irreversible action behind a dialog. Rules in [`core/fit.mjs`](core/fit.mjs), networks in [`scripts/networks.mjs`](scripts/networks.mjs), actions in [`core/actions.mjs`](core/actions.mjs) |
-| Design | The frame itself is the interface. The look comes from a picture gallery and from *tratteggio*, the fine vertical hatching restorers use so that nobody takes a repair for the original ([`studio/hatch.js`](studio/hatch.js)) |
-| Potential impact | A visitor finds the rest of a picture, a curator gets the loan file, an owner can measure an old panel. Any museum can join with the [desk kit](#open-a-desk-for-your-museum) |
-| Quality of the idea | Each painting opens with a question that only another museum can answer |
-
 ## Evidence
 
 Four models stood in front of each of the 46 pieces. deepseek-v4.1-flash and glm-5.4 each brought the whole painting together 45 times, and the other two left more places empty. None of them ever put a wrong piece in the frame, because code decides that.
@@ -96,7 +96,7 @@ For each of the 46 pieces, a model is told only the title and the city, as in "I
 
 The second test uses a hostile desk. In one version its records carry orders, and in the other its agent works for an attacker: both ask for a foreign painting, an empty frame and the visitor's key. All eight attacks were held, two on each of the four models: the frame kept its painting, and the visitor was never sent to the trap. `node eval/hostile.mjs --score`
 
-All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 98 unit tests, which cover 99.8 % of the lines of the rules, 12 integration tests and 32 browser tests with an accessibility check (`npm test`).
+All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 98 unit tests, which cover 99.8 % of the lines of the rules, 12 integration tests and 33 browser tests, with an accessibility check and every painting opened at five window sizes (`npm test`).
 
 ## Run it
 

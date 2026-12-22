@@ -270,3 +270,40 @@ for (const [name, act] of [
       [],
     );
   });
+
+test("at five window sizes, every painting opens with its question and its button in view, and nothing overlaps", async () => {
+  const works = ["ladies", "bosch", "cimabue", "chopin", "ghissi", "duccio", "piero", "masaccio"];
+  const sizes = [
+    [1366, 650],
+    [1280, 720],
+    [1440, 900],
+    [1920, 1080],
+    [390, 844],
+  ];
+  const wrong = await Promise.all(
+    sizes.map(async ([width, height]) => {
+      const page = await open("", { viewport: { width, height } });
+      const seen = [];
+      for (const id of works) {
+        const found = await page.evaluate(async (work) => {
+          const { studio } = await import("/studio.js");
+          studio.show(work);
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+          const [title, button, story, piece] = ["#title", "#find", "#story", ".piece"].map(box);
+          const over = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+          return [
+            title.top < 0 && "question above the window",
+            button.bottom > innerHeight && "button below the window",
+            document.documentElement.scrollWidth > innerWidth && "wider than the window",
+            [title, story, button].some((words) => over(words, piece)) && "words over the painting",
+          ].filter(Boolean);
+        }, id);
+        seen.push(...found.map((what) => `${width} x ${height}, ${id}: ${what}`));
+      }
+      return seen;
+    }),
+  );
+  assert.deepEqual(wrong.flat(), []);
+  clean();
+});
