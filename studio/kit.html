@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a desk for your museum | Rejoined</title>
+<meta name="description" content="Turn a file of records into a small agentic website that other sites can ask for the pieces your museum holds.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body class="wall">
+<header><p><a href="./">Rejoined</a></p><h1>Open a desk for your museum</h1>
+<p>Your storeroom may hold the answer to a question that hangs in another country. A desk is a small website that answers for your pieces, in your words, whenever an agent asks. There is no central list to join, and what you publish stays yours to change.</p></header>
+<main>
+<section><h2>Write down what you hold</h2>
+<p>One file lists your pieces. For each one, give the painter, the years, the size in centimetres, and the sentences of your catalogue that speak of the other pieces. Those sentences matter most: they are the clue that sends an agent to the next museum, and the proof that lets a piece into the frame.</p>
+<pre tabindex="0">{
+  "id": "ghent",
+  "museum": "Museum of Your City",
+  "city": "Ghent", "country": "Belgium", "at": [51.0379, 3.7238],
+  "records": [{
+    "ref": "ghent:left-wing",
+    "title": "The Left Wing",
+    "maker": "Name of the Painter", "year": "about 1480", "from": 1475, "to": 1485,
+    "medium": "oil on panel", "height": 82.5, "width": 27,
+    "texts": [{
+      "words": "This panel was the left wing of a triptych. The central panel is in …",
+      "publisher": "Museum of Your City", "url": "https://…"
+    }]
+  }]
+}</pre></section>
+<section><h2>Build the site</h2>
+<p>One command writes a complete website: a page with your pieces, a registrar agent, and one search that other sites may call. It tells you in plain words when something is missing.</p>
+<pre tabindex="0">git clone https://github.com/Marc-Dvci/rejoined &amp;&amp; cd rejoined
+node kit/make-desk.mjs my-museum.json --images pictures --url https://desk.my-museum.org</pre>
+<p>The folder is static, so any web host will do. The page needs no key of yours: a visitor’s agent brings its own.</p></section>
+<section><h2>Let other sites ask</h2>
+<p>An agentic website lists your network among its agent’s tools, and the visitor agrees before the first question.</p>
+<pre tabindex="0">"tools": ["https://desk.my-museum.org/ghent_desk"]</pre>
+<p>The full example is in <a href="https://github.com/Marc-Dvci/rejoined/blob/main/kit/example.json">kit/example.json</a>.</p></section>
+</main>
+</body>
+</html>
