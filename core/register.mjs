@@ -2,7 +2,7 @@
 // register of works whose pieces hang in several countries and have no desk here yet. Anything else
 // is a painting it does not know, and it says so. Pure rules, no page and no network.
 
-import { Frame } from "./frame.mjs";
+import { Frame, named } from "./frame.mjs";
 import { fold, words } from "./text.mjs";
 
 /**
@@ -95,7 +95,7 @@ export function opening(name, works, register = []) {
     also: null,
     reason: entry
       ? `${elsewhere(entry)} That is the whole answer, and no desk can add to it.`
-      : "This page does not know a cut-up painting by that name. If the visitor named a museum that has a desk, ask that desk once. Otherwise tell the visitor that no desk here knows it, and ask none.",
+      : "This page does not know a cut-up painting by that name. If the visitor gave its title in another language, call this once more with the English title. If the visitor named a museum that has a desk, ask that desk once. Otherwise tell the visitor that no desk here knows it, and ask none.",
   };
 }
 
@@ -128,4 +128,21 @@ export function namesAnother(asked, work) {
       : [],
   );
   return words(asked).some((word) => word.length > 1 && !PLAIN.has(word) && !own.has(word));
+}
+
+/**
+ * Whether an agent may put this work in the frame. The visitor's own message has to name it. A title in
+ * another language counts too, as long as no other website has been heard since the visitor spoke.
+ *
+ * @param {{asked: string, work: import("./frame.mjs").Work, current: import("./frame.mjs").Work | null, heard: boolean}} turn
+ * @param {import("./frame.mjs").Work[]} works
+ * @param {Entry[]} [register]
+ */
+export function mayOpen({ asked, work, current, heard }, works, register = []) {
+  if (work === current) return true;
+  const meant = recognise(asked, works, register);
+  if (meant.work) return meant.work.id === work.id || meant.also?.id === work.id;
+  if (meant.entry) return false;
+  if ([work, ...work.slots].some(({ title }) => named(asked, { title, maker: work.maker }))) return true;
+  return !heard && namesAnother(asked, current);
 }

@@ -6,7 +6,7 @@ import { compareWithGaps } from "./core/gaps.mjs";
 import { checkLetter, dateIn, objectText, plainLetter, requests } from "./core/loan.mjs";
 import { checkQuote } from "./core/quote.mjs";
 import { sentences } from "./core/proof.mjs";
-import { byline, opening, whereabouts } from "./core/register.mjs";
+import { byline, mayOpen, opening, whereabouts } from "./core/register.mjs";
 import { fullSentences, plain } from "./core/text.mjs";
 import { $, el, size } from "./dom.js";
 import { Wall } from "./wall.js";
@@ -24,6 +24,8 @@ class Studio {
     this.busy = false;
     /** What the visitor said last, in their own words. */
     this.asked = "";
+    /** Whether another website has answered since the visitor spoke. */
+    this.heard = false;
     this.letters = new Map();
     this.settingsWanted = false;
   }
@@ -115,6 +117,8 @@ class Studio {
   openWork({ name }) {
     const { work, also, reason } = opening(name, this.works, this.register);
     if (!work) return refuse(reason);
+    const turn = { asked: this.asked, work, current: this.frame.work, heard: this.heard };
+    if (!mayOpen(turn, this.works, this.register)) return refuse(NOT_NAMED);
     return { ...this.show(work.id, false), ...(also ? { also_possible: also.title } : {}) };
   }
 
@@ -282,6 +286,7 @@ class Studio {
 
   /** @param {string} desk @param {string} state */
   markDesk(desk, state) {
+    if (state === "asking" || state === "answered") this.heard = true;
     this.wall.mark(desk, state);
     const cities = (wanted) => list([...this.wall.states].filter(([, value]) => value === wanted).map(([id]) => this.desks.get(id).city));
     const [asking, silent, declined] = ["asking", "silent", "declined"].map(cities);
@@ -298,6 +303,7 @@ class Studio {
   turn(running, asked, answer) {
     this.busy = running;
     this.asked = asked;
+    if (running) this.heard = false;
     document.body.classList.toggle("busy", running);
     $("#find").disabled = running;
     $("#next").hidden = running;

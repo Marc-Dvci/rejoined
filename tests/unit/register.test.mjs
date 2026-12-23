@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { byline, elsewhere, findEntry, namesAnother, opening, recognise, whereabouts } from "../../core/register.mjs";
+import { byline, elsewhere, findEntry, mayOpen, namesAnother, opening, recognise, whereabouts } from "../../core/register.mjs";
 import { loadCollection, readJson } from "../../scripts/collection.mjs";
 import { publishWork } from "../../scripts/build.mjs";
 
@@ -14,12 +14,11 @@ const known = (asked) => {
 
 test("every piece of the collection, asked for as a visitor would, is recognised as its own work", () => {
   for (const work of works)
-    for (const { title, city } of work.slots)
-      assert.equal(
-        known(`I am standing in front of "${title}" in ${city}. Where is the rest of it?`),
-        `page: ${work.id}`,
-        `${title}, ${city}`,
-      );
+    for (const { title, city } of work.slots) {
+      const asked = `I am standing in front of "${title}" in ${city}. Where is the rest of it?`;
+      assert.equal(known(asked), `page: ${work.id}`, `${title}, ${city}`);
+      assert.equal(mayOpen({ asked, work, current: works[0], heard: true }, works, register), true, `${title}, ${city}`);
+    }
 });
 
 test("the three paintings that were never cut are not taken for a cut one", async () => {
@@ -80,4 +79,19 @@ test("opening a painting by name gives the work, or the reason why no desk is as
   assert.equal(listed.work, null);
   assert.match(listed.reason, /by Gentile da Fabriano is scattered too.*no desk can add to it/);
   assert.match(opening("The Night Watch, Amsterdam", works, register).reason, /does not know a cut-up painting by that name/);
+});
+
+test("only the visitor's own message can bring another painting into the frame", () => {
+  const work = (id) => works.find((entry) => entry.id === id);
+  const may = (asked, id, heard = true, from = "ladies") => mayOpen({ asked, work: work(id), current: work(from), heard }, works, register);
+  assert.equal(may("Find the rest of the painting in the frame.", "masaccio"), false);
+  assert.equal(may("Find the rest of the painting in the frame.", "masaccio", false), false);
+  assert.equal(may("Death and the Miser, Washington", "masaccio", false), false);
+  assert.equal(may("Santa Croce Altarpiece, London", "masaccio", false), false);
+  assert.equal(may("Death and the Miser, Washington", "bosch"), true);
+  assert.equal(may("Show me the Masaccio", "masaccio"), true);
+  assert.equal(may("Find the rest", "ladies"), true);
+  // A title in another language opens its work, unless another website has spoken in between.
+  assert.equal(may("La nef des fous, au Louvre", "bosch", false), true);
+  assert.equal(may("La nef des fous, au Louvre", "bosch", true), false);
 });

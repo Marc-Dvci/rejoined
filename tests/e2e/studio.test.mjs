@@ -276,6 +276,18 @@ test("no website can swap the painting in the frame: only the visitor's own word
     }, asked);
   assert.match((await swap("Find the rest of the painting in the frame.")).reason, /did not name this painting/);
   assert.deepEqual(await refs(page), ["venice:ladies"]);
+  const opened = (asked, heard) =>
+    page.evaluate(
+      async ([said, listened]) => {
+        const { studio } = await import("./studio.js");
+        Object.assign(studio, { asked: said, heard: listened });
+        return studio.openWork({ name: "Pisa Altarpiece" });
+      },
+      [asked, heard],
+    );
+  assert.match((await opened("Find the rest of the painting in the frame.", true)).reason, /did not name this painting/);
+  assert.match((await opened("Death and the Miser, Washington", false)).reason, /did not name this painting/);
+  assert.deepEqual(await refs(page), ["venice:ladies"]);
   assert.equal((await swap("Show me the Bosch in Washington.")).ok, true);
   assert.deepEqual(await refs(page), ["washington:miser"]);
 });
