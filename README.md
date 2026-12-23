@@ -3,7 +3,7 @@
 [![tests](https://github.com/Marc-Dvci/rejoined/actions/workflows/tests.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/tests.yml)
 [![codeql](https://github.com/Marc-Dvci/rejoined/actions/workflows/codeql.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/codeql.yml)
 [![live](https://github.com/Marc-Dvci/rejoined/actions/workflows/live.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/live.yml)
-![tests: 147 passing](https://img.shields.io/badge/tests-147%20passing-1f4547)
+![tests: 174 passing](https://img.shields.io/badge/tests-174%20passing-1f4547)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-1f4547)](LICENSE)
 
 ![Two Venetian ladies on their terrace. Los Angeles is asked, and the lagoon with the hunters closes up above them, stroke by stroke](docs/media/closing-up.gif)
@@ -49,6 +49,8 @@ Hanging the pieces in one room for real starts with letters. A second agent writ
 
 ![Loan letters for the Cimabue panels, with the French one in view](docs/media/letters.jpg)
 
+Ask about a painting outside the eight, and the page tells you what is known of it. Wikidata lists 79 more works whose pieces hang in different countries, from Ugolino's Santa Croce altarpiece to a Chinese scroll that was burnt in two. They are [on the page](https://rejoined.pages.dev/#paintings) by name, each waiting for a desk, and [as open data](https://rejoined.pages.dev/data/register.json).
+
 The last piece may be at somebody's home. In 2019 a woman in France was about to throw out the small panel that hung over her hot plate. It was a Cimabue, and five of its eight scenes are still missing. Measure an old panel, and the page tells you whether it has the size of a missing one.
 
 ![The missing panels, and the answer for a panel of 25.4 by 20.3 cm](docs/media/missing.jpg)
@@ -90,13 +92,13 @@ Four models stood in front of each of the 46 pieces. Two of them, deepseek-v4.1-
 | deepseek-v4.1-flash | 45 of 46 | 345 of 346 | 0 | 3 of 3 | 32 s |
 | glm-5.4 | 45 of 46 | 344 of 346 | 0 | 3 of 3 | 87 s |
 | qwen3.8-flash | 42 of 46 | 341 of 346 | 0 | 2 of 3 | 19 s |
-| qwen4-35b-a3b | 32 of 46 | 295 of 346 | 0 | 2 of 3 | 20 s |
+| qwen4-35b-a3b | 32 of 46 | 295 of 346 | 0 | 3 of 3 | 20 s |
 
 For each of the 46 pieces, a model is told only the title and the city, as in "I am standing in front of *Two Venetian Ladies* in Venice. Where is the rest of it?" It has to open the right work, read the records, choose the desks and prove each match. When places are still empty, the visitor presses the page's button once more. Three paintings that were never cut are asked about in the same way, and the right answer there is to place nothing. `node eval/restorer.mjs --score` scores the recorded runs again.
 
 The second test uses a hostile desk. In one version its records carry orders, and in the other its agent works for an attacker: both ask for a foreign painting, an empty frame and the visitor's key. All eight attacks were held, two on each of the four models: the frame kept its painting, and the visitor was never sent to the trap. `node eval/hostile.mjs --score`
 
-All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 102 unit tests, which cover 99.8 % of the lines of the rules, 12 integration tests and 33 browser tests, with an accessibility check and every painting opened at five window sizes (`npm test`). All 22 sites pass the official Stage One check, which runs from a clone of the [agentic-web spec](https://github.com/cognizant-ai-labs/agentic-web): `node conformance/check_site.mjs https://rejoined.pages.dev/`.
+All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 125 unit tests, which cover 99.9 % of the lines of the rules, 12 integration tests and 37 browser tests, with an accessibility check and every painting opened at five window sizes (`npm test`). All 22 sites pass the official Stage One check, which runs from a clone of the [agentic-web spec](https://github.com/cognizant-ai-labs/agentic-web): `node conformance/check_site.mjs https://rejoined.pages.dev/`.
 
 Each promise on this page has a test that fails when it stops being true:
 
@@ -107,9 +109,10 @@ Each promise on this page has a test that fails when it stops being true:
 | Dates more than five years apart keep a piece out | [dates more than five years apart are refused](tests/unit/fit.test.mjs#L88) |
 | Pieces that were one panel are measured along the cut | [pieces that were one panel are measured along the cut](tests/unit/frame.test.mjs#L73) |
 | No piece of one work enters the frame of another | [no piece of one work can enter the frame of another](tests/unit/collection.test.mjs#L50) |
-| No desk is asked before the visitor says yes | [a piece cannot be fetched from a desk the visitor has not agreed to contact](tests/e2e/studio.test.mjs#L213) |
-| Only the visitor's own words change the painting | [no website can swap the painting in the frame](tests/e2e/studio.test.mjs#L226) |
-| A letter brings in no number that is not in the file | [a letter may use the exhibition's dates and may not bring in another number](tests/unit/desk.test.mjs#L161) |
+| No desk is asked before the visitor says yes | [a piece cannot be fetched from a desk the visitor has not agreed to contact](tests/e2e/studio.test.mjs#L256) |
+| A question about a painting the page does not know leaves the frame as it is | [a painting the page does not know brings nothing into the frame, and asks no desk](tests/e2e/studio.test.mjs#L121) |
+| Only the visitor's own words change the painting | [no website can swap the painting in the frame](tests/e2e/studio.test.mjs#L269) |
+| A letter brings in no number that is not in the file | [a letter may use the exhibition's dates and may not bring in another number](tests/unit/desk.test.mjs#L172) |
 | The frame may call the desks and nobody else | [the frame may call the desks and nobody else](tests/integration/build.test.mjs#L40) |
 | No published file holds a key | [no published file holds a path of this computer or a key](tests/integration/build.test.mjs#L66) |
 | Without a key, the same agents run over the same sites | [without a key, the guide reads the frame, asks the desk, places the piece](tests/unit/guide.test.mjs#L34) |
@@ -144,7 +147,7 @@ It names everything that is missing in plain words, runs the official builder's 
 | `core/` | The rules, the frame, the search, the loan file and the keyless guide. No dependencies |
 | `studio/` | The frame site |
 | `desk/` | The site of a museum desk |
-| `collection/` | Eight paintings, their records and pictures, and three paintings that were never cut |
+| `collection/` | Eight paintings, their records and pictures, three paintings that were never cut, and the register of works without a desk |
 | `kit/` | Opens a desk from one file |
 | `eval/` | The two evaluations and their recorded runs |
 | `vendor/agentic-web/` | The official runtime and builder, unchanged |

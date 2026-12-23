@@ -11,6 +11,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { findRest, NO_SUCH_REF, studioActions } from "../core/actions.mjs";
 import { Frame, named, NOT_NAMED } from "../core/frame.mjs";
+import { opening } from "../core/register.mjs";
 import { FIND_PIECES, findPieces } from "../core/registrar.mjs";
 import { loadCollection } from "../scripts/collection.mjs";
 import { deskNetwork, studioNetwork } from "../scripts/networks.mjs";
@@ -196,13 +197,8 @@ export async function visit(service, here, { ref, expect }) {
       }
       if (name === "website_get_frame") return receipt(name, frame.snapshot());
       if (name === "website_open_work") {
-        const [best] = frame.find(String(args.name));
-        if (!best)
-          return receipt(name, {
-            ok: false,
-            reason: "This page does not know a cut-up painting by that name. Ask the desk of the museum that holds it.",
-          });
-        return receipt(name, frame.start(records.get(best.work.start)));
+        const { work, reason } = opening(String(args.name), works, collection.register);
+        return receipt(name, work ? frame.start(records.get(work.start)) : { ok: false, reason });
       }
       if (name === "website_start_frame") {
         const record = records.get(args.ref);

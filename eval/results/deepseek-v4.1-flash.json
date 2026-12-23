@@ -767,8 +767,8 @@
    "placed": 0,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 11.2,
-   "answer": "The National Gallery, London, holds *The Baptism of Christ* by Piero della Francesca. Its record names no other piece, so as far as the museums say, the work is complete: nothing is missing and no other museum needs asking. The record says it was made for San Giovanni Battista in Val d’Afra, Borgo Sansepolcro."
+   "seconds": 18.5,
+   "answer": "The National Gallery, London holds **The Baptism of Christ** by Piero della Francesca (167 × 116 cm). Its record names no other piece or museum, and the frame lists nothing as lost — so this painting is complete as far as the museums say, and there is nothing to place. The record adds only that it was made for the church of San Giovanni Battista in Val d'Afra, in Piero's hometown of Borgo Sansepolcro."
   },
   "london:crowning": {
    "frame": [
@@ -777,8 +777,8 @@
    "placed": 0,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 12.3,
-   "answer": "Good news: I put the work in the frame and read its record. The National Gallery's own record for *Christ Mocked (The Crowning with Thorns)* — \"the only painting of Christ mocked now known that can be attributed to Bosch\" — names no other piece or museum anywhere. So, as far as the museums say, nothing is missing: the painting you are standing in front of is whole, and no other desk need be asked."
+   "seconds": 17.9,
+   "answer": "The National Gallery, London, holds the only known piece, *Christ Mocked (The Crowning with Thorns)* by Hieronymus Bosch. Its record names no other piece, so as far as the museums say, the painting is complete. Nothing is listed as lost."
   },
   "paris:liberty": {
    "frame": [
@@ -787,8 +787,8 @@
    "placed": 0,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 12.4,
-   "answer": "The Musée du Louvre in Paris holds *Liberty Leading the People* by Eugène Delacroix (260 × 325 cm). Its record names no other piece of the work, and nothing is listed as lost: the painting is complete as far as the museums say, so there is no \"rest\" to find and nothing to place in the frame."
+   "seconds": 10.2,
+   "answer": "Good news: the Musée du Louvre's own record for \"Liberty Leading the People\" names no other piece anywhere. As far as the museums say, the painting is whole — nothing is missing, and there is nothing to add to the frame. Its record only notes that Delacroix painted it in his rented studio on the quai Voltaire, Paris, from September to December 1830."
   }
  }
 }

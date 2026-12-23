@@ -42,6 +42,7 @@ export async function build({ mode = "local", out = "dist" } = {}) {
       start,
       after,
     })),
+    register: collection.register,
     proofs: Object.fromEntries(
       collection.works.flatMap((work) =>
         work.slots.flatMap(({ ref: piece }) =>
@@ -111,6 +112,7 @@ async function buildStudio({ works, desks, collection, index, sites, dist, mode 
   await Promise.all([
     ...own.map((file) => cp(new URL(`studio/${file}`, ROOT), new URL(file, publicDir), { recursive: true })),
     ...works.map(({ start }) => cp(imageOf(start), new URL(first(start), publicDir))),
+    json(new URL("data/register.json", publicDir), collection.register),
     json(new URL("data/studio.json", publicDir), {
       desks: desks.map(({ id, network: name, museum, city, country, language, at, url }) => ({
         id,

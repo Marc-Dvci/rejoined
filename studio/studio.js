@@ -6,11 +6,14 @@ import { compareWithGaps } from "./core/gaps.mjs";
 import { checkLetter, dateIn, objectText, plainLetter, requests } from "./core/loan.mjs";
 import { checkQuote } from "./core/quote.mjs";
 import { sentences } from "./core/proof.mjs";
+import { byline, opening, whereabouts } from "./core/register.mjs";
 import { fullSentences, plain } from "./core/text.mjs";
 import { $, el, size } from "./dom.js";
 import { Wall } from "./wall.js";
 
 const refuse = (reason) => ({ ok: false, reason });
+/** How many works of the register the page shows before the visitor asks for all of them. */
+const REGISTER_FIRST = 9;
 const thousands = (number) => number.toLocaleString("en");
 const list = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? ""));
 
@@ -26,7 +29,8 @@ class Studio {
   }
 
   async #load() {
-    const data = await (await fetch("data/studio.json")).json();
+    const [data, register] = await Promise.all(["studio", "register"].map(async (name) => (await fetch(`data/${name}.json`)).json()));
+    this.register = register;
     this.desks = new Map(data.desks.map((desk) => [desk.id, desk]));
     this.works = data.works;
     this.starts = new Map(data.starts.map((record) => [record.ref, record]));
@@ -34,6 +38,7 @@ class Studio {
     this.wall = new Wall({ onPiece: (ref) => this.openRecord(ref), source: (record) => record.image.src });
     this.#wire();
     this.#listWorks();
+    this.#listRegister();
     this.#posters();
     this.#credits();
     const wanted = this.works.find((work) => work.id === location.hash.slice(1)) ?? this.works[0];
@@ -108,10 +113,9 @@ class Studio {
    * @param {{name: string}} args
    */
   openWork({ name }) {
-    const [best, second] = this.frame.find(name);
-    if (!best) return refuse("This page does not know a cut-up painting by that name. Ask the desk of the museum that holds it.");
-    const result = this.show(best.work.id, false);
-    return { ...result, ...(second && second.score > best.score * 0.8 ? { also_possible: second.work.title } : {}) };
+    const { work, also, reason } = opening(name, this.works, this.register);
+    if (!work) return refuse(reason);
+    return { ...this.show(work.id, false), ...(also ? { also_possible: also.title } : {}) };
   }
 
   /**
@@ -416,6 +420,30 @@ class Studio {
     );
   }
 
+  /** The works that no desk answers for yet, the most scattered first. */
+  #listRegister() {
+    const open = this.register.filter((entry) => !entry.work);
+    const more = $("#register-more");
+    $("#register-count").textContent = String(open.length);
+    more.textContent = `Show all ${open.length}`;
+    $("#register").replaceChildren(
+      ...open.map((entry, i) =>
+        el(
+          "li",
+          { hidden: i >= REGISTER_FIRST },
+          el("a", { href: `https://www.wikidata.org/wiki/${entry.id}`, target: "_blank", rel: "noopener" }, byline(entry)),
+          el("small", {}, whereabouts(entry)),
+        ),
+      ),
+    );
+    more.addEventListener("click", () => {
+      const rows = [...$("#register").children];
+      for (const row of rows) row.hidden = false;
+      more.hidden = true;
+      rows[REGISTER_FIRST]?.querySelector("a").focus({ preventScroll: true });
+    });
+  }
+
   #loanFile() {
     const { pieces, work } = this.frame;
     const show = this.exhibition();
@@ -424,6 +452,7 @@ class Studio {
       work: work?.title ?? pieces[0]?.record.title ?? "",
       maker: pieces[0]?.record.maker ?? "",
       others: groups.filter((other) => other !== group).map(({ museum, city }) => `${museum}, ${city}`),
+      waiting: this.frame.waiting().length,
       show,
     });
     if (!pieces.length) {

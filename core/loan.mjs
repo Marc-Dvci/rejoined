@@ -47,9 +47,9 @@ export function requests(pieces) {
  * The letter code can write alone.
  *
  * @param {{museum: string, records: any[]}} request
- * @param {{work: string, maker: string, others: string[], show: {host: string, from: string, to: string}}} context
+ * @param {{work: string, maker: string, others: string[], waiting?: number, show: {host: string, from: string, to: string}}} context
  */
-export function plainLetter({ museum, records }, { work, maker, others, show }) {
+export function plainLetter({ museum, records }, { work, maker, others, waiting = 0, show }) {
   const what = records.length === 1 ? `\u201c${records[0].title}\u201d` : `the ${records.length} pieces listed below`;
   const host = show.host || "our museum";
   const when = show.from && show.to ? ` from ${show.from} to ${show.to}` : "";
@@ -60,7 +60,9 @@ export function plainLetter({ museum, records }, { work, maker, others, show }) 
       `We are preparing an exhibition at ${host}${when} that brings together the surviving pieces of \u201c${work}\u201d by ${maker}. We would be grateful to borrow ${what}.`,
       others.length
         ? `We are writing to the other museums that hold a piece of the same work: ${others.join("; ")}.`
-        : "Every surviving piece of this work is in your collection.",
+        : waiting
+          ? "More pieces of the same work survive, and we are writing to every museum that holds one."
+          : "Every surviving piece of this work is in your collection.",
       "We would be glad to send our facility report and to discuss dates, transport and insurance.",
     ].join("\n\n"),
   };

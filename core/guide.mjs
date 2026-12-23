@@ -3,7 +3,7 @@
 // reads the agents' tools, calls them, and answers from what they return.
 
 import { tidy, words } from "./text.mjs";
-import { Frame } from "./frame.mjs";
+import { elsewhere, namesAnother, recognise } from "./register.mjs";
 import { terms } from "./registrar.mjs";
 
 export const GUIDE_MODEL = "rejoined-guide";
@@ -101,18 +101,18 @@ function restorer({ asked, results, called, names, index }) {
     return say(
       "Hello. Ask me to find the rest of the painting in the frame, or name a painting that was cut up, such as Bosch's Ship of Fools.",
     );
-  const finder = new Frame(index.works);
-  const hit = finder.find(asked)[0];
+  const { work: hit, entry } = recognise(asked, index.works, index.register);
+  if (entry) return say(`${elsewhere(entry)} A museum that holds one can open a desk with the kit.`);
   if (!called.length) return call("website_get_frame");
   const states = results.filter((result) => ["website_get_frame", "website_open_work"].includes(result.name)).map(readResult);
   let frame = states.findLast((state) => state?.pieces?.length || state?.frame?.pieces?.length);
   frame = frame?.frame ?? frame;
-  if (hit && frame?.work !== hit.work.title && !called.includes("website_open_work"))
+  if (hit && frame?.work !== hit.title && !called.includes("website_open_work"))
     return call("website_open_work", { name: asked.slice(0, 200) });
   const work = index.works.find((entry) => entry.title === frame?.work);
-  if (!work) {
+  if (!work || (!hit && namesAnother(asked, work))) {
     return say(
-      "I do not know this painting as one that was cut up. Without an AI key I only know the works listed on this page. With your key I can ask any desk about any painting.",
+      "I do not know this painting as one that was cut up, so the frame stays as it is. Without an AI key I know the works listed on this page, by title or by painter.",
     );
   }
   const inFrame = new Set(frame.pieces.map((piece) => piece.ref));

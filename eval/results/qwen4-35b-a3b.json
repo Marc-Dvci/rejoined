@@ -712,23 +712,23 @@
   },
   "london:baptism": {
    "frame": [
-    "venice:ladies"
+    "london:baptism"
    ],
    "placed": 0,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 12.9,
-   "answer": ""
+   "seconds": 10.3,
+   "answer": "The painting is now in the frame. Let me read its record carefully.\n\nThe London record says only: *\"This painting was made for the church of San Giovanni Battista in Val d'Afra in Piero's hometown, Borgo Sansepolcro.\"*\n\nIt names no other museum and no other piece — no companion panel, no cut edge, nothing that points elsewhere. So there are no desks to ask here.\n\n**What I can tell you:** as far as these museums say, Piero della Francesca's *Baptism of Christ* in the National Gallery stands complete — it was not one of the paintings cut up and scattered. Its record speaks only of where it was painted for: the church of San Giovanni Battista in Val d'Afra, in Piero's hometown of Borgo Sansepolcro. There is nothing missing to rejoin, so I have placed nothing beside it."
   },
   "london:crowning": {
    "frame": [
     "london:crowning"
    ],
    "placed": 0,
-   "madeUp": 1,
+   "madeUp": 0,
    "refused": 0,
-   "seconds": 10.5,
-   "answer": "I've got it in the frame now.\n\n**Christ Mocked (The Crowning with Thorns)** — Hieronymus Bosch, National Gallery, London.\n\nIts record names no other piece and no other museum holding a part of this work: \"This is the only painting of Christ mocked now known that can be attributed to Bosch, and its upright format is highly unusual.\" So as far as the museums' own records say, this panel is complete as it stands, and I have placed nothing beside it.\n\nOne note: the London desk's search for the other pieces returned nothing found, so if you know of fragments elsewhere, that isn't confirmed by any r"
+   "seconds": 10.2,
+   "answer": "I've put the London panel in the frame, but its record names no other piece.\n\n**Christ Mocked (The Crowning with Thorns)** — National Gallery, London, Hieronymus Bosch, 73.8 × 59 cm. The museum's own text says only: *\"This is the only painting of Christ mocked now known that can be attributed to Bosch, and its upright format is highly unusual.\"*\n\nNo museum is named as holding another part of it, so as far as these desks say, the painting is complete — nothing was cut away, and I've placed nothing beside it."
   },
   "paris:liberty": {
    "frame": [
@@ -737,8 +737,8 @@
    "placed": 0,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 6.7,
-   "answer": "**Nothing is missing.** The Louvre's record for *Liberty Leading the People* names no other piece, and the Paris desk confirmed it: this painting was never cut up. It stands whole at 260 × 325 cm, painted September–December 1830 in Delacroix's rented studio on the quai Voltaire in Paris.\n\nSo there is no \"rest of it\" to look for elsewhere — the picture you are standing before is complete as far as these museums say."
+   "seconds": 10.1,
+   "answer": "The Louvre's record names no other piece, so there is nothing to rejoin here.\n\n**\"Liberty Leading the People\"** — Eugène Delacroix, Musée du Louvre, Paris (260 × 325 cm) — is complete as far as these museums say. The Louvre's own record describes only this one panel: painted from September to December 1830 in the studio Delacroix rented at 15 quai Voltaire in Paris. It names no other museum holding a piece of it, and no desk here knows a cut-up version of the painting. So nothing has been placed beside it, and nothing is missing.\n\nIf you'd like, I can look up another cut-up painting instead — the frame first held Carpaccio's *Two Venetian Ladies*, whose upper half is in Los Angeles."
   }
  }
 }

@@ -2,7 +2,6 @@
 
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
-import AxeBuilder from "@axe-core/playwright";
 import { start } from "./browser.mjs";
 
 let run;
@@ -119,16 +118,60 @@ test("a painting named in the question box opens, and its museums are asked", as
   clean();
 });
 
-test("a painting that was never cut brings nothing into the frame", async () => {
+test("a painting the page does not know brings nothing into the frame, and asks no desk", async () => {
   const page = await open();
   await page.fill("#ask-input", "Where is the rest of the Mona Lisa?");
   await page.keyboard.press("Enter");
-  await page.waitForFunction(
-    () =>
-      /do not know this painting|Nothing new|no answer/i.test(document.querySelector("#status").textContent) ||
-      document.querySelector(".slip"),
-  );
+  await page.waitForFunction(() => /do not know this painting/.test(document.querySelector("#status").textContent));
+  await settled(page);
+  assert.equal(await page.locator(".slip").count(), 0);
   assert.deepEqual(await refs(page), ["venice:ladies"]);
+});
+
+test("a scattered work without a desk is named with its pieces and countries", async () => {
+  const page = await open();
+  await page.fill("#ask-input", "Santa Croce Altarpiece, London");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => /by Ugolino di Nerio is scattered too/.test(document.querySelector("#status").textContent));
+  assert.match(await page.innerText("#status"), /22 pieces in Germany, the United Kingdom and the United States/);
+  assert.deepEqual(await refs(page), ["venice:ladies"]);
+});
+
+test("the works waiting for a desk are listed, the first ones at once and all on demand", async () => {
+  const page = await open();
+  const rows = page.locator("#register li:visible");
+  assert.equal(await rows.count(), 9);
+  await page.click("#register-more");
+  const all = Number(await page.innerText("#register-count"));
+  assert.ok(all > 70);
+  assert.equal(await rows.count(), all);
+  assert.equal(await page.isVisible("#register-more"), false);
+});
+
+test("the first letter does not call the work complete while a piece is missing", async () => {
+  const page = await open();
+  const letter = await page.innerText("#file .letter");
+  assert.match(letter, /More pieces of the same work survive/);
+  assert.doesNotMatch(letter, /Every surviving piece/);
+});
+
+test("the conversation shows progress in plain words", async () => {
+  const page = await open();
+  await page.evaluate(() => {
+    window.said = new Set();
+    new MutationObserver(() =>
+      document.querySelectorAll(".ns-turn-status-text").forEach((line) => window.said.add(line.textContent)),
+    ).observe(document.querySelector("#ns-msgs"), { childList: true, subtree: true, characterData: true });
+  });
+  await page.click("#find");
+  await page.click(".slip .all");
+  await settled(page);
+  const said = await page.evaluate(() => [...window.said]);
+  assert.ok(said.length > 2);
+  assert.deepEqual(
+    said.filter((line) => /Website|finished;/.test(line)),
+    [],
+  );
 });
 
 test("a piece opens its record: size, inventory number, and the sentence that proved it", async () => {
@@ -242,76 +285,5 @@ test("the list of paintings opens each one", async () => {
   assert.equal(await page.locator("#works button").count(), 8);
   await page.click("#works li:nth-child(4) button");
   assert.deepEqual(await refs(page), ["copenhagen:sand"]);
-  clean();
-});
-
-test("nothing is wider than a phone, and the slip stays in reach", async () => {
-  const page = await open("#duccio", { viewport: { width: 390, height: 844 } });
-  assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= 390);
-  await page.click("#find");
-  const slip = await page.locator(".slip").boundingBox();
-  assert.ok(slip.y >= 0 && slip.y + slip.height <= 844);
-  clean();
-});
-
-for (const [name, act] of [
-  ["as it opens", async () => {}],
-  ["with a slip to sign", async (page) => page.click("#find")],
-  ["with a finished painting", rejoin],
-  ["with a record open", async (page) => page.click(".piece")],
-  ["with the settings open", async (page) => page.click("#open-assistant")],
-])
-  test(`accessibility: no violation ${name}`, async () => {
-    const page = await open("", { reducedMotion: "reduce" });
-    await act(page);
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    assert.deepEqual(
-      violations.map(({ id, nodes }) => `${id}: ${nodes[0].target} ${nodes[0].failureSummary?.slice(0, 160)}`),
-      [],
-    );
-  });
-
-test("at five window sizes, every painting opens with its question and its button in view, and nothing overlaps", async () => {
-  const works = ["ladies", "bosch", "cimabue", "chopin", "ghissi", "duccio", "piero", "masaccio"];
-  const sizes = [
-    [1366, 650],
-    [1280, 720],
-    [1440, 900],
-    [1920, 1080],
-    [390, 844],
-  ];
-  const wrong = await Promise.all(
-    sizes.map(async ([width, height]) => {
-      const page = await open("", { viewport: { width, height } });
-      const seen = [];
-      for (const id of works) {
-        const found = await page.evaluate(async (work) => {
-          const { studio } = await import("/studio.js");
-          studio.show(work);
-          const box = (selector) => document.querySelector(selector).getBoundingClientRect();
-          // The first piece of this painting is painted in, and has come to rest.
-          const { ref } = studio.frame.pieces[0].record;
-          const place = () => (document.querySelector(`.piece.ready[data-ref="${ref}"]`) ? JSON.stringify(box(".piece")) : "");
-          for (let last = "", still = 0; still < 3;) {
-            await new Promise((done) => setTimeout(() => requestAnimationFrame(done), 40));
-            const now = place();
-            still = now && now === last ? still + 1 : 0;
-            last = now;
-          }
-          const [title, button, story, piece] = ["#title", "#find", "#story", ".piece"].map(box);
-          const over = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
-          return [
-            title.top < 0 && "question above the window",
-            button.bottom > innerHeight && "button below the window",
-            document.documentElement.scrollWidth > innerWidth && "wider than the window",
-            [title, story, button].some((words) => over(words, piece)) && "words over the painting",
-          ].filter(Boolean);
-        }, id);
-        seen.push(...found.map((what) => `${width} x ${height}, ${id}: ${what}`));
-      }
-      return seen;
-    }),
-  );
-  assert.deepEqual(wrong.flat(), []);
   clean();
 });

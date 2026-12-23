@@ -75,7 +75,12 @@ export async function loadCollection() {
         )
           problems.push(`${work.id}: no record joins ${piece.ref} to ${other.ref}`);
   }
-  return { desks, works, records, problems };
+  const register = await readJson("collection/register.json");
+  for (const { id, title, pieces, countries, work } of register) {
+    if (!/^Q\d+$/.test(id) || !title || pieces < 2 || countries.length < 2) problems.push(`register: ${id} ${title} is not complete`);
+    if (work && !works.some((entry) => entry.id === work)) problems.push(`register: ${id} names no work of the page`);
+  }
+  return { desks, works, records, register, problems };
 }
 
 export { checkFit };

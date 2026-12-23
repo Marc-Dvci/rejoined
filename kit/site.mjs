@@ -31,7 +31,17 @@ const HEADERS = (name) => `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: http://localhost:* http://127.0.0.1:*; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'
-${["/agent-manifest.json", `/${name}.network.json`, "/links.json", "/agent-mcp.json", "/.well-known/*", "/desk.json", "/pieces/*", "/img/*"]
+${[
+  "/agent-manifest.json",
+  `/${name}.network.json`,
+  "/links.json",
+  "/agent-mcp.json",
+  "/.well-known/*",
+  "/desk.json",
+  "/pieces/*",
+  "/img/*",
+  "/data/*",
+]
   .map((path) => `${path}\n  Access-Control-Allow-Origin: *`)
   .join("\n")}
 /runtime/sandbox-worker.js
@@ -67,7 +77,9 @@ export async function common(site, name, index, mode) {
     cp(new URL("core/", ROOT), new URL("core/", publicDir), { recursive: true }),
     cp(new URL("core/", ROOT), new URL("core/", site), { recursive: true }),
     cp(new URL("studio/fonts/", ROOT), new URL("fonts/", publicDir), { recursive: true }),
-    ...["base.css", "assistant.js", "dom.js", "favicon.svg"].map((file) => cp(new URL(`studio/${file}`, ROOT), new URL(file, publicDir))),
+    ...["base.css", "assistant.js", "progress.js", "dom.js", "favicon.svg"].map((file) =>
+      cp(new URL(`studio/${file}`, ROOT), new URL(file, publicDir)),
+    ),
     writeFile(new URL("functions/guide/v1/chat/completions.js", site), FUNCTION),
     json(new URL("guide-index.json", site), index),
     writeFile(new URL("_headers", publicDir), mode === "local" ? headers : published),

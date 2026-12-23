@@ -123,6 +123,26 @@ test("an unknown painting is not guessed at", () => {
   assert.match(content, /do not know this painting/);
 });
 
+test("an unknown painting does not bring together the one already in the frame", () => {
+  const { content, steps } = play("Where is the rest of the Mona Lisa?", {
+    website_get_frame: () => receipt("website_get_frame", FRAME),
+  });
+  assert.deepEqual(
+    steps.map((step) => step.name),
+    ["website_get_frame"],
+  );
+  assert.match(content, /do not know this painting.*the frame stays as it is/);
+});
+
+test("a work of the register is answered with what Wikidata lists, and no desk is asked", () => {
+  const register = [
+    { id: "Q1", title: "Orsini Polyptych", makers: ["Simone Martini"], pieces: 6, countries: ["Belgium", "France", "Germany"] },
+  ];
+  const { content, steps } = play("Where is the rest of the Orsini Polyptych?", {}, TOOLS, { ...INDEX, register });
+  assert.equal(steps.length, 0);
+  assert.match(content, /^Orsini Polyptych by Simone Martini is scattered too: Wikidata lists 6 pieces in Belgium, France and Germany/);
+});
+
 test("letters without a key point to the loan file, in one step", () => {
   const { content, steps } = play("Write the loan letters.", {});
   assert.equal(steps.length, 0);

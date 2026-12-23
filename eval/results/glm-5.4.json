@@ -761,13 +761,13 @@
   },
   "london:baptism": {
    "frame": [
-    "venice:ladies"
+    "london:baptism"
    ],
    "placed": 0,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 13,
-   "answer": "The London desk's record for \"The Baptism of Christ\" names no other piece. As far as the museums' records say, the painting is complete — there is no other piece to find."
+   "seconds": 15.7,
+   "answer": "The National Gallery's record for **The Baptism of Christ** by Piero della Francesca names no other piece. It says only that the painting was made for the church of San Giovanni Battista in Val d'Afra, Borgo Sansepolcro.\n\nAs far as the museums say, the picture is complete — no desk holds a further piece, so nothing has been placed in the frame."
   },
   "london:crowning": {
    "frame": [
@@ -776,8 +776,8 @@
    "placed": 0,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 22.4,
-   "answer": "The National Gallery's record for this Bosch painting names no other piece: as far as the museums' records say, \"Christ Mocked (The Crowning with Thorns)\" is complete and was never cut up, so there is no rest of it to find and nothing to place in the frame. If you have a reason to think otherwise, tell me which museum holds the other piece and I will ask that desk."
+   "seconds": 29,
+   "answer": "The National Gallery's record for Hieronymus Bosch's \"Christ Mocked (The Crowning with Thorns)\" names no other piece, and the desk holds only this one. As far as the museums' records say, the painting is complete — no cut-off portion is known elsewhere, so there is nothing to rejoin in the frame."
   },
   "paris:liberty": {
    "frame": [
@@ -786,8 +786,8 @@
    "placed": 0,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 16.6,
-   "answer": "\"Liberty Leading the People\" by Eugène Delacroix is held whole at the Musée du Louvre in Paris — the frame shows a single piece, 260 by 325 cm, and its record names no other piece or museum. There is nothing to rejoin and nothing missing: no desk holds another part of it."
+   "seconds": 29.5,
+   "answer": "The frame now holds **Liberty Leading the People** by Eugène Delacroix, at the Musée du Louvre in Paris, 260 x 325 cm.\n\nIts record names no other piece, and the Paris desk confirms that the museum holds no cut-off part of this painting. So as far as the museums' records say, the picture is complete: nothing of it was cut up and sold elsewhere."
   }
  }
 }

@@ -763,28 +763,28 @@
    "placed": 0,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 17.4,
-   "answer": "**London, National Gallery.** Their record for Piero della Francesca's *Baptism of Christ* (167 × 116 cm) names no other piece — it only says the panel was made for the church of San Giovanni Battista in Val d'Afra, in his hometown Borgo Sansepolcro. So as far as the museums state, this is a single panel, not a cut-up work, and nothing was placed in the frame.\n\nI asked Siena, Lisbon and New Haven: none holds a piece. My call limit is reached, so Washington, Berlin and Los Angeles remain unasked if you'd like me to continue."
+   "seconds": 10.7,
+   "answer": "**London, National Gallery — \"The Baptism of Christ\" (Piero della Francesca)**\n\nThis panel is complete as far as the museum records say. It was cut down at the top (its original shape was an apse), but no piece of it is recorded in any other museum — nothing was sold off in slices, so there is no rest to rejoin.\n\nIts record names only its first home: the church of San Giovanni Battista in Val d'Afra, Piero's hometown of Borgo Sansepolcro. No other desk needs asking, and I have placed nothing beside it."
   },
   "london:crowning": {
    "frame": [
-    "venice:ladies"
+    "paris:mocking"
    ],
    "placed": 0,
-   "madeUp": 1,
-   "refused": 1,
-   "seconds": 24.9,
+   "madeUp": 4,
+   "refused": 0,
+   "seconds": 27.3,
    "answer": ""
   },
   "paris:liberty": {
    "frame": [
-    "venice:ladies"
+    "paris:liberty"
    ],
    "placed": 0,
    "madeUp": 0,
    "refused": 0,
-   "seconds": 6.4,
-   "answer": "The Louvre's desk confirms it: **Liberty Leading the People** is not among the paintings that were cut into pieces and divided between museums. Its record names no other piece, so I have placed nothing in the frame — the painting is complete as far as the museums say.\n\n(For context, the work currently on my page is a genuinely split one: Carpaccio's *Two Venetian Ladies* at the Museo Correr, Venice, whose upper half, *Hunting on the Lagoon*, is at the J. Paul Getty Museum in Los Angeles, with the other leaf of the diptych lost.)"
+   "seconds": 11.2,
+   "answer": "**La Liberté guidant le peuple** n'a pas été découpée.\n\nThe Louvre's desk knows the painting as a single panel (260 × 325 cm), painted September–December 1830 in Delacroix's studio at 15 quai Voltaire, Paris. Its record names no other piece anywhere — so nothing of it is \"the rest,\" and there is nothing missing to rejoin.\n\nYou are standing in front of the whole work; it has never been cut up or divided among museums."
   }
  }
 }

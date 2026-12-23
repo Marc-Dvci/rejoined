@@ -130,6 +130,17 @@ test("the plain letter names the object, the other museums and the dates", () =>
   for (const words of ["Our Museum", "1 March 2029", "J. Paul Getty Museum"]) assert.ok(body.includes(words));
 });
 
+test("a letter says that the whole work is in one museum only when it is", () => {
+  const letter = (waiting) =>
+    plainLetter(
+      { museum: "Museo Correr", records: [LADIES] },
+      { work: WORK.title, maker: "Vittore Carpaccio", others: [], waiting, show: {} },
+    ).body;
+  assert.match(letter(0), /Every surviving piece of this work is in your collection/);
+  assert.doesNotMatch(letter(1), /in your collection/);
+  assert.match(letter(1), /More pieces of the same work survive/);
+});
+
 test("the data under a letter comes from the record, and a size nobody published is left out", () => {
   assert.deepEqual(objectLines(HUNTING).slice(2, 4), ["75.6 × 63.8 cm", "Inventory number 79.PB.72"]);
   assert.ok(

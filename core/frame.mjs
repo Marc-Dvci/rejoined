@@ -27,11 +27,18 @@ export const NOT_NAMED =
 /** Space between pieces that belong together but do not touch, in centimetres. */
 const APART = 4;
 
+/** Subjects many painters painted. */
+const COMMON = new Set(
+  "adoration angels child christ crucifixion evangelist flagellation john lazarus magi michael paul andrew augustine raising saint transfiguration virgin wedding with".split(
+    " ",
+  ),
+);
+
 const refuse = (reason) => ({ ok: false, reason });
 
 /**
  * @typedef {import("./fit.mjs").Piece & {inventory: string, desk: string}} Record
- * @typedef {{ref: string, x: number, y: number, w: number, h: number, desk: string, museum: string, city: string, title: string}} Slot
+ * @typedef {{ref: string, x: number, y: number, w: number, h: number, desk: string, museum: string, city: string, title: string, titles?: string[]}} Slot
  * @typedef {{id: string, title: string, names: string[], maker: string, year: string, width: number, height: number, slots: Slot[],
  *   gaps: {id: string, what: string, x: number, y: number, w: number, h: number}[], joins?: {piece: string, next_to: string, side: string}[], start: string, before?: string, found?: string, after?: string}} Work
  */
@@ -66,13 +73,18 @@ export class Frame {
     const holds = (text) => fold(text).length > 3 && asked.includes(` ${fold(text)} `);
     return this.works
       .map((work) => {
+        const maker = holds(work.maker) || listed.has(words(work.maker).at(-1)) ? 0.8 : 0;
         const slots = work.slots.map((slot) => {
           const place = holds(slot.city) || holds(slot.museum) ? 0.5 : 0;
-          return { ref: slot.ref, score: (holds(slot.title) ? 2 : share(slot.title) > 0.6 ? 1.2 * share(slot.title) : 0) + place };
+          const near = place > 0 || maker > 0;
+          const worth = (title) => (holds(title) ? 2 : share(title) > 0.6 ? 1.2 * share(title) : 0);
+          // Another name for a piece, and a title many painters used, count with the painter or the museum beside them.
+          const title = Math.max(worth(slot.title), ...(near ? (slot.titles ?? []).map(worth) : []));
+          const told = near || words(slot.title).some((word) => word.length > 3 && !COMMON.has(word));
+          return { ref: slot.ref, score: (told ? title : 0) + place };
         });
         const best = slots.sort((a, b) => b.score - a.score)[0] ?? { ref: "", score: 0 };
         const whole = Math.max(...[work.title, ...work.names].map((title) => (holds(title) ? 3 : 1.5 * share(title))));
-        const maker = holds(work.maker) || listed.has(words(work.maker).at(-1)) ? 0.8 : 0;
         // The name of the whole work names every piece at once, unless a museum or a city singles one out.
         const single = best.score >= 1 && !(holds(work.title) && best.score <= 2);
         return { work, ref: single ? best.ref : work.start, score: Math.max(whole, best.score >= 1 ? best.score : 0) + maker };
