@@ -143,8 +143,14 @@ export class Assistant {
     const request = document.createElement("p");
     const said = document.createElement("q");
     said.textContent = info.requestText ?? "";
+    const address = document.createElement("span");
+    address.className = "host";
+    address.textContent = host;
+    const museum = partner && (/^the /i.test(partner.museum) ? partner.museum : `the ${partner.museum}`);
     request.append(
-      `${partner ? `It is an independent website built from the public records of ${partner.museum}, ` : "It is another website, "}${host}. It will receive only this: `,
+      partner ? `It is an independent website built from published sources on the pieces at ${museum}, ` : "It is another website, ",
+      address,
+      ". It will receive only this: ",
       said,
     );
     const actions = document.createElement("div");

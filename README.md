@@ -8,9 +8,9 @@
 
 ![Two Venetian ladies on their terrace. Los Angeles is asked, and the lagoon with the hunters closes up above them, stroke by stroke](docs/media/closing-up.gif)
 
-**Rejoined puts paintings that were sawn apart back together. It reads one museum's record, asks the museums that record names, and shows the pieces side by side at true scale.**
+**Rejoined puts paintings that were sawn apart back together. It reads the record of one piece, asks the museums that record names, and shows the pieces side by side at true scale.**
 
-In audits in the financial sector, a note written on the day counts for more than anything remembered later. Rejoined works the same way: a piece enters the frame on the words of a museum's record, and never on what a model remembers.
+In audits in the financial sector, a note written on the day counts for more than anything remembered later. Rejoined works the same way: a piece enters the frame on words quoted from a written record, and never on what a model remembers.
 
 | | |
 |---|---|
@@ -59,7 +59,7 @@ Small pictures sold better than large ones, so altarpieces were sawn into pieces
 
 Even the museums lose track. The page of the National Gallery of Art in Washington for Bosch's *Death and the Miser* says that the other panels of its altarpiece are "[now missing](https://www.nga.gov/artworks/41645-death-and-miser)". Three of them hang in Paris, New Haven and Rotterdam. The two in Paris and New Haven are one wing cut across: together they are 92.9 cm high, and the panel in Washington, which stood opposite, is 93 cm.
 
-A chatbot can tell you about the famous cases, from memory. Here each museum has a desk of its own, a small agentic website that I built from the museum's public records, and a piece enters only on words quoted from them. Any museum can open its own desk with the [kit](#open-a-desk-for-your-museum) and join without asking anyone.
+A chatbot can tell you about the famous cases, from memory. Here each museum has a desk of its own, a small agentic website that I built from published sources on the pieces it holds, and a piece enters only on words quoted from those sources. Any museum can open its own desk with the [kit](#open-a-desk-for-your-museum) and join without asking anyone.
 
 ## How it works
 

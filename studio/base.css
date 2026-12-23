@@ -64,6 +64,7 @@ button { cursor: pointer; }
 .slip h2 { font: 400 23px/1.25 var(--display); }
 .slip p { margin-top: 8px; }
 .slip q { font-style: normal; }
+.slip .host { white-space: nowrap; }
 .slip-actions { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; align-items: center; }
 .slip .yes { background: #1f4547; color: #fff; border: 0; padding: 10px 18px; font-weight: 650; border-radius: 2px; }
 .slip .plain { color: #1f4547; font-weight: 600; }

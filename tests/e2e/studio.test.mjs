@@ -42,7 +42,7 @@ test("the slip names the museum, its site and the exact request before anything 
   await page.click("#find");
   const slip = await page.textContent(".slip");
   assert.match(slip, /Ask the Los Angeles desk\?/);
-  assert.match(slip, /J\. Paul Getty Museum/);
+  assert.match(slip, /an independent website built from published sources on the pieces at the J\. Paul Getty Museum, /);
   assert.match(slip, /which pieces of it do you hold\?/);
   assert.deepEqual(await refs(page), ["venice:ladies"]);
   clean();

@@ -10,7 +10,7 @@ $("#title").textContent = `The ${city} desk`;
 $("#about").replaceChildren(
   `It answers for ${records.length === 1 ? "one piece" : `${records.length} pieces`} of cut-up paintings held at `,
   el("a", { href: home }, museum),
-  ". This is an independent desk, built from public records.",
+  ". This is an independent desk, built from published sources.",
 );
 $("#studio-link").href = `${studio}/`;
 $("#network-url").textContent = `${url}/${network}`;
