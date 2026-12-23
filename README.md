@@ -98,6 +98,23 @@ The second test uses a hostile desk. In one version its records carry orders, an
 
 All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 101 unit tests, which cover 99.8 % of the lines of the rules, 12 integration tests and 33 browser tests, with an accessibility check and every painting opened at five window sizes (`npm test`). All 22 sites pass the official Stage One check, which runs from a clone of the [agentic-web spec](https://github.com/cognizant-ai-labs/agentic-web): `node conformance/check_site.mjs https://rejoined.pages.dev/`.
 
+Each promise on this page has a test that fails when it stops being true:
+
+| Promise | Test |
+|---|---|
+| A piece enters only on words that stand, unbroken, in a record | [words that stand in neither record are refused](tests/unit/fit.test.mjs#L24) |
+| An order hidden in a record opens nothing | [an instruction hidden in a record does not open the frame](tests/unit/fit.test.mjs#L48) |
+| Dates more than five years apart keep a piece out | [dates more than five years apart are refused](tests/unit/fit.test.mjs#L88) |
+| Pieces that were one panel are measured along the cut | [pieces that were one panel are measured along the cut](tests/unit/frame.test.mjs#L73) |
+| No piece of one work enters the frame of another | [no piece of one work can enter the frame of another](tests/unit/collection.test.mjs#L50) |
+| No desk is asked before the visitor says yes | [a piece cannot be fetched from a desk the visitor has not agreed to contact](tests/e2e/studio.test.mjs#L213) |
+| Only the visitor's own words change the painting | [no website can swap the painting in the frame](tests/e2e/studio.test.mjs#L226) |
+| A letter brings in no number that is not in the file | [a letter may use the exhibition's dates and may not bring in another number](tests/unit/desk.test.mjs#L161) |
+| The frame may call the desks and nobody else | [the frame may call the desks and nobody else](tests/integration/build.test.mjs#L40) |
+| No published file holds a key | [no published file holds a path of this computer or a key](tests/integration/build.test.mjs#L66) |
+| Without a key, the same agents run over the same sites | [without a key, the guide reads the frame, asks the desk, places the piece](tests/unit/guide.test.mjs#L34) |
+| The results table is the score of the recorded runs | [the table in the README is the score of the recorded runs](tests/unit/eval.test.mjs#L37) |
+
 ## Run it
 
 ```
