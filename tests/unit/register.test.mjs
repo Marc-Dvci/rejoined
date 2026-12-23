@@ -77,7 +77,7 @@ test("opening a painting by name gives the work, or the reason why no desk is as
   assert.equal(opening("Death and the Miser, Washington", works, register).work.id, "bosch");
   const listed = opening("Quaratesi Polyptych", works, register);
   assert.equal(listed.work, null);
-  assert.match(listed.reason, /by Gentile da Fabriano is scattered too.*no desk can add to it/);
+  assert.match(listed.reason, /by Gentile da Fabriano is scattered too.*Call no desk/);
   assert.match(opening("The Night Watch, Amsterdam", works, register).reason, /does not know a cut-up painting by that name/);
 });
 

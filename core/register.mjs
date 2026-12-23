@@ -94,7 +94,7 @@ export function opening(name, works, register = []) {
     work: null,
     also: null,
     reason: entry
-      ? `${elsewhere(entry)} That is the whole answer, and no desk can add to it.`
+      ? `${elsewhere(entry)} Answer the visitor with this now. Call no desk and no other action: the painting in the frame is another one.`
       : "This page does not know a cut-up painting by that name. If the visitor gave its title in another language, call this once more with the English title. If the visitor named a museum that has a desk, ask that desk once. Otherwise tell the visitor that no desk here knows it, and ask none.",
   };
 }
