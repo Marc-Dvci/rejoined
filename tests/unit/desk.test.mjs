@@ -226,5 +226,7 @@ test("a preview that was cut short ends with its last full sentence", () => {
   );
   assert.equal(fullSentences("The other half is at the **J. Paul Getty Museum**."), "The other half is at the **J. Paul Getty Museum**.");
   assert.equal(fullSentences("The upper half hangs in Los Ange"), "The upper half hangs in Los\u2026");
+  assert.equal(fullSentences("Madrid holds one (Thyssen-Bornemisza)...."), "Madrid holds one (Thyssen-Bornemisza).");
+  assert.equal(fullSentences("Siena holds two. Still missing: the Transfigurati\u2026"), "Siena holds two.");
   assert.equal(fullSentences(""), "");
 });

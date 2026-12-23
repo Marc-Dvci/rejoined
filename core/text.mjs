@@ -83,7 +83,7 @@ export function plain(text) {
  * @param {string} text
  */
 export const fullSentences = (text) => {
-  const clean = tidy(text);
+  const clean = tidy(text).replace(/(?:\.{3}|\u2026)$/, "");
   if (/[.!?]["\u201d\u2019)*]*$/.test(clean)) return clean;
   return /^.*\p{L}{2}[.!?]["\u201d\u2019)*]*(?= )/u.exec(clean)?.[0] ?? clip(clean, Math.max(12, clean.length - 1));
 };
