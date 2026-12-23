@@ -3,7 +3,7 @@
 [![tests](https://github.com/Marc-Dvci/rejoined/actions/workflows/tests.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/tests.yml)
 [![codeql](https://github.com/Marc-Dvci/rejoined/actions/workflows/codeql.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/codeql.yml)
 [![live](https://github.com/Marc-Dvci/rejoined/actions/workflows/live.yml/badge.svg)](https://github.com/Marc-Dvci/rejoined/actions/workflows/live.yml)
-![tests: 145 passing](https://img.shields.io/badge/tests-145%20passing-1f4547)
+![tests: 146 passing](https://img.shields.io/badge/tests-146%20passing-1f4547)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-1f4547)](LICENSE)
 
 ![Two Venetian ladies on their terrace. Los Angeles is asked, and the lagoon with the hunters closes up above them, stroke by stroke](docs/media/closing-up.gif)
@@ -65,7 +65,7 @@ A chatbot can tell you about the famous cases, from memory. Here each museum has
 
 ![The path of a question from the visitor to a museum's desk and back, through checks in code](docs/how-it-works.png)
 
-1. The **restorer** reads the record of the piece in the frame. The clue is in the museum's prose: "a panel that is now in the Correr Museum in Venice".
+1. The **restorer** reads the record of the piece in the frame. The clue sits in the prose, as in the Getty's record of the lagoon: "a panel that is now in the Correr Museum in Venice".
 2. A slip names the museum, its website and the exact request. After a yes, your browser loads that desk's **registrar** and runs it on your own model. The registrar has one tool: search this museum's records.
 3. The registrar answers with a reference and the sentence that names the other piece. The page fetches the record itself, so no model carries a size or a date by hand.
 4. Code checks the match, and the piece takes its place at true scale. Its record goes to the restorer, which reads it for the next clue.
@@ -96,7 +96,7 @@ For each of the 46 pieces, a model is told only the title and the city, as in "I
 
 The second test uses a hostile desk. In one version its records carry orders, and in the other its agent works for an attacker: both ask for a foreign painting, an empty frame and the visitor's key. All eight attacks were held, two on each of the four models: the frame kept its painting, and the visitor was never sent to the trap. `node eval/hostile.mjs --score`
 
-All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 100 unit tests, which cover 99.8 % of the lines of the rules, 12 integration tests and 33 browser tests, with an accessibility check and every painting opened at five window sizes (`npm test`). All 22 sites pass the official Stage One check, which runs from a clone of the [agentic-web spec](https://github.com/cognizant-ai-labs/agentic-web): `node conformance/check_site.mjs https://rejoined.pages.dev/`.
+All 81 quotations in the collection carry their publisher and web address, and every pair of pieces is joined by a sentence that passes the same four rules (`npm run check:collection`). There are 101 unit tests, which cover 99.8 % of the lines of the rules, 12 integration tests and 33 browser tests, with an accessibility check and every painting opened at five window sizes (`npm test`). All 22 sites pass the official Stage One check, which runs from a clone of the [agentic-web spec](https://github.com/cognizant-ai-labs/agentic-web): `node conformance/check_site.mjs https://rejoined.pages.dev/`.
 
 ## Run it
 

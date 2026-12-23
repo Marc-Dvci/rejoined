@@ -11,6 +11,22 @@ const pairs = (entry) =>
 
 test("the collection holds together", () => assert.deepEqual(problems, []));
 
+test("words from a third piece's record are refused, and the refusal names the piece beside which they count", () => {
+  const entry = work("cimabue");
+  const [paris, london, frick] = ["paris:mocking", "london:virgin", "new-york-frick:flagellation"].map((ref) => records.get(ref));
+  const frame = new Frame(works, () => {});
+  frame.start(paris);
+  assert.equal(frame.place([{ record: london, next_to: paris.ref, ...proofOf(entry, london, paris) }]).ok, true);
+  const words = "Soon after this, a link was made between it and a panel in the Frick Collection, New York which depicts the Flagellation.";
+  const refused = frame.place([{ record: frick, next_to: paris.ref, side: "same_work", words }]);
+  assert.equal(refused.ok, false);
+  assert.match(
+    refused.refused[0].reason,
+    /in the record of "The Virgin and Child with Two Angels" \(london:virgin\), which is in the frame/,
+  );
+  assert.equal(frame.place([{ record: frick, next_to: london.ref, side: "same_work", words }]).ok, true);
+});
+
 test("every piece of every work is joined to every other by words from a record", () => {
   for (const entry of works)
     for (const [piece, neighbour] of pairs(entry)) {

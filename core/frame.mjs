@@ -2,6 +2,7 @@
 // still empty. Pure state, no page and no network.
 
 import { checkEdge, checkFit } from "./fit.mjs";
+import { checkQuote } from "./quote.mjs";
 import { clip, fold, tidy, words } from "./text.mjs";
 
 /**
@@ -113,7 +114,7 @@ export class Frame {
       else if (!neighbour) refused.push({ ref: record.ref, reason: `The piece ${next_to} is not in the frame.` });
       else {
         const verdict = checkFit({ piece: record, neighbour, side, words: quoted, wholes: this.wholes() });
-        if (!verdict.ok) refused.push({ ref: record.ref, reason: verdict.reason });
+        if (!verdict.ok) refused.push({ ref: record.ref, reason: this.#hint(verdict.reason, next_to, quoted) });
         else {
           this.#add(record, this.#spot(record, this.piece(next_to), side), {
             ...verdict,
@@ -132,6 +133,23 @@ export class Frame {
       refused,
       ...(placed.length ? this.#places() : { reason: "No piece was placed." }),
     };
+  }
+
+  /**
+   * When the quoted words stand in the record of another piece in the frame, the refusal says which one,
+   * so that the agent can place the piece beside it. The rules stay the same.
+   *
+   * @param {string} reason
+   * @param {string} next_to
+   * @param {string} quoted
+   */
+  #hint(reason, next_to, quoted) {
+    const holder = this.pieces.find(
+      ({ record }) => record.ref !== next_to && record.texts.some((text) => checkQuote(quoted, text.words).ok),
+    )?.record;
+    return holder
+      ? `${reason} These words stand in the record of "${holder.title}" (${holder.ref}), which is in the frame: place the piece next to it.`
+      : reason;
   }
 
   clear() {
