@@ -5,7 +5,7 @@ import { compareWithGaps } from "../../core/gaps.mjs";
 import { apart, kilometres } from "../../core/geo.mjs";
 import { checkLetter, dateIn, objectLines, objectText, plainLetter, requests } from "../../core/loan.mjs";
 import { prove, sentences } from "../../core/proof.mjs";
-import { clip, fold, fullSentences, tidy } from "../../core/text.mjs";
+import { clip, fold, fullSentences, plain, tidy } from "../../core/text.mjs";
 import { HUNTING, LADIES, LIBERTY, WORK } from "./pieces.mjs";
 
 const RECORDS = [HUNTING, LIBERTY, { ...LADIES, work: WORK.title }];
@@ -200,6 +200,23 @@ test("text is compared without case, accents or punctuation, and cut at a word",
   assert.equal(tidy("  a\u00ad  b "), "a b");
   assert.equal(clip("one two three four", 17), "one two three\u2026");
   assert.equal(clip("short", 12), "short");
+});
+
+test("a model's Markdown reaches the page as plain prose, its list items joined", () => {
+  assert.equal(
+    plain(
+      "The frame now holds six pieces of Duccio's back predella of the Maestà: - **National Gallery, London** \u2013 The Healing of the Man born Blind - **Museo dell'Opera del Duomo, Siena** \u2013 The Temptation on the Temple",
+    ),
+    "The frame now holds six pieces of Duccio's back predella of the Maestà: National Gallery, London \u2013 The Healing of the Man born Blind; Museo dell'Opera del Duomo, Siena \u2013 The Temptation on the Temple",
+  );
+  assert.equal(
+    plain("## Found\n\n- *Saint Paul*, Pisa\n- *Saint Andrew*, Los Angeles"),
+    "Found: Saint Paul, Pisa; Saint Andrew, Los Angeles",
+  );
+  assert.equal(plain("Painted 1490 - 1495, about 63.5 cm wide."), "Painted 1490 - 1495, about 63.5 cm wide.");
+  assert.equal(plain("It dates from 1426. The Virgin is in London."), "It dates from 1426. The Virgin is in London.");
+  assert.equal(plain("Two pieces:\n1. Saint Paul\n2. Saint Andrew"), "Two pieces: Saint Paul; Saint Andrew");
+  assert.equal(plain(""), "");
 });
 
 test("a preview that was cut short ends with its last full sentence", () => {

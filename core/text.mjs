@@ -58,6 +58,26 @@ export function clip(text, max) {
 }
 
 /**
+ * A model's answer as one line of prose: no Markdown marks, and list items joined by semicolons.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+export function plain(text) {
+  return String(text ?? "")
+    .replace(/^\s*#+\s+(.+?)\s*$/gm, "$1:")
+    .replace(/(^|\n)[ \t]*(?:[-*\u2022]|\d{1,2}[.)])\s+/g, "$1; ")
+    .replace(/\s[-\u2022]\s+(?=[*_]|\p{Lu})/gu, " ; ")
+    .replace(/\*\*|__|`/g, "")
+    .replace(/(^|[\s(])[*_](?=\S)([^*_\n]+?)[*_](?=[\s.,;:!?)]|$)/g, "$1$2")
+    .replace(/([:.!?])\s*;\s*/g, "$1 ")
+    .replace(/^\s*;\s*/, "")
+    .replace(/\s+/g, " ")
+    .replace(/ ;/g, ";")
+    .trim();
+}
+
+/**
  * The full sentences of a text that a preview may have cut short.
  *
  * @param {string} text

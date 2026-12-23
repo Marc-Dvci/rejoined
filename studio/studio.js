@@ -6,7 +6,7 @@ import { compareWithGaps } from "./core/gaps.mjs";
 import { checkLetter, dateIn, objectText, plainLetter, requests } from "./core/loan.mjs";
 import { checkQuote } from "./core/quote.mjs";
 import { sentences } from "./core/proof.mjs";
-import { fullSentences } from "./core/text.mjs";
+import { fullSentences, plain } from "./core/text.mjs";
 import { $, el, size } from "./dom.js";
 import { Wall } from "./wall.js";
 
@@ -304,7 +304,7 @@ class Studio {
       this.wall.draw();
     } else {
       const complete = this.frame.work && !this.frame.waiting().length;
-      this.answer = fullSentences(answer);
+      this.answer = fullSentences(plain(answer));
       $("#status").textContent = complete && !this.assistant?.custom ? "" : this.answer;
     }
   }
