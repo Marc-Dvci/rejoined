@@ -6,7 +6,9 @@
 ![tests: 175 passing](https://img.shields.io/badge/tests-175%20passing-1f4547)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-1f4547)](LICENSE)
 
-![Two Venetian ladies on their terrace. Los Angeles is asked, and the lagoon with the hunters closes up above them, stroke by stroke](docs/media/closing-up.gif)
+[![Watch the film: two Venetian ladies on their terrace, and the question of whom they are waiting for](docs/media/film.png)](https://youtu.be/TFKNlPArcso)
+
+[Watch the film (1:46)](https://youtu.be/TFKNlPArcso)
 
 **Rejoined puts paintings that were sawn apart back together. It reads the record of one piece, asks the museums that record names, and shows the pieces side by side at true scale.**
 
@@ -15,6 +17,7 @@ In audits in the financial sector, a note written on the day counts for more tha
 | | |
 |---|---|
 | Live | [rejoined.pages.dev](https://rejoined.pages.dev), no key needed for the eight paintings |
+| Film | [1:46 on YouTube](https://youtu.be/TFKNlPArcso) |
 | Made for | Open Agentic Web Challenge |
 | Built on | the [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) browser runtime, unchanged, on 22 websites with 22 origins |
 | Collection | 8 paintings in 46 pieces, held by 21 museums in 9 countries |
@@ -26,8 +29,8 @@ In audits in the financial sector, a note written on the day counts for more tha
 
 | Criterion | Where to look |
 |---|---|
-| Technological implementation | 22 conforming sites: a front agent that borrows 21 partner agents, the visitor's yes before each museum is asked (or one yes for all of them), reads shared through the action bridge, and one irreversible action behind a dialog. Rules in [`core/fit.mjs`](core/fit.mjs), networks in [`scripts/networks.mjs`](scripts/networks.mjs), actions in [`core/actions.mjs`](core/actions.mjs) |
-| Design | The frame itself is the interface. The look comes from a picture gallery and from *tratteggio*, the fine vertical hatching restorers use so that nobody takes a repair for the original ([`studio/hatch.js`](studio/hatch.js)) |
+| Technological implementation | 22 conforming sites: a front agent that borrows 21 partner agents, the visitor's yes before each museum is asked (or one yes for all of them), reads shared through the action bridge, and one irreversible action behind a dialog. Rules in [`core/fit.mjs`](https://github.com/Marc-Dvci/rejoined/blob/v1.0.0/core/fit.mjs#L132-L162), networks in [`scripts/networks.mjs`](https://github.com/Marc-Dvci/rejoined/blob/v1.0.0/scripts/networks.mjs#L16-L91), actions in [`core/actions.mjs`](https://github.com/Marc-Dvci/rejoined/blob/v1.0.0/core/actions.mjs#L21-L127) |
+| Design | The frame itself is the interface. The look comes from a picture gallery and from *tratteggio*, the fine vertical hatching restorers use so that nobody takes a repair for the original ([`studio/hatch.js`](https://github.com/Marc-Dvci/rejoined/blob/v1.0.0/studio/hatch.js#L43-L96)) |
 | Potential impact | A visitor finds the rest of a picture, a curator gets the loan file, an owner can measure an old panel. Any museum can join with the [desk kit](#open-a-desk-for-your-museum) |
 | Quality of the idea | Each painting opens with a question that only another museum can answer |
 
@@ -36,6 +39,8 @@ In audits in the financial sector, a note written on the day counts for more tha
 You start with one piece. In Venice, two women sit on a terrace, and visitors were long told they were courtesans waiting for clients. The vase on the wall holds a bare stem, and just above it the picture stops, because someone sawed the top off.
 
 When you ask for the rest, the restorer reads the record, finds that the upper half is in Los Angeles, and asks your permission to contact that museum's desk. The lagoon with the hunters closes up above the terrace, and the lily flowers over the water, because its stem stands in the vase below. The two halves hang 9,900 km apart.
+
+![Two Venetian ladies on their terrace. Los Angeles is asked, and the lagoon with the hunters closes up above them, stroke by stroke](docs/media/closing-up.gif)
 
 A record that comes back often names yet another museum, so the restorer follows the trail. Masaccio's Pisa altarpiece comes together from Los Angeles, Naples, London, Berlin and Pisa, and what nobody has found stays hatched, the way a restorer fills a loss.
 
